@@ -19,10 +19,10 @@ const places = [
     35.232,
     417,
     287,
-    "البلدة القديمة",
-    "Old City",
-    "تجمع أزقة القدس القديمة بين قبة الصخرة وكنيسة القيامة وأسواق البلدة المسقوفة.",
-    "The lanes of the Old City connect the Dome of the Rock, the Church of the Holy Sepulchre and covered markets.",
+    "المسجد الأقصى",
+    "Al-Aqsa Mosque",
+    "في البلدة القديمة بالقدس يقع المسجد الأقصى، وفي ساحاته قبّة الصخرة والمصلّى القِبليّ.",
+    "Al-Aqsa in Jerusalem’s Old City encompasses the Dome of the Rock and the Qibli prayer hall."
   ],
   [
     "عكّا",
@@ -31,10 +31,10 @@ const places = [
     35.07,
     184,
     53,
-    "الميناء والأسوار",
-    "Harbour and walls",
-    "تلتف أسوار عكّا القديمة حول أحياء حجرية تطلّ على ميناء البحر المتوسط.",
-    "The walls of Old Acre enclose stone neighbourhoods overlooking the Mediterranean harbour.",
+    "جامع الجزّار",
+    "Al-Jazzar Mosque",
+    "تُفضي درجات الجامع إلى باحة تتوسّطها قبّة خضراء وتحيط بها أشجار السرو والنخيل.",
+    "Steps lead into a courtyard of palms and cypresses around the green dome."
   ],
   [
     "حيفا",
@@ -43,10 +43,10 @@ const places = [
     34.995,
     147,
     104,
-    "جبل الكرمل",
-    "Mount Carmel",
-    "تصعد أحياء حيفا من ساحل الخليج إلى سفوح جبل الكرمل، حيث تتدرج الحدائق نحو البحر.",
-    "Haifa rises from the bay to the slopes of Mount Carmel, where terraced gardens face the sea.",
+    "جامع الاستقلال",
+    "Istiqlal Mosque",
+    "تولّت الجمعية الإسلامية في حيفا بناء الجامع في عشرينيّات القرن العشرين.",
+    "Haifa’s Islamic Society built the mosque in the 1920s."
   ],
   [
     "الناصرة",
@@ -55,10 +55,10 @@ const places = [
     35.298,
     416,
     92,
-    "كنيسة البشارة",
-    "Basilica of the Annunciation",
-    "تقع الناصرة بين تلال الجليل، وتجاور كنيسة البشارة أزقة السوق القديم.",
-    "In the hills of Galilee, the Basilica of the Annunciation stands near the lanes of Nazareth’s old market.",
+    "الجامع الأبيض",
+    "The White Mosque",
+    "يقع الجامع في البلدة القديمة قرب سرايا ظاهر العمر، بين حوانيت السوق.",
+    "The mosque stands among the market shops near the Saraya of Zahir al-Umar."
   ],
   [
     "جنين",
@@ -67,10 +67,10 @@ const places = [
     35.3,
     419,
     141,
-    "سهل مرج ابن عامر",
-    "Marj Ibn Amer",
-    "تطلّ جنين على سهل مرج ابن عامر، وإلى الغرب منها تقع كنيسة برقين التاريخية.",
-    "Jenin overlooks the Marj Ibn Amer plain. The historic church of Burqin lies to its west.",
+    "مسجد فاطمة خاتون",
+    "Fatima Khatun Mosque",
+    "يقع المسجد غرب مبنى السرايا في جنين، بمحاذاة الطريق المؤدّي إلى الناصرة.",
+    "The mosque stands west of the Saraya in Jenin beside the road to Nazareth."
   ],
   [
     "نابلس",
@@ -79,10 +79,10 @@ const places = [
     35.26,
     419,
     190,
-    "الصابون النابلسي",
-    "Olive oil soap",
-    "بين جبلي عيبال وجرزيم، اشتهرت مصابن البلدة القديمة بصنع الصابون من زيت الزيتون.",
-    "Between Mount Ebal and Mount Gerizim, the old city’s workshops became known for their olive oil soap.",
+    "الجامع الصلاحي الكبير",
+    "Great Salahi Mosque",
+    "يقع الجامع عند الطرف الشرقي للبلدة القديمة في نابلس بين جبلي عيبال وجرزيم.",
+    "The mosque stands at the eastern end of the old town between Mount Ebal and Mount Gerizim."
   ],
   [
     "يافا",
@@ -91,10 +91,10 @@ const places = [
     34.751,
     115,
     178,
-    "ميناء يافا",
-    "Jaffa Port",
-    "على تلّة قبالة المتوسط تتدرّج بيوت يافا القديمة وصولًا إلى مرفئها التاريخي.",
-    "Old Jaffa’s houses descend a hillside towards its historic Mediterranean port.",
+    "جامع المحموديّة",
+    "Mahmoudiya Mosque",
+    "يُعرف أيضًا بالمسجد الكبير، وهو جامع ذو طابقين في يافا القديمة.",
+    "Also called the Great Mosque, this two-storey mosque is in Old Jaffa."
   ],
   [
     "رام الله",
@@ -103,10 +103,10 @@ const places = [
     35.204,
     147,
     229,
-    "متحف محمود درويش",
-    "Mahmoud Darwish Museum",
-    "يضم متحف محمود درويش في رام الله مخطوطات ومقتنيات تروي جانبًا من حياة الشاعر الفلسطيني.",
-    "The Mahmoud Darwish Museum holds manuscripts and personal objects from the Palestinian poet’s life.",
+    "المسجد العمري في عين يبرود",
+    "Omari Mosque of Ein Yabrud",
+    "يقع هذا المسجد القديم في قرية عين يبرود من قرى محافظة رام الله والبيرة، خارج مركز المدينة.",
+    "This historic mosque is in Ein Yabrud village in the Ramallah and Al-Bireh governorate, outside the city centre."
   ],
   [
     "أريحا",
@@ -115,10 +115,10 @@ const places = [
     35.46,
     420,
     238,
-    "تلّ السلطان",
-    "Tell es-Sultan",
-    "يحفظ تلّ السلطان قرب أريحا طبقات أثرية من تاريخ الاستيطان البشري في واحة وادي الأردن.",
-    "Tell es-Sultan near Jericho preserves layers of early human settlement in a Jordan Valley oasis.",
+    "خربة المفجر",
+    "Khirbat al-Mafjar",
+    "يقع المجمّع على الضفّة الشمالية لوادي النويعمة، على بُعد نحو كيلومترين شمال مركز أريحا.",
+    "The complex stands on the north bank of Wadi Nuwayma, about two kilometres north of central Jericho."
   ],
   [
     "بيت لحم",
@@ -130,7 +130,7 @@ const places = [
     "كنيسة المهد",
     "Church of the Nativity",
     "يقود طريق الحجاج عبر أحياء بيت لحم القديمة إلى ساحة المهد وكنيسة المهد.",
-    "The pilgrimage route leads through Bethlehem’s old quarters to Manger Square and the Church of the Nativity.",
+    "The pilgrimage route leads through Bethlehem’s old quarters to Manger Square and the Church of the Nativity."
   ],
   [
     "الخليل",
@@ -139,10 +139,10 @@ const places = [
     35.1,
     376,
     385,
-    "حرفة نفخ الزجاج",
-    "Glassblowing",
-    "توارثت عائلات في الخليل حرفة نفخ الزجاج، ومن منتجاتها الأواني والمصابيح الملوّنة.",
-    "Families in Hebron have passed down the craft of glassblowing, making colourful vessels and lamps.",
+    "تكيّة سيّدنا إبراهيم",
+    "The Ibrahimi Hospice",
+    "قرب الحرم الإبراهيمي في الخليل، تُذكّر التكيّة بإكرام الضيف وإطعام المحتاج.",
+    "The hospice near the Ibrahimi Mosque in Hebron recalls the tradition of feeding guests and those in need."
   ],
   [
     "غزّة",
@@ -154,7 +154,7 @@ const places = [
     "الجامع العمري الكبير",
     "Great Omari Mosque",
     "في قلب غزّة القديمة، ارتبط الجامع العمري الكبير بتاريخ المدينة وأسواقها، ومنها سوق القيسارية.",
-    "The Great Omari Mosque is part of the history of Gaza’s old city and its markets, including the Qaysariyya.",
+    "The Great Omari Mosque is part of the history of Gaza’s old city and its markets, including the Qaysariyya."
   ],
   [
     "خان يونس",
@@ -166,7 +166,7 @@ const places = [
     "خان الأمير يونس",
     "The caravanserai",
     "يرتبط اسم المدينة بخانٍ مملوكي أُقيم لاستراحة القوافل على طريق مصر وبلاد الشام.",
-    "The city takes its name from a Mamluk caravanserai on the trade route between Egypt and the Levant.",
+    "The city takes its name from a Mamluk caravanserai on the trade route between Egypt and the Levant."
   ],
   [
     "بئر السبع",
@@ -175,11 +175,11 @@ const places = [
     34.791,
     119,
     388,
-    "شمال النقب",
-    "Northern Negev",
-    "تقع بئر السبع في شمال النقب، وارتبط تاريخها بآبار المياه وطرق القوافل في المنطقة.",
-    "In the northern Negev, Beersheba’s history is tied to water wells and regional caravan routes.",
-  ],
+    "مسجد بئر السبع الكبير",
+    "Great Mosque of Beersheba",
+    "يقع مبنى الجامع العثماني في البلدة القديمة من بئر السبع في النقب.",
+    "The Ottoman mosque building stands in Beersheba’s old town in the Negev."
+  ]
 ];
 let mapSequence = 0;
 function mini() {
@@ -581,7 +581,7 @@ export function palestine(v) {
       g.setAttribute("aria-pressed", String(k === current)),
     );
     const [ta,te,sa,se,ra,re,ca,ce,path] = cityStories[eng];
-    const href = path.startsWith("https://") ? path : "https://bible.usccb.org/bible/" + path;
+    const href = path;
     $("#ps-details").innerHTML = `
       <div class="ps-name"><h2>${t(ar,eng)}</h2><span>${t(eng,ar)}</span></div>
       <h3>${t(ta,te)}</h3>
@@ -667,6 +667,9 @@ export function palestine(v) {
       if (prev === drag) drag = null;
     }, 120);
   };
-  show(places.findIndex(p => p[1] === "Bethlehem"));
+  show(places.findIndex(p => p[1] === "Jerusalem"));
   place();
 }
+
+
+
