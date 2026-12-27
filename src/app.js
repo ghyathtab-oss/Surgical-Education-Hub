@@ -81,7 +81,6 @@ const navs = {
   contact: ["التواصل معنا", "Contact", "User"],
   palestine: ["فلسطين", "Palestine", "Layers"],
   settings: ["الإعدادات", "Settings", "Settings"],
-  admin: ["لوحة المدير", "Admin", "Lock"],
 };
 const label = (k) => navs[k]?.[+en] || "";
 let route,
@@ -103,14 +102,7 @@ const getJSON = async (url) => {
 const nav = (k, withIcon = false) =>
   k === "palestine"
     ? flagLink(route === k, true)
-    : offline && k === "admin"
-      ? ""
-      : link(
-          k,
-          label(k),
-          route === k ? "active" : "",
-          withIcon ? navs[k][2] : "",
-        );
+    : link(k, label(k), route === k ? "active" : "", withIcon ? navs[k][2] : "");
 const allNav = Object.keys(navs);
 async function init() {
   const data = validate(
@@ -209,14 +201,6 @@ async function render() {
       "plain",
     ) +
     theme() +
-    (offline
-      ? ""
-      : link(
-          "admin",
-          '<span class="sr">' + label("admin") + "</span>",
-          "adminShortcut plain",
-          "Lock",
-        ).replace("<a ", '<a title="' + label("admin") + '" ')) +
     btn(
       '<span class="sr">' + t("المزيد", "More") + "</span>",
       more,
@@ -313,7 +297,6 @@ async function render() {
       nav("about") +
       nav("contact") +
       nav("palestine") +
-      nav("admin") +
       (!demo && !db.lectures.length
         ? '<a href="?demo=1#/home">' + t("عرض التجربة", "Try demo") + "</a>"
         : "") +
@@ -676,3 +659,6 @@ function resumeLink(list) {
       )
     : "";
 }
+
+
+
