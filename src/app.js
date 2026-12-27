@@ -89,8 +89,6 @@ let route,
   registration,
   install,
   observer,
-  counted = false,
-  counter = "",
   savedScroll = 0,
   shown = 12;
 const getJSON = async (url) => {
@@ -306,38 +304,6 @@ async function render() {
     requestAnimationFrame(() => {
       if (route === "home") window.scrollTo(0, savedScroll);
     });
-  if (!demo && !offline) visits();
-}
-async function visits() {
-  const s = db.settings;
-  if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(s.counter || "")) return;
-  const host = "https://" + s.counter + ".goatcounter.com";
-  if (!counted && navigator.onLine) {
-    counted = true;
-    const pixel = new Image();
-    pixel.referrerPolicy = "no-referrer";
-    pixel.src = host + "/count?p=/library&cb=" + Date.now();
-    try {
-      const res = await fetch(host + "/counter/TOTAL.json", {
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
-        cache: "no-store",
-      });
-      if (res.ok) {
-        const value = String((await res.json()).count).replace(
-          /[, .\u00a0]/g,
-          "",
-        );
-        if (/^\d+$/.test(value))
-          counter = (Number(value) + Number(s.previous || 0)).toLocaleString(
-            "en-US",
-          );
-      }
-    } catch {}
-  }
-  if ($("#visits") && counter)
-    $("#visits").textContent =
-      t("الزيارات المسجلة", "Recorded visits") + "  " + counter;
 }
 const item = (l, grid = false) =>
   link(
@@ -368,7 +334,7 @@ function home(v) {
     });
   const resume = resumeLink(list);
   const image = `<img class="engraving" alt="" srcset="${compactSurgery} 820w, ${surgery} 1774w" sizes="(max-width: 660px) 95vw, 680px" src="${surgery}" fetchpriority="high">`;
-  const content = `<div class="mastCopy"><div class="kicker">${t("مكتبة الجراحة العامّة", "GENERAL SURGERY LIBRARY")}</div><h1 dir="ltr">${esc(db.settings.name).replace(/(\S+)$/, "<span>$1</span>")}</h1>${field()}<div class="numbers"><span>${icon("BookOpen")}${list.length} ${t("محاضرات", "lectures")}</span><span>${icon("Layers")}${db.categories.length} ${t("قسمًا", "categories")}</span><span id="visits">${!demo && db.settings.previous && !db.settings.counter ? t("رصيد الزيارات الابتدائي", "Initial visit count") + " " + db.settings.previous : ""}</span></div></div>`;
+  const content = `<div class="mastCopy"><div class="kicker">${t("مكتبة الجراحة العامّة", "GENERAL SURGERY LIBRARY")}</div><h1 dir="ltr">${esc(db.settings.name).replace(/(\S+)$/, "<span>$1</span>")}</h1>${field()}<div class="numbers"><span>${icon("BookOpen")}${list.length} ${t("محاضرات", "lectures")}</span><span>${icon("Layers")}${db.categories.length} ${t("قسمًا", "categories")}</span></div></div>`;
   const boot = $("#boot");
   if (boot) {
     boot.removeAttribute("id");
@@ -659,6 +625,9 @@ function resumeLink(list) {
       )
     : "";
 }
+
+
+
 
 
 
