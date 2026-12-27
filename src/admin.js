@@ -384,7 +384,7 @@ const fields = {
   announcements:
     "description:النص~ pinned:تثبيت? important:مهم? start:البداية@ end:النهاية@",
   settings:
-    "name:اسم_المنصة aboutAr:عن_المنصة~ aboutEn:About~ contact:رقم_واتساب_الدولي_أو_البريد~ counter:رمز_موقع_GoatCounter previous:عدد_الزيارات_السابقة_الموثقة# owner:المالك repo:المستودع branch:الفرع",
+    "name:اسم_المنصة aboutAr:عن_المنصة~ aboutEn:About~ contact:رقم_واتساب_الدولي_أو_البريد~ owner:المالك repo:المستودع branch:الفرع",
 };
 function control(spec, x) {
   let [key, label] = spec.split(":"),
@@ -421,7 +421,7 @@ function control(spec, x) {
         ? "<textarea " + a + ">" + value + "</textarea>"
         : type === "?"
           ? '<input type="checkbox" ' + a + (v ? " checked" : "") + ">"
-          : `<input ${a} type="${{ "#": "number", "%": "color", "@": "date" }[type] || "text"}" placeholder="${key === "previous" ? "423" : ""}" value="${type === "%" && !v ? (key === "secondary" ? "#0b1324" : "#0f766e") : value}" min="0">`;
+          : `<input ${a} type="${{ "#": "number", "%": "color", "@": "date" }[type] || "text"}" value="${type === "%" && !v ? (key === "secondary" ? "#0b1324" : "#0f766e") : value}" min="0">`;
   return "<label>" + label.replaceAll("_", " ") + input + "</label>";
 }
 function edit(k, x = { id: uid(), download: false }, files = {}) {
@@ -873,3 +873,6 @@ function bulk() {
     }
   };
 }
+
+
+
