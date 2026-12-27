@@ -1,0 +1,50 @@
+name: Publish Surgical Education Hub
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 13,19 * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: report
+        run: python3 refresh-gaza.py
+      - uses: actions/setup-node@v6
+        if: steps.report.outputs.unchanged != 'yes'
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+        if: steps.report.outputs.unchanged != 'yes'
+      - run: unzip -oq support.zip
+        if: steps.report.outputs.unchanged != 'yes'
+      - run: node validate.js
+        if: steps.report.outputs.unchanged != 'yes'
+      - run: npm run check
+        if: steps.report.outputs.unchanged != 'yes'
+      - run: npm test
+        if: steps.report.outputs.unchanged != 'yes'
+      - run: npm run build
+        if: steps.report.outputs.unchanged != 'yes'
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.report.outputs.unchanged != 'yes'
+        with:
+          path: dist
+      - id: deployment
+        if: steps.report.outputs.unchanged != 'yes'
+        uses: actions/deploy-pages@v4
