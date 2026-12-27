@@ -1,0 +1,16 @@
+{
+  "id": "llq",
+  "titleEn": "Left Lower Quadrant Pain",
+  "titleAr": "ألم الربع السفلي الأيسر",
+  "category": "c12",
+  "lesson": "lessons/llq.html",
+  "sourceName": "llq_algorithm_lecture.html",
+  "featured": false,
+  "order": 10,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 118927
+}

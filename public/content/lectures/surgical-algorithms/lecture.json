@@ -1,0 +1,16 @@
+{
+  "id": "surgical-algorithms",
+  "titleEn": "Surgical Algorithms by Specialty",
+  "titleAr": "خوارزميات الجراحة الإسعافية والشائعة حسب التخصص",
+  "category": "c1",
+  "lesson": "lessons/surgical-algorithms.html",
+  "sourceName": "surgery_algorithms_by_specialty.html",
+  "featured": true,
+  "order": 1,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 291045
+}

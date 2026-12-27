@@ -1,0 +1,16 @@
+{
+  "id": "medicine",
+  "titleEn": "Internal Medicine by System",
+  "titleAr": "خوارزميات الباطنية الإسعافية والشائعة حسب الجهاز",
+  "category": "medicine",
+  "lesson": "lessons/medicine.html",
+  "sourceName": "internal_medicine_algorithms_by_system.html",
+  "featured": true,
+  "order": 6,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 221898
+}

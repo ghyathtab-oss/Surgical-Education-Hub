@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./lesson.css"><script src="./mermaid.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>المقاربة التشخيصية الخوارزمية — ألم الربع العلوي الأيسر</title>
+
+
+
+<style>
+  :root{
+    --ink:#17211f; --paper:#f4f1e9; --panel:#ffffff;
+    --teal:#0e3b3a; --teal-2:#155e56; --coral:#b3452f; --coral-soft:#f0e0d8;
+    --gold:#a9822f; --line:#d9d2c2; --muted:#5c6864;
+    --pearl-bg:#fff8e6; --pearl-border:#c99a2e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:16px;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.85;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 40px;}
+
+  header.hero{background:linear-gradient(160deg,var(--teal) 0%,#0a2a29 100%);color:#f4f1e9;padding:56px 24px 44px;position:relative;overflow:hidden;}
+  header.hero .wrap{position:relative;z-index:2;padding-bottom:0;}
+  .eyebrow{font-family:'Almarai',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;}
+  h1.title{font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);margin:0 0 14px;line-height:1.4;}
+  .subtitle{font-size:16px;color:#cfe3df;max-width:780px;margin:0 0 6px;}
+  .meta-line{font-size:13px;color:#9fc4bd;margin-top:16px;}
+
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:-26px auto 10px;position:relative;z-index:3;max-width:1132px;box-shadow:0 6px 24px rgba(0,0,0,.08);}
+  nav.toc h2{font-family:'Almarai',sans-serif;font-size:15px;color:var(--teal);margin:0 0 12px;}
+  nav.toc ol{margin:0;padding-inline-start:22px;columns:2;column-gap:32px;}
+  nav.toc li{margin-bottom:8px;font-size:14px;}
+  nav.toc a{color:var(--coral);text-decoration:none;font-weight:700;font-family:'Almarai',sans-serif;font-size:13.5px;}
+  nav.toc a span{color:var(--ink);font-weight:400;font-family:'Tajawal',sans-serif;margin-inline-start:6px;}
+  @media(max-width:720px){nav.toc ol{columns:1;}}
+
+  section.block{padding:46px 0 6px;border-top:3px solid var(--teal);}
+  section.block:first-of-type{border-top:none;}
+  .block-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+  .block-badge{font-family:'Almarai',sans-serif;font-weight:800;font-size:14px;color:#fff;background:var(--teal);
+    width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+  h2.block-title{font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,27px);color:var(--teal);margin:0;}
+  h2.block-title .en{display:block;font-family:'Tajawal',sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px;}
+  .block-intro{color:var(--muted);font-size:14.5px;max-width:860px;margin:14px 0 0;}
+
+  table.hx{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;background:var(--panel);border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  table.hx th{background:var(--teal);color:#fff;font-family:'Almarai',sans-serif;font-weight:700;font-size:13px;padding:12px 14px;text-align:right;}
+  table.hx td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;}
+  table.hx tr:nth-child(even) td{background:#fbfaf6;}
+  table.hx td.q{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);width:28%;}
+  table.hx td.y{color:#5c2a1c;}
+
+  .exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;}
+  @media(max-width:760px){.exam-grid{grid-template-columns:1fr;}}
+  .exam-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+  .exam-card h3{font-family:'Almarai',sans-serif;font-size:15.5px;color:var(--coral);margin:0 0 8px;}
+  .exam-card p{font-size:14.5px;margin:0 0 8px;color:#33403c;}
+  .exam-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .stat-pill{background:var(--coral-soft);color:#5c2a1c;font-size:12.5px;font-family:'Almarai',sans-serif;font-weight:700;padding:5px 11px;border-radius:999px;}
+
+  .algo-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:24px;overflow-x:auto;}
+  .algo-wrap pre.mermaid{background:transparent;}
+  .algo-caption{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:30px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 26px;background:linear-gradient(180deg,#fbfaf6,var(--panel));border-bottom:1px solid var(--line);}
+  .card-num{font-family:'Almarai',sans-serif;font-weight:800;font-size:13px;color:var(--gold);letter-spacing:.5px;}
+  .card-title{font-family:'Almarai',sans-serif;font-weight:800;font-size:22px;color:var(--teal);margin:4px 0 2px;}
+  .card-title .en{font-family:'Tajawal',sans-serif;font-weight:400;font-size:14px;color:var(--muted);display:block;margin-top:3px;}
+  .freq-badge{font-size:12px;font-family:'Almarai',sans-serif;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;margin-top:4px;}
+  .freq-high{background:#e6efe6;color:#2c6b3f;}
+  .freq-mid{background:#fbeadb;color:#a15a12;}
+  .freq-low{background:#f2e1e1;color:#a13333;}
+  .card-body{padding:6px 26px 26px;}
+  .section{padding:16px 0;border-bottom:1px solid #efece2;}
+  .section:last-child{border-bottom:none;}
+  .section h4{font-family:'Almarai',sans-serif;font-weight:700;font-size:14.5px;color:var(--coral);margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .section h4::before{content:"";width:6px;height:6px;background:var(--coral);border-radius:50%;display:inline-block;}
+  .section p,.section li{font-size:15px;color:#33403c;}
+  .section ul{margin:0;padding-inline-start:20px;}
+  .section ul li{margin-bottom:6px;}
+  .sub{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);font-size:14px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:720px){.two-col{grid-template-columns:1fr;}}
+  .key-diff{background:var(--coral-soft);border-inline-start:4px solid var(--coral);border-radius:8px;padding:14px 18px;margin-top:6px;}
+  .key-diff p{margin:0;color:#5c2a1c;font-size:14.5px;}
+
+  .pearl-box{background:var(--pearl-bg);border:1px solid var(--pearl-border);border-radius:10px;padding:16px 20px;margin:16px 0 0;}
+  .pearl-h{font-family:'Almarai',sans-serif;font-weight:800;font-size:14px;color:#7a5a0a;margin:0 0 8px;}
+  .pearl-box p{font-size:14.5px;color:#4a3a10;margin:0 0 8px;}
+  .pearl-box p:last-child{margin-bottom:0;}
+  .pearl-box p.citation{font-size:12.5px;color:#8a6f2a;font-style:italic;}
+
+  footer.final{margin-top:60px;padding:34px 24px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;background:#fbfaf6;}
+  footer.final b{color:var(--teal);}
+  .back-top{display:inline-block;margin-top:14px;font-size:13px;color:var(--coral);text-decoration:none;font-family:'Almarai',sans-serif;font-weight:700;}
+  .refs{max-width:860px;margin:18px auto 0;text-align:right;font-size:13px;color:var(--muted);}
+  .refs li{margin-bottom:6px;}
+
+  @media print{
+    header.hero{background:var(--teal) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section.block{break-before:page;}
+    .card{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<a id="top"></a>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">محاضرة متقدمة — المقاربة الخوارزمية لألم الربع العلوي الأيسر</span>
+    <h1 class="title">التشخيص التفريقي الدقيق لألم الربع العلوي الأيسر<br>من القصة المرضية والفحص السريري إلى التشخيص النهائي</h1>
+    <p class="subtitle">مقاربة خوارزمية منظمة لأطباء الإقامة في الجراحة العامة والباطنة الهضمية، مع محور طحالي أساسي (الرضّ والتمزق والاحتشاء) وآلية مرضية مفصّلة، مبنية على أحدث المعايير العلمية (WSES 2017 Spleen Trauma، AAST Organ Injury Scale، ESC 2019 PE Guidelines) مع ملاحظات عملية ودقة تشخيصية لكل حالة.</p>
+    <p class="meta-line">يُنصح باستخدام هذا الدليل مع دليلي "المقاربة الخوارزمية لألم الربع العلوي الأيمن" و"التشخيص التفريقي الشامل لألم البطن" كمراجع تكميلية.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>فهرس المحتويات</h2>
+  <ol>
+    <li><a href="#history">01</a><span>المقاربة المنهجية للقصة المرضية</span></li>
+    <li><a href="#exam">02</a><span>الفحص السريري الموجّه والعلامات النوعية</span></li>
+    <li><a href="#pathophys">03</a><span>الآلية الفيزيولوجية المرضية الأساسية</span></li>
+    <li><a href="#algorithm">04</a><span>الخوارزميات التشخيصية الأربع (0, A, B, C)</span></li>
+    <li><a href="#cards">05</a><span>البطاقات التشخيصية التفصيلية (22 سبباً)</span></li>
+    <li><a href="#refs">06</a><span>قائمة المراجع العلمية</span></li>
+  </ol>
+</nav>
+
+<!-- ============ SECTION 1: HISTORY ============ -->
+<section class="block" id="history">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">01</div>
+      <h2 class="block-title">المقاربة المنهجية للقصة المرضية<span class="en">Systematic History-Taking Framework</span></h2>
+    </div>
+    <p class="block-intro">إطار SOCRATES الموسّع مطبّقاً على ألم الربع العلوي الأيسر، مع تركيز خاص على أسئلة الرضّ والنشاط البدني الحديث نظراً لمحورية الطحال في هذه المنطقة.</p>
+
+    <table class="hx">
+      <tr><th>المحور</th><th>السؤال الدقيق</th><th>القيمة التشخيصية</th></tr>
+      <tr>
+        <td class="q">أولوية مطلقة — الرضّ</td>
+        <td>هل وُجد أي رضّ مباشر حديث (حادث سير، سقوط، ضربة رياضية) على الجانب الأيسر من الصدر أو البطن، ولو بسيطاً؟</td>
+        <td class="y">يجب طرح هذا السؤال قبل أي سؤال آخر — إصابة الطحال لا تحتمل التأخير التشخيصي، وحتى رضّ "بسيط" قد يسبب تمزقاً تحت محفظي مؤجلاً.</td>
+      </tr>
+      <tr>
+        <td class="q">S — الموقع (Site)</td>
+        <td>هل الألم محصور بالمراق الأيسر أم يمتد نحو الشرسوف أو الخاصرة؟</td>
+        <td class="y">امتداد شرسوفي يرجّح مصدراً بنكرياسياً أو معدياً؛ امتداد خاصرة يرجّح مصدراً كلوياً.</td>
+      </tr>
+      <tr>
+        <td class="q">O — البداية (Onset)</td>
+        <td>متى بدأ الألم؟ مفاجئة أم تدريجية؟ هل سبقها نشاط بدني أو إجراء تنظيري حديث؟</td>
+        <td class="y">بداية مفاجئة صاعقة بعد نشاط بدني → فكر بتمزق طحال تلقائي أو أم دم شريانية؛ بعد تنظير قولون حديث → إصابة طحال عرضية.</td>
+      </tr>
+      <tr>
+        <td class="q">C — الصفة (Character)</td>
+        <td>هل هو ثابت، تشنجي، أم طاعن يزداد بالتنفس؟</td>
+        <td class="y">ثابت شديد مفاجئ → رضّ/تمزق/احتشاء؛ تشنجي نوبي → كلوي؛ طاعن مرتبط بالتنفس → رئوي/جنبي.</td>
+      </tr>
+      <tr>
+        <td class="q">R — الانتشار (Radiation)</td>
+        <td>هل ينتشر الألم نحو الكتف اليسرى (علامة كِهر)؟</td>
+        <td class="y">انتشار للكتف اليسرى يدعم بقوة وجود دم أو سائل تحت الحجاب الأيسر — راجع الآلية الفيزيولوجية في القسم 03.</td>
+      </tr>
+      <tr>
+        <td class="q">A — الأعراض المرافقة</td>
+        <td>حمى؟ أعراض كثرة وحيدات عدائية (التهاب بلعوم، إعياء)؟ تاريخ سفر لمنطقة موبوءة بالملاريا؟ فقر دم منجلي معروف؟ أعراض بولية؟</td>
+        <td class="y">كل سؤال يوجّه مباشرة نحو فرع مختلف من الخوارزمية — كثرة الوحيدات، الملاريا، الأزمة المنجلية، أو السبب الكلوي.</td>
+      </tr>
+      <tr>
+        <td class="q">T — التوقيت (Timing)</td>
+        <td>هل يرتبط الألم بوجبة دسمة (بنكرياس) أم بدورة الطمث أم بمنتصف الدورة الشهرية (عند النساء)؟</td>
+        <td class="y">يساعد على تفريق الأسباب الهضمية عن النسائية عند تداخل الألم نحو أسفل البطن الأيسر.</td>
+      </tr>
+      <tr>
+        <td class="q">E — المشددات/المخففات</td>
+        <td>هل يزداد بالتنفس العميق أو السعال؟ هل يخف بوضعية معينة؟</td>
+        <td class="y">تفاقم مع التنفس العميق يرجّح سبباً رئوياً أو تهيّجاً حجابياً من دم/سائل تحت الحجاب.</td>
+      </tr>
+      <tr>
+        <td class="q">S — الشدة (Severity)</td>
+        <td>قيّم الشدة من 1-10، وقارنها بأعراض سابقة (خصوصاً عند مرضى فقر الدم المنجلي: "هل هذا يشبه أزماتك المعتادة؟").</td>
+        <td class="y">ألم لا يشبه أي ألم سابق مع عدم تناسب مع الفحص → فكر بالاحتشاء أو التمزق.</td>
+      </tr>
+      <tr>
+        <td class="q">أسئلة إنذار إضافية</td>
+        <td>فقر دم منجلي معروف؟ تليّف كبدي/تليّف بنكرياس مزمن؟ حمل حالي (خصوصاً ثلث ثالث)؟ عوامل خطر قلبية؟ تاريخ التهاب رتوج؟ ورم دموي معروف (لمفوما/ابيضاض)؟</td>
+        <td class="y">كل سؤال يوجّه مباشرة نحو فرع مختلف: أزمة احتباس طحالي، تجلط وريد طحالي، تمزق أم دم شريانية، احتشاء قلبي، التهاب رتوج ثنية طحالية، أو ارتشاح ورمي طحالي.</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: EXAM ============ -->
+<section class="block" id="exam">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">02</div>
+      <h2 class="block-title">الفحص السريري الموجّه والعلامات النوعية<span class="en">Targeted Physical Examination</span></h2>
+    </div>
+    <p class="block-intro">علامات فحص خاصة بتقييم الطحال والمراق الأيسر، مع دقتها التشخيصية الموثقة حيث توفرت.</p>
+
+    <div class="exam-grid">
+      <div class="exam-card">
+        <h3>علامة كِهر (Kehr's Sign)</h3>
+        <p>ألم منعكس بالكتف اليسرى من تهيّج حجابي بدم أو سائل متجمع تحته — يُبرَز بوضع المريض بوضعية ترندلينبرغ (رفع الطرفين السفليين) لتقريب الدم المتجمع من الحجاب الحاجز.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">علامة نوعية عالية عند وجودها</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>علامة كاستل (Castell's Sign — Splenic Percussion Sign)</h3>
+        <p>قرع أدنى حيز وربي أيسر (9th intercostal space) على الخط الإبطي الأمامي أثناء الشهيق والزفير — تحوّل الصوت من رنّان إلى معتم مع الشهيق يرجّح تضخم طحال.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">حساسية ~60-80%</span>
+          <span class="stat-pill">نوعية ~70-90%</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>مساحة تراوبي (Traube's Space Dullness)</h3>
+        <p>منطقة رنّانة طبيعياً بالقرع بين الضلع 6 والحافة الضلعية اليسرى (فوق فقاعة المعدة الهوائية) — فقدان الرنين الطبيعي (تعتيم) يرجّح تضخم طحال أو تجمّع سائل مجاور، لكن حساسيته منخفضة نسبياً عند البدانة أو امتلاء المعدة.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">نوعية محدودة بعوامل مشوِّشة عديدة</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>علامة بالانس (Ballance's Sign)</h3>
+        <p>تعتيم ثابت بالقرع في الخاصرة اليسرى مع تعتيم متحرك (يتغيّر بالوضعية) في الخاصرة اليمنى — يرجّح ورماً دموياً حول الطحال متجلطاً (ثابت) مع دم حر متحرك في باقي البطن؛ علامة كلاسيكية لتمزق الطحال لكنها نادرة الظهور عملياً.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">نوعية عالية، حساسية منخفضة جداً</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>إيلام زاوية الضلع الفقرية اليسرى (CVAT)</h3>
+        <p>نفس التقنية الموصوفة للجانب الأيمن — قرع لطيف بقبضة اليد على زاوية الضلع الفقرية الخلفية اليسرى، ألم حاد يدعم المنشأ الكلوي.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">حساسية عالية (~80-90%)</span>
+          <span class="stat-pill">نوعية منخفضة نسبياً</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>فرك طحالي (Splenic Friction Rub)</h3>
+        <p>صوت فرك يُسمع بالسماعة فوق المراق الأيسر أثناء التنفس، ينتج من التهاب المحفظة الطحالية (كما في الاحتشاء الطحالي) الملامسة للصفاق الجداري المجاور — علامة نوعية لكن نادرة الاكتشاف.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">يدعم بقوة الاحتشاء الطحالي عند وجوده</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pathophys">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">—</div>
+      <h2 class="block-title">الآلية الفيزيولوجية المرضية الأساسية لألم المراق الأيسر<span class="en">Core Pathophysiology of LUQ Pain</span></h2>
+    </div>
+    <p class="block-intro">الطحال هو محور هذه المنطقة تشريحياً، وفهم خصائصه الميكانيكية الفريدة (عضو شديد التوعية، محاط بمحفظة رقيقة نسبياً، ومثبت بأربطة رخوة قابلة للشد) هو مفتاح تفسير لماذا يهيمن الرضّ والتمزق على هذا الربع أكثر من أي منطقة بطنية أخرى.</p>
+
+    <div class="exam-grid" style="grid-template-columns:1fr;">
+      <div class="exam-card">
+        <h3>1) آلية الألم المنعكس نحو الكتف اليسرى (علامة كِهر — Kehr's Sign)</h3>
+        <p>السطح العلوي للطحال ملاصق مباشرة للسطح السفلي الأيسر للحجاب الحاجز؛ أي دم أو سائل يتجمع تحت الحجاب الأيسر (من تمزق طحالي أو تمزق أم دم) يهيّج الألياف الحسية الحجابية المحيطية التي يعصّبها العصب الحجابي (C3-C5) — وهو نفس العصب الذي يُعصّب جلد الكتف والعنق الوحشي جنينياً، فيُفسِّر الدماغ الإشارة القادمة من الحجاب الحاجز خطأً كأنها قادمة من الكتف. تتجلى هذه الظاهرة بوضوح أكبر عند الاستلقاء أو رفع الطرفين السفليين (يقرّب الدم المتجمع من الحجاب الحاجز)، وهذا أساس مناورة الفحص السريري "وضعية ترندلينبرغ" لإبراز العلامة عند الشك السريري.</p>
+      </div>
+      <div class="exam-card">
+        <h3>2) آلية الاحتشاء الطحالي (التروية الدموية الطرفية/Terminal End-Arterial Supply)</h3>
+        <p>يتروّى الطحال عبر الشريان الطحالي الذي يتفرع داخل العضو لشرايين قطعية طرفية (End-arteries) محدودة التفاغر البيني فيما بينها — خلافاً لأعضاء أخرى ذات شبكة تروية جانبية غنية (كالكبد)؛ هذا التصميم التشريحي يجعل انسداد أي فرع شرياني (من صمة، خثار موضعي، أو التواء وعائي) يُنتج منطقة احتشاء إسفينية الشكل حادة الحدود (الشكل الكلاسيكي بالتصوير المقطعي) دون إمكانية تعويض جانبي فعّال، وهذا يُفسّر لماذا تحدث احتشاءات الطحال بسهولة أكبر نسبياً من أعضاء أخرى عند انسداد وعائي محدود.</p>
+      </div>
+      <div class="exam-card">
+        <h3>3) آلية ارتفاع الضغط البابي الأيسر المعزول (تجلط الوريد الطحالي)</h3>
+        <p>التهاب البنكرياس (خصوصاً المزمن أو الحاد المتكرر المصيب للذيل) الملاصق تشريحياً للوريد الطحالي يسبب التهاباً وتليّفاً حول الوريد يؤدي لتجلطه الموضعي؛ بما أن الوريد الطحالي يُصرِّف الدم من الطحال والمعدة القريبة قبل انضمامه للوريد البابي الرئيسي (عبر الوريد المساريقي العلوي)، فإن انسداده يرفع الضغط فقط في الدوران الطحالي-المعدي المحلي (لا الدوران البابي الكبدي الشامل) — فتتشكل دوالي معدية معزولة (عادة في قاع المعدة) دون دوالي مريئية مرافقة، وهذا التمييز التشريحي الدقيق هو سبب كون استئصال الطحال وحده علاجاً جذرياً شافياً هنا، خلافاً لإدارة ارتفاع الضغط البابي الكبدي الشاملة المعقّدة.</p>
+      </div>
+      <div class="exam-card">
+        <h3>4) آلية التمزق ذو المرحلتين وهشاشة المحفظة الطحالية المكتسبة</h3>
+        <p>المحفظة الطحالية رقيقة نسبياً مقارنة بقوة ودفق متنها الوعائي الداخلي الغني؛ الرضّ أو الشد الميكانيكي قد يُحدث تمزقاً تحت محفظياً محدوداً (ورم دموي محصور دون انثقاب محفظي كامل) يبقى "مستقراً" ظاهرياً لأيام إلى أسابيع قبل أن يتوسع الورم الدموي تدريجياً ويتجاوز قوة احتمال المحفظة المتبقية، فينفجر فجأة كتمزق حر متأخر — هذا هو نفس المبدأ الفيزيائي الكامن وراء "التمزق ذو المرحلتين" الموصوف في كل من الرضّ المباشر، تمزق أم الدم الشريانية الطحالية، والتمزق التلقائي المرتبط بكثرة الوحيدات العدائية أو الملاريا — فالمحفظة في كل هذه الحالات تصل لحالة إجهاد ميكانيكي حرج قبل الانهيار الكامل المفاجئ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 3: ALGORITHM ============ -->
+<section class="block" id="algorithm">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">04</div>
+      <h2 class="block-title">الخوارزميات التشخيصية الأربع<span class="en">Four-Part Master Diagnostic Algorithm</span></h2>
+    </div>
+    <p class="block-intro">أربع خوارزميات متكاملة: بوابة فرز أولى شاملة (0) تفصل الرضّ أولاً (محوري هنا أكثر من أي منطقة أخرى) ثم الحمى ثم مدة الأعراض، تتفرع منها خوارزمية الحمى (A) وخوارزمية الألم الحاد بلا حمى (B) وخوارزمية الحالات المزمنة/العرضية (C) — تصل مجتمعة لكل تشخيص من البطاقات الاثنتين والعشرين.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:28px 0 4px;">الخوارزمية (0) — بوابة الفرز الأولى الشاملة</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  S0["ألم الربع العلوي الأيسر<br/>أي مريض، أي عرض"] --> S1{"تاريخ رضّ مباشر حديث<br/>(حتى لو بسيطاً)<br/>على الجانب الأيسر؟"}
+  S1 -->|نعم| T1{"عوامل مؤهبة سابقة:<br/>كثرة وحيدات عدائية نشطة،<br/>ملاريا، أو ورم طحالي معروف؟"}
+  T1 -->|نعم أي منها| T2["قد يكون الرضّ البسيط<br/>كافياً لتمزق طحال هش مسبقاً<br/>⚠ اخفض عتبة الشك كثيراً"]
+  T1 -->|لا| T3["<b>تمزق الطحال الرضّي</b><br/>Traumatic Splenic Rupture<br/>⚠ FAST ثم CT بالصبغة<br/>راقب التمزق ذا المرحلتين"]
+  T2 --> T3
+
+  S1 -->|لا| S1b{"نشاط بدني شاق حديث<br/>أو تنظير قولون خلال أيام<br/>+ لا رضّ خارجي مباشر؟"}
+  S1b -->|نعم| S1c{"أعراض كثرة وحيدات عدائية<br/>نشطة أو حديثة؟"}
+  S1c -->|نعم| T4["<b>تمزق طحال تلقائي</b><br/>(كثرة الوحيدات العدائية)<br/>⚠ FAST/CT عاجل"]
+  S1c -->|لا، تنظير قولون حديث| T5["<b>إصابة طحال عرضية/متأخرة</b><br/>Iatrogenic Splenic Injury<br/>⚠ CT بالصبغة عاجل"]
+
+  S1b -->|لا| S2{"حمى أو قشعريرة<br/>حالياً أو خلال 24 ساعة؟"}
+  S2 -->|نعم| ALGOA["⟶ تابع في الخوارزمية (A)"]
+  S2 -->|لا، لكن<br/>ألم مزمن >4 أسابيع<br/>أو اكتشاف عرضي بالتصوير| ALGOC["⟶ تابع في الخوارزمية (C)<br/>الأسباب الجراحية غير الإسعافية"]
+  S2 -->|لا، ألم حاد<br/>حديث <4 أسابيع| ALGOB["⟶ تابع في الخوارزمية (B)"]
+
+  style T3 fill:#f2e1e1,stroke:#a13333
+  style T4 fill:#f2e1e1,stroke:#a13333
+  style T5 fill:#f2e1e1,stroke:#a13333
+</pre>
+    </div>
+    <p class="algo-caption">الرضّ (مهما بدا بسيطاً) هو البوابة الأولى المطلقة هنا؛ عوامل الهشاشة الطحالية المسبقة (كثرة الوحيدات، الملاريا، الورم) تخفض عتبة الشك بشدة حتى مع رضّ خفيف جداً.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الخوارزمية (A) — ألم الربع العلوي الأيسر مع حمى أو قشعريرة</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  A0["قادم من الخوارزمية (0)<br/>حمى/قشعريرة = نعم"] --> A1{"فقر دم منجلي معروف<br/>+ شحوب مفاجئ<br/>+ تضخم طحال حاد؟"}
+  A1 -->|نعم| D1["<b>أزمة الاحتباس الطحالي المنجلي</b><br/>⚠ نقل دم فوري<br/>لا تنتظر تأكيداً مخبرياً"]
+
+  A1 -->|لا| A2{"تاريخ سفر حديث لمنطقة<br/>موبوءة بالملاريا<br/>+ حمى دورية نموذجية؟"}
+  A2 -->|نعم| A3{"ألم مفاجئ شديد<br/>+ علامات صدمة؟"}
+  A3 -->|نعم| D2["<b>تمزق طحال ملاريوي</b><br/>⚠ CT عاجل + احفظ الطحال<br/>إن أمكن (خطر OPSI)"]
+  A3 -->|لا| D3["<b>ملاريا مع تضخم طحال تفاعلي</b><br/>⚑ مسحة دم سميكة/رقيقة"]
+
+  A2 -->|لا| A4{"أعراض كثرة وحيدات عدائية<br/>نشطة (بلعوم، عقد، إعياء)<br/>+ ألم مفاجئ جديد؟"}
+  A4 -->|نعم| D4["<b>تمزق طحال تلقائي</b><br/>(كثرة الوحيدات)<br/>⚠ فحص عاجل، لا تطمئن<br/>لتفسير 'تضخم طحال بسيط'"]
+
+  A4 -->|لا| A5{"تاريخ التهاب بنكرياس حاد<br/>أو مزمن (حالي أو سابق)<br/>+ ألم شرسوفي-مراقي أيسر؟"}
+  A5 -->|نعم| A6{"ارتفاع الليباز<br/>3 أضعاف الطبيعي؟"}
+  A6 -->|نعم| D5["<b>التهاب البنكرياس الحاد</b><br/>(ذيل البنكرياس)<br/>⚑ دوبلر وريد طحالي عند<br/>نزف هضمي لاحق"]
+  A6 -->|لا، لكن كتلة مجسوسة<br/>+ تاريخ التهاب سابق| D6["<b>كيس كاذب بنكرياسي معقّد</b><br/>⚠ انفِ أم دم كاذبة<br/>قبل أي تصريف"]
+
+  A5 -->|لا| A7{"سعال/بلغم بارزان<br/>+ تسرّع تنفس؟"}
+  A7 -->|نعم| D7["<b>التهاب رئوي/جنبي</b><br/>بالفص السفلي الأيسر"]
+
+  A7 -->|لا| A8{"ضيق نفس مفاجئ<br/>+ عوامل خطر خثارية<br/>+ فحص بطني طبيعي؟"}
+  A8 -->|نعم| D8["<b>الانصمام الرئوي</b><br/>⚠ معايير ويلز ثم CTPA"]
+
+  A8 -->|لا| A9{"تغيّر عادات تبرز تدريجي<br/>+ ألم ثابت متصاعد<br/>فوق 50 سنة؟"}
+  A9 -->|نعم| A10{"تيبّس/إيلام ارتدادي<br/>موضعي فوق المراق الأيسر؟"}
+  A10 -->|نعم| D9["<b>التهاب رتوج الثنية الطحالية</b><br/>⚑ CT بالصبغة يحسم التشخيص"]
+  A10 -->|لا، لكن فقر دم<br/>أو دم خفي بالبراز| D10["<b>اشتباه ورم قولوني بالثنية</b><br/>⚑ خطّط لتنظير قولون"]
+
+  A9 -->|لا| A11{"إيلام زاوية الضلع<br/>الفقرية اليسرى<br/>+ أعراض بولية سفلية؟"}
+  A11 -->|نعم| D11["<b>التهاب الحويضة والكلية اليسرى</b>"]
+
+  A11 -->|لا| A12{"تاريخ جراحة بطنية<br/>علوية يسرى حديثة؟"}
+  A12 -->|نعم| D12["<b>الخراج تحت الحجابي الأيسر</b>"]
+
+  A12 -->|لا| A13{"حمى متموجة مزمنة<br/>+ تعرّق ليلي + كتلة طحالية؟"}
+  A13 -->|نعم| D13["<b>خراج الطحال</b>"]
+
+  A13 -->|لا| D14["إعادة تقييم شاملة<br/>+ فحص فوق صوتي + CT بالصبغة"]
+
+  style D1 fill:#f2e1e1,stroke:#a13333
+  style D2 fill:#f2e1e1,stroke:#a13333
+  style D4 fill:#f2e1e1,stroke:#a13333
+  style D8 fill:#f2e1e1,stroke:#a13333
+  style D6 fill:#fbeadb,stroke:#a15a12
+</pre>
+    </div>
+    <p class="algo-caption">العقد الحمراء = إسعاف فوري لا يحتمل التأخير؛ العقدة البرتقالية = تستوجب حذراً إجرائياً خاصاً (لا تصرّف دون نفي أم دم كاذبة أولاً).</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الخوارزمية (B) — ألم الربع العلوي الأيسر بدون حمى</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  B0["قادم من الخوارزمية (0)<br/>حمى = لا، ألم حاد <4 أسابيع"] --> B1{"حامل (خصوصاً ثلث ثالث)<br/>+ ألم مفاجئ شديد<br/>± استقرار مخادع ثم انهيار؟"}
+  B1 -->|نعم| D15["<b>تمزق أم الدم الشريانية الطحالية</b><br/>⚠⚠ لا تؤخّر — فكّر به قبل<br/>انفكاك المشيمة تلقائياً"]
+
+  B1 -->|لا| B2{"تليّف كبدي معروف<br/>أو تليّف بنكرياس مزمن<br/>+ نزف هضمي علوي غير مفسَّر؟"}
+  B2 -->|نعم| D16["<b>تجلط الوريد الطحالي</b><br/>(ارتفاع ضغط بابي أيسر معزول)<br/>⚑ تضخم طحال بلا تضخم كبد"]
+
+  B2 -->|لا| B3{"عوامل خطر قلبية<br/>+ تعرّق + انتشار ذراع/فك؟"}
+  B3 -->|نعم| D17["<b>احتشاء الجدار الوحشي/الأمامي</b><br/>⚠ اطلب ECG فوراً"]
+
+  B3 -->|لا| B4{"تاريخ تنظير معدي/<br/>انثقاب قرحة معروفة<br/>+ بداية مفاجئة صاعقة<br/>+ تيبّس شامل؟"}
+  B4 -->|نعم| D18["<b>انثقاب قرحة معدية</b><br/>(جدار خلفي/انحناء كبير)<br/>⚠ هواء حر تحت الحجاب"]
+
+  B4 -->|لا| B5{"ضيق نفس مفاجئ<br/>+ عوامل خطر خثارية<br/>+ فحص بطني طبيعي؟"}
+  B5 -->|نعم| D19["<b>الانصمام الرئوي</b><br/>⚠ معايير ويلز ثم CTPA"]
+
+  B5 -->|لا| B6{"ألم بعد وجبة<br/>+ انتفاخ، يخف بعد<br/>تبرز أو خروج غازات؟"}
+  B6 -->|نعم| D20["<b>متلازمة الثنية الطحالية</b><br/>(احتباس غازي وظيفي)<br/>⚑ تشخيص استبعادي"]
+
+  B6 -->|لا| B7{"ألم تشنجي نوبي شديد<br/>لا وضعية مريحة<br/>+ بيلة دموية؟"}
+  B7 -->|نعم| D21["<b>المغص الكلوي/الحالبي الأيسر</b>"]
+
+  B7 -->|لا| D22["إعادة تقييم شاملة<br/>+ فحص فوق صوتي للمراق الأيسر"]
+
+  style D15 fill:#f2e1e1,stroke:#a13333
+  style D17 fill:#f2e1e1,stroke:#a13333
+  style D18 fill:#f2e1e1,stroke:#a13333
+  style D19 fill:#f2e1e1,stroke:#a13333
+</pre>
+    </div>
+    <p class="algo-caption">العقد الحمراء = إسعاف فوري؛ لاحظ خطورة الخلط بين تمزق أم الدم الطحالية وانفكاك المشيمة عند الحامل — السؤال عن "استقرار مخادع ثم انهيار" حاسم.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الخوارزمية (C) — الأسباب الجراحية والورمية غير الإسعافية (مزمن / عرضي)</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  G0["قادم من الخوارزمية (0)<br/>ألم مزمن >4 أسابيع<br/>أو اكتشاف عرضي بالتصوير"] --> G1{"تضخم طحال ضخم تدريجي<br/>+ أعراض باء جهازية<br/>(حمى، تعرّق ليلي، فقدان وزن)؟"}
+
+  G1 -->|نعم| G2["<b>ارتشاح لمفومي/لوكيميائي للطحال</b><br/>⚑ تعداد دم كامل + مسحة محيطية<br/>⚠ تجنّب الجس العنيف المتكرر"]
+
+  G1 -->|لا| G3{"تغيّر تدريجي في عادات<br/>التبرز + فقر دم مزمن<br/>+ ألم مراقي أيسر متصاعد؟"}
+  G3 -->|نعم| G4["<b>اشتباه ورم قولوني بالثنية الطحالية</b><br/>⚑ تنظير قولون كامل إلزامي"]
+
+  G3 -->|لا| G5{"نوبات ألم متكررة بعد الوجبات<br/>+ انتفاخ يخف بالتبرز/الغازات<br/>+ فحص وتصوير طبيعيان؟"}
+  G5 -->|نعم| G6["<b>متلازمة الثنية الطحالية</b><br/>(وظيفية — تشخيص استبعادي)"]
+
+  G5 -->|لا| G7{"تاريخ التهاب بنكرياس مزمن<br/>+ تضخم طحال بلا تضخم كبد<br/>+ دوالي معدية معزولة؟"}
+  G7 -->|نعم| G8["<b>تجلط وريد طحالي مزمن</b><br/>⚑ استئصال طحال علاج جذري شافٍ"]
+
+  G7 -->|لا| G9{"كيس كاذب بنكرياسي<br/>مستقر معروف<br/>بلا أعراض حادة جديدة؟"}
+  G9 -->|نعم| G10["<b>متابعة دورية بالتصوير</b><br/>(لا تدخل ما لم يتعقّد)"]
+
+  G9 -->|لا| G11["إعادة تقييم<br/>+ استشارة أورام دموية/أشعة تداخلية"]
+
+  style G2 fill:#fbeadb,stroke:#a15a12
+  style G4 fill:#fbeadb,stroke:#a15a12
+  style G8 fill:#e6efe6,stroke:#2c6b3f
+</pre>
+    </div>
+    <p class="algo-caption">هذه الخوارزمية للحالات المزمنة أو المكتشفة عرضياً — العقد البرتقالية تعني "يستوجب إحالة لتخطيط متخصص" لا إسعافاً فورياً.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: CARDS ============ -->
+<section class="block" id="cards">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">05</div>
+      <h2 class="block-title">البطاقات التشخيصية التفصيلية<span class="en">22 Detailed Diagnostic Cards — Surgical &amp; Medical</span></h2>
+    </div>
+    <p class="block-intro">كل بطاقة تغطي الآلية المرضية (حيث تنطبق)، نمط الألم، الموقع والانتقال، الأعراض والعلامات المرافقة، المضاعفات، نقطة تفريقية مفتاحية، وملاحظة عملية مرتبطة بأحدث الأدلة العلمية. <b>البطاقات 1-12 أسباب أساسية (من الدليل الشامل)؛ 13-17 جراحية إضافية؛ 18-22 باطنية إضافية.</b></p>
+
+    <div class="grid">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">01</div>
+          <div class="card-title">تمزق الطحال (رضّي أو تلقائي)<span class="en">Splenic Rupture — Traumatic / Spontaneous</span></div>
+        </div>
+        <div class="freq-badge freq-mid">متوسط الشيوع — طارئ جراحي</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p><b class="sub">البداية:</b> مفاجئة عقب رضّ مباشر على الجانب الأيسر من الصدر أو البطن (حادث سير، سقوط، ضربة رياضية)، أو تلقائية نادراً عند طحال متضخم مرضياً (كثرة الوحيدات الخمجية Infectious Mononucleosis، الملاريا، ابيضاض الدم).<br>
+          <b class="sub">الصفة:</b> ألم حاد شديد ثابت، يتفاقم بالتنفس العميق والحركة، وقد يترافق بعلامات صدمة نزفية سريعة التطور إذا كان التمزق كبيراً.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>مراقي أيسر موضعي، مع انتشار مميز نحو الكتف اليسرى (علامة كِهر Kehr's sign — تهيّج الحجاب الحاجز الأيسر من الدم المتجمع) خصوصاً عند الاستلقاء أو رفع الطرفين السفليين (مناورة تريندلينبرغ تُبرز العلامة).</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>شحوب، تعرّق بارد، هبوط ضغط، تسرع قلب — علامات صدمة نزفية حسب حجم النزف.</li>
+              <li>إيلام وتيبّس مراقي أيسر مع علامات كدمات على جدار الصدر/البطن الأيسر في الحالات الرضّية.</li>
+              <li>كسور ضلعية سفلية يسرى مرافقة شائعة (تشير لاحتمال إصابة طحالية مصاحبة).</li>
+              <li>انتفاخ بطني تدريجي مع علامات تهيّج صفاقي معمم عند تراكم الدم.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>صدمة نزفية حادة مهددة للحياة — السبب الأول للوفاة المبكرة في الرضوض البطنية الحادة.</li>
+              <li>تمزق من درجتين (Two-staged rupture): تمزق تحت المحفظة يتأخر انفجاره الحر أياماً إلى أسابيع بعد الحادثة الأصلية — يفسر تدهوراً متأخراً غير متوقع.</li>
+              <li>خراج تحت حجابي أيسر إذا تم احتواء النزف والتلوث موضعياً.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> أي تاريخ رضّي حديث على الجانب الأيسر مع ألم مراقي أيسر وعلامة كِهر يوجب استبعاد إصابة الطحال فوراً بتصوير مقطعي بالصبغة (إن كان المريض مستقراً همودينامياً) أو استكشافاً جراحياً فورياً إن كان غير مستقر؛ الإدارة المحافظة ممكنة في درجات الإصابة الخفيفة عند مريض مستقر مع مراقبة دقيقة.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>تصنيف AAST لإصابة الطحال (الدرجات I-V) يوجّه القرار مباشرة: الدرجات I-III في مريض مستقر همودينامياً تُدار محافظاً بنجاح >85% من الحالات (مراقبة + تصميم شرياني انتقائي عند الحاجة)؛ "التمزق ذو المرحلتين" (Delayed/two-stage rupture) حيث ينفجر ورم دموي تحت المحفظة بعد أيام إلى أسابيع من الحادثة الأصلية يُفسّر أهمية المراقبة المستمرة حتى بعد استقرار الحالة الأولية الظاهري.</p>
+          <p class="citation">المصدر: WSES 2017 Updated Classification and Management of Spleen Trauma, World J Emerg Surg; AAST Organ Injury Scaling — Spleen.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">02</div>
+          <div class="card-title">الاحتشاء الطحالي<span class="en">Splenic Infarction</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p><b class="sub">البداية:</b> مفاجئة نسبياً، عند مريض لديه مصدر صمّي معروف (رجفان أذيني، صمّة قلبية، حالة فرط تخثر، أمراض دموية كفقر الدم المنجلي أو التليّف النقوي).<br>
+          <b class="sub">الصفة:</b> ألم حاد طاعن يتفاقم بالتنفس العميق والسعال (Pleuritic-like بسبب قرب المحفظة الطحالية من الحجاب الحاجز)، متوسط إلى شديد الشدة.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>مراقي أيسر موضعي فوق الطحال، وقد ينتشر نحو الكتف اليسرى أو أسفل الصدر الأيسر.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حمى خفيفة، غثيان أحياناً.</li>
+              <li>احتكاك جنبي أيسر عند التسمع أحياناً.</li>
+              <li>عوامل خطر صمّية أو دموية واضحة في التاريخ المرضي.</li>
+              <li>إيلام موضعي بلا تيبّس صفاقي شامل عادة.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>تحوّل الاحتشاء لخراج طحالي عند التعقّد الجرثومي الثانوي.</li>
+              <li>انثقاب طحالي نادر بعد احتشاء واسع.</li>
+              <li>احتشاءات متكررة تؤدي لضمور طحالي وظيفي (Autosplenectomy) في فقر الدم المنجلي المزمن.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> وجود مصدر صمّي قلبي واضح (رجفان أذيني) أو حالة دموية مؤهبة يوجّه الشك مباشرة؛ التصوير المقطعي بالصبغة يُظهر منطقة إسفينية الشكل ناقصة التروية مميزة (Wedge-shaped hypodensity).</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>نحو ثلث حالات الاحتشاء الطحالي مجهولة السبب (Idiopathic) حتى بعد تقييم شامل؛ عند وجود مصدر صمّي قلبي (رجفان أذيني) يجب البحث عن احتشاءات صامتة في أعضاء أخرى (كلية، دماغ) متزامنة لأن المصدر الصمّي غالباً يرسل صمات متعددة لا صمة واحدة فقط.</p>
+          <p class="citation">المصدر: Nores et al., The Clinical Spectrum of Splenic Infarction, Am Surg; Lawrence &amp; Cho, Splenic Infarction: An Update, Clin Gastroenterol.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">03</div>
+          <div class="card-title">خراج الطحال<span class="en">Splenic Abscess</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر جداً</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>ألم مراقي أيسر مبهم تدريجي على خلفية صورة إنتانية عامة (حمى متموجة، تعرق، إعياء) على مدى أيام إلى أسابيع، غالباً ثانوي لانتشار دموي من مصدر إنتاني آخر (التهاب شغاف القلب، خراج آخر، إنتان دم) أو احتشاء طحالي متعقّد جرثومياً.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>مراقي أيسر موضعي فوق الطحال المتضخم المؤلم، قد ينتشر للكتف اليسرى أو أسفل الصدر الأيسر.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حمى مستمرة أو متموجة مقاومة نسبياً للمضادات الحيوية الأولية.</li>
+              <li>تضخم طحال مؤلم قابل للجس.</li>
+              <li>تاريخ إنتان بؤري آخر (خصوصاً التهاب شغاف القلب الجرثومي عند مستخدمي المخدرات الوريدية أو مرضى الصمامات).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انثقاب حر داخل الصفاق مع التهاب صفاق معمم شديد.</li>
+              <li>انتشار إنتاني جهازي وصدمة إنتانية.</li>
+              <li>انثقاب نحو الجنب الأيسر مع دبيلة جنبية.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> صورة إنتانية مزمنة نسبياً مع مصدر إنتاني بؤري آخر معروف (كالتهاب الشغاف) وتصوير يُظهر آفة كيسية-صديدية داخل الطحال يميّزه؛ العلاج غالباً استئصال الطحال أو التصريف بالإبرة حسب الحجم والحالة.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>ثالوث الحمى + ألم مراقي أيسر + إيلام ضلعي سفلي أيسر يُذكر كلاسيكياً لكن غيابه الجزئي شائع جداً (أقل من نصف الحالات يُظهر الثالوث الكامل)؛ الخراجات المتعددة الصغيرة (غالباً فطرية المنشأ عند المثبطين مناعياً) تُدار بمضادات حيوية/فطرية فقط، بينما الخراج الوحيد الكبير يستوجب تصريفاً عبر الجلد أو استئصالاً.</p>
+          <p class="citation">المصدر: Chang et al., Splenic Abscess — Review of 29 Cases, Scand J Infect Dis; Ooi &amp; Leong, Splenic Abscesses, World J Surg.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">04</div>
+          <div class="card-title">التهاب البنكرياس الحاد (ذيل البنكرياس)<span class="en">Acute Pancreatitis — Tail-Predominant</span></div>
+        </div>
+        <div class="freq-badge freq-high">شائع</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>نفس الصفة العامة لالتهاب البنكرياس الحاد (ألم عميق ثابت شديد، يخف بالانحناء للأمام) لكن مع غلبة واضحة في الجانب الأيسر عندما يكون الالتهاب أو النخر مركّزاً في ذيل البنكرياس القريب تشريحياً من الطحال ونقيرة الطحال.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>مراقي أيسر مع انتشار خلفي حزامي نحو الخاصرة اليسرى والظهر؛ القرب التشريحي من الوريد الطحالي مهم سريرياً لمضاعفة خاصة (انظر أدناه).</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>غثيان وقيء شديدان، حمى خفيفة، تسرع نبض.</li>
+              <li>ارتفاع الأميلاز والليباز.</li>
+              <li>ارتشاح جنبي أيسر أكثر شيوعاً نسبياً مقارنة بالتهاب رأس البنكرياس.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>تجلط الوريد الطحالي (Splenic vein thrombosis) بسبب القرب المباشر من الالتهاب — يسبب ارتفاع ضغط بابي أيسر معزول (Left-sided/sinistral portal hypertension) ودوالي معدية.</li>
+              <li>كيس كاذب بنكرياسي في منطقة الذيل قد يضغط على الطحال أو يسبب احتشاءً طحالياً ثانوياً.</li>
+              <li>نخر بنكرياسي مصاب بعدوى يمتد نحو الفراغ حول الطحال.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> نفس معايير تشخيص التهاب البنكرياس العامة (ألم + ارتفاع ليباز + تصوير) لكن مع غلبة يسرى في العرض والتصوير؛ يجب الانتباه لفحص الدوران الطحالي البابي بالدوبلر عند الاشتباه بتجلط وريدي طحالي، خصوصاً مع نزف هضمي علوي لاحق غير مفسَّر.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يجب فحص الدوران الطحالي-البابي بالدوبلر في أي التهاب بنكرياس يُصيب الذيل بشكل بارز، خصوصاً عند نزف هضمي علوي لاحق غير مفسَّر — دوالي المعدة المعزولة الناتجة عن تجلط الوريد الطحالي تُعالَج جذرياً باستئصال الطحال وحده (خلافاً لدوالي المريء التي تحتاج إدارة ارتفاع الضغط البابي الكبدي الشاملة).</p>
+          <p class="citation">المصدر: ACG Clinical Guideline: Management of Acute Pancreatitis, Am J Gastroenterol 2024 Update.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">05</div>
+          <div class="card-title">الالتهاب الرئوي/الجنبي بالفص السفلي الأيسر<span class="en">Left Lower Lobe Pneumonia / Pleurisy</span></div>
+        </div>
+        <div class="freq-badge freq-mid">متوسط الشيوع — سبب منعكس مهم</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>مطابق تماماً في الآلية والصفة لنظيره الأيمن — ألم طاعن (Pleuritic) يتفاقم بشكل حاد مع التنفس العميق والسعال، على خلفية أعراض تنفسية (حمى، سعال، بلغم).</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>مراقي أيسر أو أسفل الصدر الأيسر، محاكياً أحياناً أسباباً طحالية أو قلبية — يستدعي دوماً تفريقاً دقيقاً عند وجود عوامل خطر قلبية.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>سعال، بلغم، حمى، تسرع تنفس.</li>
+              <li>خراخر وتصلّب قصبي عند تسمع القاعدة الرئوية اليسرى.</li>
+              <li>فحص بطني طبيعي أو سطحي فقط رغم شدة الشكوى.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انصباب جنبي أو دبيلة جنبية يسرى.</li>
+              <li>فشل تنفسي في المرضى الضعفاء.</li>
+              <li>انتشار إنتاني في الحالات المهملة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الطابع الطاعن المرتبط بالتنفس مع أعراض تنفسية بارزة وفحص بطني شبه طبيعي يميّزه؛ يجب دوماً استبعاد المنشأ القلبي (احتشاء الجدار الوحشي) عند عوامل خطر قلبية مرافقة.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>الأشعة البسيطة قد تتأخر عن إظهار الارتشاح الرئوي بـ24-48 ساعة في المراحل الباكرة أو عند الجفاف الشديد — فحص سريري سلبي أو أشعة أولية سلبية لا ينفيان التشخيص عند استمرار الشك السريري القوي (حمى + سعال + ألم طاعن)؛ أعد التصوير خلال 24-48 ساعة عند استمرار الشك.</p>
+          <p class="citation">المصدر: Bundy et al., Does This Child Have Pneumonia? JAMA Rational Clinical Examination 2017.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">06</div>
+          <div class="card-title">متلازمة الثنية الطحالية (احتباس غازي قولوني)<span class="en">Splenic Flexure Syndrome</span></div>
+        </div>
+        <div class="freq-badge freq-high">شائع</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>ألم أو شد تشنجي متقطع (Crampy/gaseous discomfort) ناتج عن احتباس الغازات عند الثنية الطحالية للقولون (زاوية حادة تشريحياً تعيق مرور الغازات)، يخف بشكل مميز بعد خروج الغازات أو التبرز، ويزداد مع الانتفاخ العام والإمساك.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>مراقي أيسر مع امتداد نحو أسفل الصدر الأيسر أحياناً (قد يحاكي ألماً قلبياً أو جنبياً في حالات نادرة - "متلازمة القلب الغازي" الشعبية)، بلا نقطة إيلام حادة ثابتة.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>انتفاخ بطني عام، تجشؤ، غازات متكررة.</li>
+              <li>ارتباط بعادات غذائية (أطعمة منتجة للغازات) أو قولون عصبي مصاحب.</li>
+              <li>فحص بطني طبيعي أو انتفاخ طبلي خفيف فقط عند القرع.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>لا مضاعفات عضوية خطيرة — حالة وظيفية حميدة بطبيعتها.</li>
+              <li>الخطورة الوحيدة في تفويت تشخيص عضوي حقيقي (كالاحتشاء الطحالي أو التهاب البنكرياس) إذا اعتُمد هذا التشخيص دون تقييم كافٍ عند وجود علامات إنذار.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> تشخيص استبعادي — يُعطى فقط بعد فحص طبيعي واستقرار الحالة وغياب أي علامات إنذار (حمى، فقدان وزن، فحص غير طبيعي)؛ التحسن الواضح والسريع بعد خروج الغازات نمط مميز داعم للتشخيص.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>تشخيص استبعادي بامتياز — لا تفحص أو تُدار الحالة على هذا الأساس إلا بعد نفي كل الأسباب العضوية (خصوصاً الاحتشاء الطحالي وتجلط الوريد الطحالي) عبر فحص فوق صوتي أو مقطعي عند استمرار الشك أو وجود أي علامة إنذار (حمى، فقدان وزن، فقر دم).</p>
+          <p class="citation">المصدر: Rome IV Diagnostic Criteria for Functional Gastrointestinal Disorders.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">07</div>
+          <div class="card-title">المغص الكلوي/الحالبي الأيسر<span class="en">Left Renal / Ureteric Colic</span></div>
+        </div>
+        <div class="freq-badge freq-high">شائع</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>مطابق تماماً في الآلية والصفة لنظيره الأيمن — ألم تشنجي نوبي شديد جداً على شكل موجات، يوقظ من النوم، لا وضعية مريحة له (تلوّي مستمر).</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>يبدأ من الخاصرة اليسرى وينتقل نحو الأسفل والأمام باتجاه المراق الأيسر ثم الحفرة الحرقفية اليسرى فالأربية والخصية اليسرى/الشفر الكبير، متبعاً مسار الحالب بدقة.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>بيلة دموية مجهرية أو عيانية.</li>
+              <li>غثيان وقيء انعكاسيان.</li>
+              <li>بطن طري نسبياً رغم شدة الألم — غياب التيبّس الحقيقي.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>استسقاء كلوي عند الانسداد الكامل المستمر.</li>
+              <li>التهاب كلوي حويضي إنتاني صاعد عند ترافق الانسداد مع عدوى — طارئ يستدعي تصريفاً عاجلاً.</li>
+              <li>تدهور وظائف الكلية في الانسداد المطوّل أو الثنائي.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الطابع التشنجي النوبي مع عدم استقرار وضعية المريض يميّزه عن الأسباب الالتهابية الصفاقية الثابتة؛ التصوير المقطعي بدون صبغة (CT-KUB) معيار ذهبي للتأكيد وتحديد حجم وموقع الحصاة.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>التصوير المقطعي بدون صبغة (CT-KUB) يبقى المعيار الذهبي (حساسية >95%) لكن الفحص فوق الصوتي خط أول مقبول في الحوامل والشباب لتقليل التعرض الإشعاعي، مع تقبّل حساسية أقل (~45-90% حسب حجم وموقع الحصاة) مقابل تجنّب الإشعاع المتكرر في الحالات النكسية.</p>
+          <p class="citation">المصدر: ACR Appropriateness Criteria — Acute Onset Flank Pain, Suspicion of Stone Disease, 2023 Update.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">08</div>
+          <div class="card-title">التهاب الحويضة والكلية اليسرى / خراج حول الكلية<span class="en">Left Pyelonephritis / Perinephric Abscess</span></div>
+        </div>
+        <div class="freq-badge freq-high">شائع</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>ألم خاصرة يسرى ثابت عميق، متوسط إلى شديد، مسبوق غالباً بأعراض بولية سفلية لعدة أيام (حرقة بول، تكرار)، بخلاف الطابع التشنجي النوبي للمغص الحالبي.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>خاصرة يسرى مع امتداد أمامي نحو المراق الأيسر، وإيلام واضح عند قرع زاوية الضلع الفقرية اليسرى (CVAT).</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حمى مرتفعة مع قشعريرة، تعرّق، غثيان وقيء.</li>
+              <li>أعراض بولية سفلية سابقة أو مرافقة.</li>
+              <li>بول عكر كريه الرائحة، تحليل بول مُفعَّل بكريات بيض ونتريت.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>خراج حول كلوي إذا استمرت الحمى دون استجابة للمضادات الحيوية خلال 48–72 ساعة.</li>
+              <li>إنتان الدم والصدمة الإنتانية.</li>
+              <li>التهاب حويضة وكلية انتفاخي عند مرضى السكري — حالة كارثية.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> إيلام زاوية الضلع الفقرية الإيجابي مع أعراض بولية سفلية وحمى يميّزه عن الأسباب الطحالية والبنكرياسية؛ عدم الاستجابة السريعة للمضادات الحيوية يستوجب تصويراً مقطعياً لنفي الخراج.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>عدم التحسن خلال 48-72 ساعة من مضادات مناسبة يستوجب تصويراً فورياً (لا الانتظار أطول) لنفي خراج أو انسداد مسبب — القاعدة نفسها على اليمين واليسار دون تمييز.</p>
+          <p class="citation">المصدر: IDSA/ESCMID Clinical Practice Guideline for Acute Uncomplicated Cystitis and Pyelonephritis, Clin Infect Dis.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">09</div>
+          <div class="card-title">الخراج تحت الحجابي الأيسر<span class="en">Left Subphrenic Abscess</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر — غالباً بعد جراحة سابقة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>ألم مراقي أيسر مبهم ثابت، يتطور تدريجياً على مدى أيام بعد جراحة بطنية سابقة (استئصال طحال، جراحة معدية، جراحة قولون سيني)، غالباً مع حمى مستمرة رغم مسار نقاهة يبدو طبيعياً مبدئياً.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>عميق تحت الحجاب الأيسر أو حول الطحال (Perisplenic)، قد ينتشر نحو الكتف اليسرى أو يسبب فواقاً متكرراً مقاوماً.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حمى مستمرة أو متموجة بعد جراحة حديثة.</li>
+              <li>فواق متكرر مقاوم، سعال جاف من تهيّج قاعدة الرئة.</li>
+              <li>ارتفاع مستمر لكريات الدم البيضاء رغم المضادات الحيوية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انثقاب نحو الجوف الجنبي مع دبيلة جنبية يسرى.</li>
+              <li>إنتان مستمر وفشل في التعافي بعد الجراحة الأصلية.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> حمى وألم مراقي أيسر مستمران بعد جراحة بطنية حديثة (خصوصاً استئصال الطحال أو جراحة معدية) يجب أن يثيرا الشك بخراج تحت حجابي؛ التصوير المقطعي بالصبغة يوجّه التصريف عبر الجلد.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>الفواق المتكرر المقاوم بعد جراحة بطنية علوية يسرى حديثة (استئصال طحال خصوصاً) له نفس القيمة التشخيصية التحذيرية الموجودة على الجانب الأيمن — لا تُهمَل كعرض "بسيط" عند حمى مرافقة مستمرة.</p>
+          <p class="citation">المصدر: Sabiston Textbook of Surgery — Intra-abdominal Abscess chapter.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">10</div>
+          <div class="card-title">تجلط الوريد الطحالي<span class="en">Splenic Vein Thrombosis</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>ألم مراقي أيسر مبهم مزمن أو تحت حاد، غالباً على خلفية التهاب بنكرياس مزمن أو حاد سابق (السبب الأكثر شيوعاً)، أو سرطان بنكرياس، أو حالة فرط تخثر كامنة.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>مراقي أيسر منتشر فوق الطحال المتضخم احتقانياً، دون انتشار نمطي واضح.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تضخم طحال معزول دون تضخم كبد (نقطة تفريقية عن ارتفاع الضغط البابي الكبدي المنشأ التقليدي).</li>
+              <li>نزف هضمي علوي غير مفسَّر أحياناً (من دوالي المعدة المعزولة - Isolated gastric varices).</li>
+              <li>تاريخ التهاب بنكرياس حاد أو مزمن سابق موثق.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>ارتفاع ضغط بابي أيسر معزول (Sinistral/left-sided portal hypertension) مع دوالي معدية معزولة عالية الخطورة للنزف.</li>
+              <li>نزف هضمي علوي حاد قد يكون شديداً وصعب السيطرة عليه بالطرق التنظيرية التقليدية.</li>
+              <li>احتشاء طحالي ثانوي في حالات التجلط الواسع الحاد.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> تضخم طحال معزول (دون تضخم كبدي) مع تاريخ التهاب بنكرياس سابق ونزف هضمي علوي من دوالي معدية دون دوالي مريئية يميّزه بشدة؛ استئصال الطحال علاجي وشافٍ تماماً لهذه الحالة الخاصة (خلافاً لارتفاع الضغط البابي الكبدي المنشأ).</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>استئصال الطحال وحده شافٍ تماماً لارتفاع الضغط البابي الأيسر المعزول الناتج عن تجلط الوريد الطحالي — نقطة علاجية حاسمة تختلف جذرياً عن إدارة ارتفاع الضغط البابي الكبدي المنشأ الذي يستلزم إدارة شاملة (حاصرات بيتا، TIPS، إلخ) لا استئصالاً عضوياً واحداً.</p>
+          <p class="citation">المصدر: Köklü et al., Left-sided Portal Hypertension, Dig Dis Sci; Sakorafas et al., Splenic Vein Thrombosis Complicating Pancreatitis, Surgery.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">11</div>
+          <div class="card-title">انثقاب قرحة المعدة (الجدار الخلفي/الانحناء الكبير)<span class="en">Perforated Gastric Ulcer — Left-Sided Presentation</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر — طارئ جراحي</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>نفس صفة انثقاب القرحة الهضمية العامة (بداية مفاجئة صاعقة كالسكين، ثابت شديد جداً)، لكن عندما تكون القرحة في جسم المعدة أو الانحناء الكبير القريب من الطحال، يكون العرض الأولي مراقياً أيسر بدلاً من الشرسوف المعتاد.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>يبدأ مراقياً أيسر وينتشر بسرعة (خلال ساعة) ليصبح ألماً بطنياً معمماً مع تيبّس شامل شديد؛ قد ينتشر للكتف اليسرى من تهيّج حجابي.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تيبّس صفاقي معمم لا إرادي وإيلام ارتدادي شديد.</li>
+              <li>غياب صوت الخبب الكبدي بالقرع (هواء حر تحت الحجاب).</li>
+              <li>تاريخ سابق لعرض قرحي مزمن أو استخدام مضادات التهاب لاستيرويدية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>التهاب صفاق كيميائي ثم بكتيري معمم.</li>
+              <li>إنتان وصدمة إنتانية سريعة التطور.</li>
+              <li>احتمال إصابة طحالية ثانوية مصاحبة نتيجة القرب التشريحي والالتصاقات الالتهابية.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> بداية مفاجئة صاعقة مع تيبّس بطني شامل فوري تميّزه عن الأسباب الطحالية التي تتطور بشكل أقل حدة نسبياً (باستثناء التمزق الرضّي)؛ هواء حر تحت الحجاب بالتصوير يؤكد التشخيص.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>إصلاح غراهام (Graham patch) بالمنظار أصبح المقاربة المفضلة في المراكز ذات الخبرة للقرح المنثقبة الصغيرة (<2 سم) عند مريض مستقر همودينامياً — معدلات نجاح ونتائج مماثلة للجراحة المفتوحة مع تعافٍ أسرع.</p>
+          <p class="citation">المصدر: WSES 2024 Guidelines for Perforated Peptic Ulcer, World J Emerg Surg.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+        <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">12</div>
+          <div class="card-title">الألم القلبي المنعكس (احتشاء الجدار الوحشي/الأمامي)<span class="en">Referred Cardiac Pain — Lateral/Anterior MI</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر التقديم لكن مهدد للحياة — لا يُفوَّت</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>نمط الألم (Character)</h4>
+          <p>ضاغط أو ثقيل، قد يُوصف كـ"عسر هضم" أو "غازات" من قِبل المريض، أثناء مجهود أو راحة عند مريض بعوامل خطر قلبية؛ خلافاً لاحتشاء الجدار السفلي الذي يميل للتقديم الشرسوفي، احتشاءات الجدار الأمامي/الوحشي قد تُحس أحياناً في المراق الأيسر.</p>
+        </div>
+        <div class="section">
+          <h4>الموقع والانتقال</h4>
+          <p>مراقي أيسر أو صدري أيسر سفلي، ينتشر نحو الذراع الأيسر والفك — أي انتشار كهذا يرفع الشك فوراً للمنشأ القلبي.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تعرّق بارد غزير، ضيق نفس، غثيان.</li>
+              <li>دوخة أو شعور بالإغماء الوشيك، خفقان.</li>
+              <li>فحص بطني طبيعي تماماً رغم شدة الشكوى الذاتية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>اضطراب نظم قلبي مهدد للحياة، صدمة قلبية المنشأ.</li>
+              <li>قصور قلب حاد وذمة رئة.</li>
+              <li>الوفاة المفاجئة إن لم يُشخَّص ويُعالَج بسرعة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> تخطيط القلب الكهربائي إجراء إلزامي لكل مريض متوسط العمر أو أكبر يشتكي ألماً مراقياً أيسر غير نمطي خصوصاً بوجود تعرّق أو عوامل خطر قلبية — الفحص البطني الطبيعي لا ينفي القلب أبداً.</p>
+                <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>تخطيط القلب الكهربائي والتروبونين إجراءان روتينيان إلزاميان لكل مريض متوسط العمر أو أكبر بألم مراقي أيسر أو شرسوفي غير نمطي مصحوب بتعرّق أو عوامل خطر قلبية — لا يُستبعد الاحتشاء بناءً على الفحص البطني الطبيعي وحده مهما بدا الألم "هضمياً" في الوصف.</p>
+          <p class="citation">المصدر: ESC 2023 Guidelines for the Management of Acute Coronary Syndromes, Eur Heart J.</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+  
+        <!-- 13 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">13 — جراحي إسعافي</div>
+          <div class="card-title">تمزق أم الدم الشريانية الطحالية<span class="en">Ruptured Splenic Artery Aneurysm (SAA)</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر — أخطر تشخيص لا يُفوَّت في الحوامل</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>أم الدم الشريانية الطحالية هي أشيع أمهات الدم الحشوية عموماً، تنشأ من ضعف جداري تدريجي (تصلب شرايين، التهاب بنكرياس مزمن متكرر يُؤثّر على الشريان المجاور، تليّف كبدي مع فرط تدفق طحالي، أو التغيرات الهرمونية/الوعائية الخاصة بالحمل)؛ الحمل عامل خطر فريد ومهم جداً — يزيد تدفق الدم الطحالي وتأثيرات الإستروجين على جدار الشريان تزيد احتمال تمزق الأم الدم بشكل كبير، خصوصاً بالثلث الثالث. <b>ظاهرة "التمزق المزدوج" (Double rupture phenomenon)</b> تحدث في 20-30% من الحالات: تمزق أولي محدود ينزف داخل الكيس الثربي (Lesser sac) خلف المعدة فيُسبب أعراضاً خفيفة مضلِّلة (طمأنينة كاذبة)، يتبعه خلال ساعات إلى أيام تمزق ثانٍ حر داخل الصفاق يسبب انهياراً دموياً مفاجئاً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر أو شرسوفي مفاجئ شديد، قد يخف جزئياً (في مرحلة التمزق الأول المحدود) ليعاود الظهور بشدة أكبر مع انهيار دوراني مفاجئ (المرحلة الثانية)؛ عند الحامل، يُخطَأ تشخيصه بسهولة شديدة كانفكاك مشيمة أو تمزق رحمي أو انصمام سائل أمنيوسي — نسبة التشخيص الخاطئ كانفكاك مشيمة تصل حتى 70% من الحالات في بعض السلاسل.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>إغماء أو شبه إغماء مفاجئ، شحوب، تعرّق بارد.</li>
+              <li>هبوط ضغط مع استقرار مؤقت مضلِّل (في مرحلة التمزق الأول المحدود) قبل الانهيار الكامل.</li>
+              <li>علامات جنين متأخرة (هبوط معدل نبض الجنين) عند الحوامل نتيجة نقص التروية الرحمي الثانوي للصدمة الأمومية.</li>
+              <li>قد لا يوجد تاريخ معروف سابق لأم الدم (95% من حالات أم الدم الطحالية صامتة تماماً حتى التمزق).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>صدمة نزفية كارثية — وفيات أمومية تصل 70-75% ووفيات جنينية تصل 90-95% إذا حدث التمزق أثناء الحمل دون تشخيص سريع.</li>
+              <li>فشل أعضاء متعدد ثانوي للصدمة النزفية المطوّلة.</li>
+              <li>فقدان الحمل في حال التأخر الشديد بالتشخيص والتدخل.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب إدراج تمزق أم الدم الشريانية الطحالية في التشخيص التفريقي لأي ألم بطني علوي أيسر غير مفسَّر عند الحامل (خصوصاً الثلث الثالث)، خاصة مع استقرار أولي مخادع يتبعه تدهور مفاجئ — الشك السريري العالي أهم من أي علامة منفردة بسبب ندرة الحالة وخطورتها القصوى.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>التصميم الشرياني داخل الأوعية (Endovascular coiling/embolization) أصبح خط العلاج الأول في المريضة المستقرة نسبياً (حتى أثناء الحمل، مع حماية رصاصية مناسبة للجنين)، بينما تستدعي الحالة غير المستقرة جراحة إسعافية فورية (استئصال الطحال عادة) قد تترافق مع قيصرية إسعافية متزامنة إن كان الجنين قابلاً للحياة.</p>
+          <p class="citation">المصدر: Vaughan et al., Splenic Artery Aneurysm Rupture in Pregnancy, BMJ Case Reports 2022; Huff &amp; Valle, Case Reports in Women's Health 2020.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">14 — جراحي إسعافي</div>
+          <div class="card-title">إصابة الطحال العرضية/المتأخرة<span class="en">Iatrogenic / Delayed Splenic Injury</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>الطحال عضو شديد الحساسية للرضّ غير المباشر بسبب تثبيته الرخو نسبياً بالأربطة الطحالية-القولونية والطحالية-الكلوية؛ الشد المفرط على هذه الأربطة أثناء إجراءات داخل البطن (تنظير قولون صعب خصوصاً عند تخطي الثنية الطحالية، جراحة قولون يسرى، تنظير معدة علوي نادراً) قد يُحدث تمزقاً محفظياً أو متنياً دون أي رضّ خارجي مباشر — آلية "الشد الرباطي" (Traction injury) لا الصدمة المباشرة.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر يظهر خلال ساعات إلى أيام بعد إجراء تنظيري أو جراحي حديث (الأشيع تنظير القولون)، مع علامات نزف داخلي متفاوتة الشدة حسب حجم الإصابة — التأخر الزمني بين الإجراء وظهور الأعراض (أحياناً حتى 48-72 ساعة) يجعل الربط السببي غير بديهي للطبيب المعالج إن لم يُفكَّر به مباشرة.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تاريخ تنظير قولون أو جراحة بطنية علوية يسرى حديثة (ساعات لأيام).</li>
+              <li>ألم مراقي أيسر جديد مع أو بدون انتشار للكتف اليسرى.</li>
+              <li>علامات صدمة نزفية متفاوتة حسب شدة الإصابة.</li>
+              <li>هبوط هيموغلوبين غير مفسَّر بعد إجراء تنظيري "روتيني" كان من المفترض أن يكون غير جراحي.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نزف داخل صفاقي متأخر قد يُشخَّص خطأً كمضاعفة أخرى للإجراء الأصلي (انثقاب معوي مثلاً) إن لم يُفكَّر بالطحال تحديداً.</li>
+              <li>نفس مضاعفات تمزق الطحال الرضّي الأخرى (تمزق ذو مرحلتين، خراج تحت حجابي ثانوي).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> أي ألم مراقي أيسر جديد أو هبوط هيموغلوبين غير مفسَّر خلال أيام من تنظير قولون (خصوصاً إن كان صعباً تقنياً أو تطلّب مناورات متعددة لتخطي الثنية الطحالية) يستوجب التفكير الفوري بإصابة طحالية عرضية، وليس فقط بانثقاب معوي كالتفسير الأكثر شيوعاً المتوقَّع.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>نفس مبادئ إدارة تمزق الطحال الرضّي تنطبق هنا بالكامل — تصنيف AAST، الإدارة المحافظة عند الاستقرار الهيموديناميكي، والتصميم الشرياني الانتقائي؛ معرفة الربط السببي بالإجراء الحديث هو العائق التشخيصي الأساسي الذي يجب تجاوزه بالاستجواب الدقيق عن أي إجراء تنظيري أو جراحي حديث.</p>
+          <p class="citation">المصدر: Ha &amp; Minchin, Splenic Injury After Colonoscopy — Systematic Review, ANZ J Surg; WSES 2017 Spleen Trauma Guidelines.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">15 — جراحي</div>
+          <div class="card-title">الكيس الكاذب البنكرياسي المعقّد (ذيل البنكرياس)<span class="en">Complicated Pancreatic Pseudocyst (Tail)</span></div>
+        </div>
+        <div class="freq-badge freq-mid">متوسط الشيوع بعد التهاب بنكرياس</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>يتشكّل الكيس الكاذب عادة بعد 4 أسابيع من نوبة التهاب بنكرياس حاد أو مزمن، نتيجة تجمّع سوائل غنية بالإنزيمات البنكرياسية محاطة بجدار ليفي تفاعلي غير مبطَّن بظهارة حقيقية (خلافاً للكيس الحقيقي)؛ عندما يتشكّل بذيل البنكرياس القريب من نقيرة الطحال، قد يضغط على الوعاء الطحالي مسبباً تجلطاً وريدياً، أو يتآكل جدار شرياني مجاور مكوّناً أم دم كاذبة (Pseudoaneurysm) معرّضة لنزف كارثي، أو يصاب بعدوى جرثومية ثانوية محوّلاً إياه لخراج حقيقي.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر مزمن ثابت، كتلة مجسوسة أحياناً، على خلفية تاريخ التهاب بنكرياس سابق موثق؛ التحول الحاد للصورة السريرية (ألم مفاجئ أشد، حمى جديدة، أو علامات نزف) يشير لأحد المضاعفات الثلاث الكبرى.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتلة مراقية أيسر/شرسوفية مجسوسة ثابتة.</li>
+              <li>شعور بالامتلاء المبكر وغثيان من الضغط على المعدة المجاورة.</li>
+              <li>حمى جديدة + ازدياد الألم = اشتباه بعدوى ثانوية (تحوّل لخراج).</li>
+              <li>نزف هضمي علوي مفاجئ غير مفسَّر أو هبوط هيموغلوبين حاد = اشتباه بنزف أم دم كاذبة متآكلة داخل الكيس أو نحو المعدة.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نزف كارثي من أم دم كاذبة متآكلة (الطوارئ الأخطر) — قد يكون داخل الكيس (توسّعه المفاجئ) أو نحو تجويف المعدة أو الأمعاء (نزف هضمي غزير) أو حراً داخل الصفاق.</li>
+              <li>عدوى ثانوية وتحوّل لخراج بنكرياسي حقيقي.</li>
+              <li>انثقاب الكيس نحو الصفاق الحر مع التهاب صفاق كيميائي.</li>
+              <li>انضغاط الوريد الطحالي مع دوالي معدية معزولة ثانوية.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> أي تحول مفاجئ في كيس كاذب بنكرياسي معروف (ألم أشد، حمى جديدة، أو أي دليل نزف) يستوجب تصويراً مقطعياً بالصبغة عاجلاً لنفي أم الدم الكاذبة المتآكلة قبل أي تدخل تصريفي قد يكون كارثياً إن أُجري دون معرفة وجود أم دم كاذبة نابضة داخل الكيس.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يجب استبعاد أم الدم الكاذبة بتصوير الأوعية (CT Angiography أو الدوبلر) قبل أي محاولة تصريف عبر الجلد أو بالمنظار للكيس الكاذب — تصريف كيس يحتوي أم دم كاذبة غير مُشخَّصة مسبقاً قد يُحدث نزفاً فورياً مهدداً للحياة؛ التصميم الشرياني هو العلاج الأول لأم الدم الكاذبة المكتشفة قبل أي تصريف للكيس نفسه.</p>
+          <p class="citation">المصدر: WSES-SICG-SITI-AIDII Joint Guidelines on Peripancreatic Fluid Collections, World J Emerg Surg 2022; IAP/APA Evidence-Based Guidelines for Pancreatitis.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">16 — جراحي</div>
+          <div class="card-title">التهاب رتوج الثنية الطحالية (القولون الأيسر العلوي)<span class="en">Splenic Flexure Diverticulitis</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر نسبياً (<5% من حالات التهاب الرتوج)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>نفس آلية التهاب الرتوج السيني تماماً (انثقاب دقيق لرتج قولوني مع التهاب محيط به) لكن بموقع تشريحي مختلف تماماً — عند الثنية الطحالية (التقاء القولون المستعرض بالنازل)، وهي منطقة قليلة التروية نسبياً (منطقة غريفيث الحدّية - Griffith's point بين توزيع الشريان المساريقي العلوي والسفلي) مما يجعلها عرضة أيضاً لنقص التروية الإقفاري المرافق أحياناً للالتهاب، معقّداً الصورة التشخيصية والعلاجية.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر ثابت متزايد تدريجياً (مطابق تماماً لنمط التهاب الرتوج السيني لكن بموقع أعلى)، عند مريض غالباً فوق 50 سنة؛ يُخطَأ تشخيصه بسهولة كسبب طحالي أو بنكرياسي بسبب الموقع المرتفع غير النمطي لالتهاب الرتوج.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حمى وتسرع نبض متناسبان مع شدة الالتهاب.</li>
+              <li>تغيّر عادات التبرز، انتفاخ.</li>
+              <li>إيلام ارتدادي وتيبّس موضعي فوق المراق الأيسر (لا الحفرة الحرقفية اليسرى كالموقع المعتاد).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انثقاب حر والتهاب صفاق معمم (قد يكون الخطر أعلى نسبياً بسبب التروية الحدّية الأضعف في هذه المنطقة).</li>
+              <li>خراج حول القولون موضعي.</li>
+              <li>التصاق التهابي بالطحال المجاور نادراً قد يُعقّد لاحقاً أي جراحة مستقبلية في المنطقة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب إدراجه في التشخيص التفريقي لأي ألم مراقي أيسر ثابت متصاعد عند مريض فوق 50 سنة قبل افتراض سبب طحالي أو بنكرياسي حصراً — خصوصاً عند غياب تاريخ رضّي أو التهاب بنكرياس سابق؛ التصوير المقطعي بالصبغة يحسم التشخيص بسهولة.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>نفس مبادئ إدارة التهاب الرتوج السيني (تصنيف هينشي Hinchey، المضادات الحيوية الفموية للحالات غير المعقدة، التصريف عبر الجلد للخراجات، الجراحة للانثقاب الحر) تنطبق هنا بالكامل — لا حاجة لبروتوكول علاجي منفصل، فقط وعي تشخيصي بإمكانية هذا الموقع غير النمطي.</p>
+          <p class="citation">المصدر: WSES 2020 Guidelines for Acute Left-Sided Colonic Diverticulitis, World J Emerg Surg.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">17 — جراحي غير إسعافي</div>
+          <div class="card-title">انسداد القولون عند الثنية الطحالية (ورم خبيث)<span class="en">Splenic Flexure Colon Cancer Obstruction</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر نسبياً — سوء إنذار أعلى من سرطانات القولون الأخرى</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>الورم الخبيث الأولي في هذه المنطقة نادر نسبياً مقارنة بالقولون الأيمن أو السيني، لكنه يميل للتقديم بانسداد متأخر بسبب التجويف الأضيق نسبياً في هذا القطعة من القولون مقارنة بالقولون الأيمن الأوسع (الذي يتحمّل نمو الورم لفترة أطول قبل الانسداد الكامل، فيتقدّم عادة بفقر دم مزمن بدل الانسداد)؛ النمو التدريجي البطيء يسمح بتوسّع تعويضي تدريجي للقولون القريب قبل ظهور أعراض انسدادية صريحة.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر تشنجي متصاعد تدريجياً على مدى أسابيع إلى أشهر، مع تغيّر تدريجي في عادات التبرز (تضيّق قطر البراز، إمساك متزايد يتبعه انسداد كامل)، عند مريض غالباً فوق 50 سنة مع عوامل خطر قولونية (تاريخ عائلي، نمط غذائي).</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تغيّر تدريجي في عادات التبرز، تضيّق قطر البراز، دم خفي بالبراز.</li>
+              <li>فقدان وزن غير مفسَّر، فقر دم مزمن (أقل بروزاً من سرطان القولون الأيمن لكن موجود).</li>
+              <li>انتفاخ بطني تدريجي مع تطور الانسداد الجزئي ثم الكامل.</li>
+              <li>التهاب رتوج مرافق أحياناً يُعقّد الصورة التشخيصية (ورم مخفي خلف صورة التهابية).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انسداد معوي كامل حاد (التقديم الإسعافي الأشيع لهذا الورم تحديداً).</li>
+              <li>انثقاب قريب من الورم (في الأعور غالباً عند صمام لفائفي أعوري كفؤ يمنع ارتداد الضغط) أو عند الورم نفسه.</li>
+              <li>انتشار نقيلي (كبد، صفاق) عند التشخيص المتأخر — شائع نسبياً بسبب تأخر الأعراض الصريحة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> أي مريض فوق 50 سنة بتغيّر تدريجي حديث في عادات التبرز مترافق مع ألم مراقي أيسر متصاعد، خصوصاً مع فقر دم أو دم خفي بالبراز، يستوجب تنظير قولون كامل لنفي الورم قبل تفسير الصورة كالتهاب رتوج بسيط وحده — خصوصاً أن الاثنين قد يتعايشان.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>عند التقديم الإسعافي بانسداد كامل، الدعامة القولونية الملطِّفة بالمنظار (Colonic stenting) كجسر نحو جراحة اختيارية لاحقة (Bridge to surgery) تُقلّل الحاجة لفغر قولوني إسعافي مؤقت وتسمح بتحضير أفضل للمريض وتقييم مرحلي كامل قبل الاستئصال الجذري النهائي.</p>
+          <p class="citation">المصدر: NCCN Clinical Practice Guidelines — Colon Cancer, 2024 Update; ESGE Guideline — Colonic Stenting, Endoscopy.</p>
+        </div>
+      </div>
+    </div>
+    <!-- 18 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">18 — باطني</div>
+          <div class="card-title">أزمة الاحتباس الطحالي المنجلي<span class="en">Acute Splenic Sequestration Crisis (Sickle Cell Disease)</span></div>
+        </div>
+        <div class="freq-badge freq-mid">السبب الأول لوفيات الأطفال المرتبطة بالمنجلية</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>انسداد وعائي طحالي واسع بخلايا منجلية متكدسة يسبب احتباساً مفاجئاً وضخماً لحجم كبير من الدم داخل الطحال (قد يحتوي الطحال خلال ساعة إلى ساعتين كمية دم كافية لخفض الهيموغلوبين الجهازي بمقدارين كاملين) — الدم "يدخل" للطحال لكن لا "يخرج" بفعالية، مما يسبب فقر دم حاد شديد مع نقص حجم دوراني فعّال رغم عدم وجود نزف خارجي حقيقي. يصيب نموذجياً الأطفال الصغار (6 أشهر - سنتين، متوسط 18 شهراً) قبل حدوث الاحتشاء الطحالي التلقائي الكامل (Autosplenectomy) الذي يحدث عادة بعمر المراهقة ويحمي من تكرار الحادثة لاحقاً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>بداية مفاجئة لشحوب شديد، ضعف، وخمول عند طفل معروف بفقر دم منجلي (قد يُسبَق بعدوى فيروسية بسيطة محرِّضة كفيروس بارفو B19)؛ الألم البطني موجود لكنه ليس دوماً الشكوى المسيطرة — الشحوب المفاجئ وتضخم الطحال السريع هما العلامتان الأبرز غالباً أكثر من وصف الألم نفسه عند الأطفال الصغار.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تضخم طحال مفاجئ وملحوظ يتجاوز بكثير الحجم المعتاد للطفل (الأطفال بفقر دم منجلي غالباً لديهم تضخم طحال قاعدي معتدل 1-2 سم).</li>
+              <li>تسرع قلب شديد، شحوب، ضعف عام مفاجئ، وقد يصل لعلامات صدمة نقص حجم كاملة في الحالات الشديدة.</li>
+              <li>هبوط هيموغلوبين حاد (≥2 غ/دل عن خط الأساس) مع ارتفاع تعويضي في الخلايا الشبكية (Reticulocytosis) وأحياناً نقص صفيحات مرافق.</li>
+              <li>التشخيص سريري بحت (جسّ طحال متضخم جديد + هبوط هيموغلوبين موثق) — <u>لا حاجة للتصوير لتأكيد التشخيص</u> ولا ينبغي أن يؤخر العلاج.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>صدمة نقص حجم حادة وانهيار دوراني قد يكون مميتاً خلال ساعات إن لم يُعالَج فوراً — السبب الرئيسي الأول لوفيات الأطفال المرتبطة بفقر الدم المنجلي.</li>
+              <li>متلازمة إعادة التروية (Reperfusion syndrome): عند ارتفاع الهيموغلوبين بعد نقل الدم، تنطلق خلايا الدم المحتبسة فجأة من الطحال نحو الدوران فيرتفع الهيموغلوبين بشكل مفرط وسريع — يستوجب مراقبة دقيقة وأحياناً فَصد دم طارئ (Emergent phlebotomy) لتفادي فرط اللزوجة.</li>
+              <li>تكرار النوبات (شائع جداً) يستدعي عادة استئصال طحال اختياري بعد الحادثة الثانية لمنع تكرار الخطورة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب افتراض هذا التشخيص فوراً عند أي طفل معروف بفقر دم منجلي يُظهر شحوباً مفاجئاً وضعفاً حتى بغياب شكوى ألم بطني واضحة — جسّ الطحال فوراً جزء إلزامي من الفحص الأولي، ولا يُنتظَر تأكيد مخبري للهيموغلوبين قبل بدء الإنعاش بالسوائل والتحضير لنقل الدم.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>نقل الدم الفوري (10 مل/كغ ابتداءً، حتى وحدتين عند البالغين) هو العلاج الأساسي ويُبدَأ فوراً دون انتظار هبوط إضافي في الهيموغلوبين بالفحوص المتسلسلة؛ يجب تجنّب الإفراط في نقل الدم (Over-transfusion) لأن الخلايا المحتبسة ستعود للدوران تلقائياً بعد الإنعاش الأولي، مما قد يسبب فرط لزوجة دموية خطير إذا أُضيف نقل دم زائد فوق هذا الارتداد التلقائي.</p>
+          <p class="citation">المصدر: Brousse et al., Acute Splenic Sequestration Crisis in Sickle Cell Disease — Cohort Study of 190 Pediatric Patients, Br J Haematol; NHLBI Evidence-Based Management of Sickle Cell Disease.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">19 — باطني</div>
+          <div class="card-title">تمزق الطحال التلقائي في كثرة الوحيدات العدائية<span class="en">Spontaneous Splenic Rupture in Infectious Mononucleosis</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر (0.1-0.5% من حالات كثرة الوحيدات) — يُغفَل سريرياً بسهولة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>عدوى فيروس إبشتاين-بار (EBV) تسبب ارتشاحاً لمفاوياً حاداً وتضخماً سريعاً نسبياً في الطحال (يحدث التضخم خلال الأسبوعين الأولين من المرض)، مع توسّع المحفظة الطحالية وترقّقها النسبي وزيادة هشاشتها الميكانيكية — هذا يجعل الطحال عرضة للتمزق حتى مع رضّ بسيط جداً أو أحياناً بلا رضّ واضح إطلاقاً (تمزق تلقائي حقيقي)، خصوصاً خلال الأسابيع 2-3 من المرض حين يكون التضخم في ذروته.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر مفاجئ عند مريض شاب بأعراض كثرة الوحيدات العدائية الحالية أو الحديثة (حمى، التهاب بلعوم نضحي، تضخم عقد لمفاوية عنقية، إعياء شديد)؛ قد يحدث بعد نشاط بدني بسيط (حتى مجرد الانحناء أو السعال الشديد) أو بلا أي محرّض واضح إطلاقاً.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>أعراض كثرة الوحيدات العدائية النشطة أو الحديثة: حمى، التهاب بلعوم، تضخم عقد لمفاوية، إعياء شديد مطوّل.</li>
+              <li>تضخم طحال مجسوس (موجود في 50% من المرضى تقريباً خلال الذروة).</li>
+              <li>علامة كِهر (انتشار للكتف اليسرى) وعلامات صدمة نزفية عند التمزق الكامل.</li>
+              <li>اختبار الأجسام المضادة غير النوعي (Monospot) أو مصلية EBV تؤكد العدوى الأساسية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نزف داخل صفاقي حاد مهدد للحياة إذا لم يُشخَّص بسرعة — هذا هو السبب الرئيسي للوفيات المرتبطة بكثرة الوحيدات العدائية رغم ندرته الشديدة.</li>
+              <li>التأخر في التشخيص شائع بسبب نسب الألم خطأً "لتضخم الطحال الطبيعي المصاحب للمرض" دون التفكير بالتمزق الفعلي.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> أي ألم مراقي أيسر جديد أو مفاجئ عند مريض شاب بكثرة وحيدات عدائية نشطة أو حديثة (خصوصاً الأسبوعين 2-3) يستوجب استبعاد التمزق الطحالي فوراً بفحص فوق صوتي أو مقطعي — لا يُفترض تلقائياً أنه "مجرد" ألم من تضخم الطحال الحميد المصاحب للمرض.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يُنصَح جميع مرضى كثرة الوحيدات العدائية النشطة بتجنّب الرياضات التلامسية والنشاط البدني الشاق لمدة 3-4 أسابيع على الأقل من بدء المرض (حتى تراجع تضخم الطحال) كإجراء وقائي أساسي — هذه النصيحة الوقائية البسيطة تمنع الغالبية العظمى من حالات التمزق المرتبطة بالرياضة.</p>
+          <p class="citation">المصدر: Bartlett et al., Splenic Rupture in Infectious Mononucleosis — Systematic Review, Clin J Sport Med; AAP Clinical Report — Infectious Mononucleosis and Athletic Participation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">20 — باطني</div>
+          <div class="card-title">الارتشاح اللمفومي/اللوكيميائي للطحال<span class="en">Splenic Lymphoma / Leukemic Infiltration</span></div>
+        </div>
+        <div class="freq-badge freq-mid">متوسط الشيوع في سياق الأورام الدموية</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>ارتشاح خلايا لمفومية أو لوكيميائية خبيثة لمتن الطحال (إما كجزء من لمفوما جهازية منتشرة، أو كلمفوما طحالية أولية نادرة، أو كتظاهرة لابيضاض الدم المزمن — خصوصاً ابيضاض الدم النقوي المزمن CML الذي يُعرف بتضخم طحالي ضخم مميز) يسبب تمدداً تدريجياً للمحفظة الطحالية؛ النمو السريع نسبياً في بعض اللمفومات العدوانية قد يتجاوز التروية الدموية الكافية فيسبب احتشاءات طحالية جزئية متكررة داخل الورم نفسه، وفي الحالات النادرة قد يضعف الجدار بما يكفي لحدوث تمزق تلقائي (مشابه لآلية كثرة الوحيدات لكن بسياق ورمي).</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر مزمن تدريجي ثقيل (من التمدد التدريجي البطيء)، مع أعراض باء جهازية مرافقة (B symptoms: حمى، تعرّق ليلي غزير، فقدان وزن >10% خلال 6 أشهر) عند مريض بتضخم طحال ضخم تدريجي التطور يُكتشف غالباً بالفحص الروتيني أو بسبب الشعور بالامتلاء المبكر والانزعاج من ضغط الطحال الضخم على المعدة.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>أعراض باء الجهازية (حمى، تعرّق ليلي، فقدان وزن).</li>
+              <li>تضخم عقد لمفاوية محيطية مرافق (في اللمفوما الجهازية).</li>
+              <li>تضخم طحال ضخم جداً أحياناً (يتجاوز خط منتصف البطن) — مميز نسبياً لابيضاض الدم النقوي المزمن.</li>
+              <li>شذوذات في تعداد الدم الكامل (كريات بيضاء شديدة الارتفاع في CML، أو شذوذات لمفاوية في اللمفوما).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>احتشاء طحالي جزئي متكرر من سرعة نمو الورم الداخلي متجاوزاً التروية.</li>
+              <li>تمزق تلقائي نادر لكن موصوف (خصوصاً في اللمفوما العدوانية سريعة النمو أو أزمة ابيضاض الدم الانفجارية - Blast crisis).</li>
+              <li>فرط الطحالية (Hypersplenism) مع قلة الكريات الشاملة ثانوية لتضخم الطحال الضخم.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> تضخم طحال ضخم تدريجي مع أعراض باء جهازية عند مريض دون تاريخ رضّي أو عدوى حادة يرجّح سبباً ورمياً دموياً قبل أي سبب آخر — تعداد الدم الكامل مع مسحة دموية محيطية هو الفحص الأول الموجّه، تليه خزعة نقي العظم أو عقدة لمفاوية للتأكيد النسيجي.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يجب تجنّب الفحص البطني العنيف أو الجس العميق المتكرر لطحال ضخم مشتبه بارتشاح ورمي — الهشاشة الميكانيكية المحتملة تجعل الجس القوي المتكرر عامل خطر نظري للتمزق التلقائي، والفحص اللطيف وحده كافٍ لتقدير الحجم سريرياً قبل التصوير التأكيدي.</p>
+          <p class="citation">المصدر: Lowenthal &amp; Challis, Splenic Lymphoma — Diagnosis and Management, Br J Haematol; NCCN Guidelines — Chronic Myeloid Leukemia, 2024.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 21 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">21 — باطني</div>
+          <div class="card-title">المضاعفات الطحالية للملاريا<span class="en">Malaria-Related Splenic Complications</span></div>
+        </div>
+        <div class="freq-badge freq-low">مهم في سياق السفر/المناطق الموبوءة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>العدوى المتكررة أو المزمنة بطفيلي الملاريا (خصوصاً Plasmodium vivax وP. falciparum) تسبب فرط نشاط مناعي شبكي بطحالي مزمن (Hyperreactive malarial splenomegaly) مع تضخم طحال تدريجي ضخم جداً أحياناً؛ في المرحلة الحادة، احتقان الطحال الحاد بكريات الدم الحمراء المصابة والمتكسرة يزيد هشاشته الميكانيكية بشكل حاد — هذا يُفسّر القابلية العالية نسبياً لتمزق الطحال التلقائي أو شبه التلقائي في سياق نوبة ملاريا حادة، خصوصاً عند الإصابة الأولى في منطقة غير موبوءة (بلا مناعة مكتسبة سابقة).</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر عند مريض بحمى دورية نموذجية (نوبات حمى كل 48-72 ساعة حسب النوع) مع تاريخ سفر حديث لمنطقة موبوءة بالملاريا (أفريقيا جنوب الصحراء، جنوب شرق آسيا، بعض مناطق الشرق الأوسط)؛ الألم الحاد المفاجئ الشديد مع علامات صدمة يرجّح التمزق الفعلي بدل مجرد الألم من التضخم المزمن.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حمى دورية نموذجية مع قشعريرة وتعرّق غزير متبادل.</li>
+              <li>تضخم طحال مجسوس (غالباً موجود حتى بين النوبات الحادة في العدوى المزمنة/المتكررة).</li>
+              <li>فقر دم انحلالي، يرقان خفيف، نقص صفيحات شائع.</li>
+              <li>تاريخ سفر حديث (خلال أسابيع لأشهر) لمنطقة موبوءة — سؤال محوري لا يجوز إغفاله.</li>
+              <li>مسحة دم محيطية سميكة ورقيقة تُظهر الطفيلي مباشرة — التشخيص المؤكد السريع.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>تمزق طحال تلقائي أو شبه تلقائي حاد — مضاعفة موثقة جيداً خصوصاً في العدوى الأولية الشديدة أو مع P. vivax.</li>
+              <li>احتشاءات طحالية جزئية متكررة من الاحتقان الحاد المتكرر.</li>
+              <li>فرط الطحالية المزمن مع قلة كريات شاملة في المتلازمة المزمنة (Hyperreactive malarial splenomegaly).</li>
+              <li>ملاريا شديدة معقّدة جهازياً (دماغية، كلوية) قد تتزامن وتُعقّد الصورة السريرية العامة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب سؤال كل مريض بألم مراقي أيسر وحمى عن تاريخ السفر الحديث صراحة — الملاريا تُفوَّت بسهولة شديدة في المناطق غير الموبوءة إن لم يُسأل عن السفر تحديداً، ويمكن أن تتظاهر بألم مراقي أيسر حاد يحاكي أي سبب طحالي آخر أو حتى بطناً حاداً جراحياً عند التمزق.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>عند الاشتباه بتمزق طحالي ملاريوي، التصميم الشرياني الانتقائي أو الإدارة المحافظة (لا الاستئصال الروتيني الفوري) هما الأفضلية الحديثة عند الاستقرار الهيموديناميكي — حفظ الطحال مهم بشكل خاص في هذه الفئة من المرضى المقيمين في مناطق موبوءة، لأن استئصاله يرفع خطر العدوى الشديدة المستقبلية بالملاريا والكائنات المغلَّفة بشكل كبير (متلازمة ما بعد استئصال الطحال - OPSI).</p>
+          <p class="citation">المصدر: WHO Guidelines for Malaria Treatment, 2023; Bidegain et al., Spontaneous Splenic Rupture in Malaria — Review, Travel Med Infect Dis.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 22 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">22 — باطني</div>
+          <div class="card-title">الانصمام الرئوي (ألم مراقي أيسر منعكس)<span class="en">Pulmonary Embolism — Referred LUQ Pleuritic Pain</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر التقديم بهذا الشكل — مهدد للحياة لا يُفوَّت</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>احتشاء رئوي محيطي أو انصمام في الفص السفلي الأيسر يهيّج الجنب الحجابي المجاور بنفس الآلية الموصوفة على الجانب الأيمن تماماً — تهيّج الجنب الحجابي الطرفي ينقل الألم موضعياً نحو منطقة المراق المجاورة، بينما تهيّج مركز الحجاب الحاجز نفسه (عبر العصب الحجابي) قد ينقل الألم انعكاسياً نحو الكتف.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم مراقي أيسر حاد طاعن (Pleuritic) يتفاقم بشدة مع التنفس العميق والسعال، مع ضيق نفس مفاجئ متزامن؛ فحص بطني طبيعي تماماً رغم الشكوى — نفس نمط التفكك الموجود في الطرف الأيمن.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>ضيق نفس مفاجئ، تسرع تنفس، تسرع قلب غير متناسب مع أي حمى.</li>
+              <li>عوامل خطر وريدية: جراحة حديثة، تثبيت مطوّل، سفر طويل، حمل/نفاس، موانع حمل هرمونية، سرطان نشط، تاريخ خثار سابق.</li>
+              <li>تورم وألم أحادي الجانب في ربلة الساق (تجلط وريدي عميق مصاحب).</li>
+              <li>فحص بطني طبيعي تماماً — تفكك مهم يوجّه بعيداً عن المنشأ البطني.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انصمام رئوي ضخم مع صدمة انسدادية — مهدد للحياة فوراً.</li>
+              <li>فشل بطين أيمن حاد.</li>
+              <li>احتشاء رئوي مع ارتشاح جنبي تفاعلي.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> فحص بطني طبيعي تماماً مع ألم طاعن وضيق نفس مفاجئ وتسرع قلب غير متناسب يجب أن يحوّل الشك فوراً نحو الصدر؛ معايير ويلز أو جنيف المعدّلة لتقدير الاحتمالية السريرية قبل D-dimer أو CTPA مباشرة عند الاحتمالية العالية.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>نفس القاعدة المطبَّقة على الجانب الأيمن: لا يُطلب D-dimer عند الاحتمالية السريرية العالية (توجّه مباشرة لـCTPA)؛ D-dimer سلبي حساس جداً لاستبعاد الانصمام فقط عند الاحتمالية المنخفضة إلى المتوسطة.</p>
+          <p class="citation">المصدر: ESC 2019 Guidelines for the Diagnosis and Management of Acute Pulmonary Embolism, Eur Heart J.</p>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="final" id="refs">
+  <div class="wrap">
+    <p><b>قائمة المراجع العلمية</b></p>
+    <ol class="refs">
+      <li>Coccolini F, et al. Splenic Trauma: WSES Classification and Guidelines for Adult and Pediatric Patients. <i>World J Emerg Surg.</i> 2017;12:40.</li>
+      <li>Vaughan E, et al. Splenic Artery Aneurysm Rupture in Pregnancy — Multidisciplinary Management. <i>BMJ Case Rep.</i> 2022.</li>
+      <li>Huff J, Valle O. Rupture of Splenic Artery Aneurysm in Pregnancy with Double-Rupture Phenomenon. <i>Case Rep Womens Health.</i> 2020;27:e00230.</li>
+      <li>Brousse V, et al. Acute Splenic Sequestration Crisis in Sickle Cell Disease. <i>Br J Haematol.</i> 2014.</li>
+      <li>NHLBI. Evidence-Based Management of Sickle Cell Disease — Expert Panel Report.</li>
+      <li>Bartlett A, et al. Splenic Rupture in Infectious Mononucleosis — Systematic Review. <i>Clin J Sport Med.</i></li>
+      <li>WHO Guidelines for Malaria Treatment, 2023.</li>
+      <li>WSES 2020 Guidelines for Acute Left-Sided Colonic Diverticulitis. <i>World J Emerg Surg.</i></li>
+      <li>WSES-SICG-SITI-AIDII Joint Guidelines on Peripancreatic Fluid Collections. <i>World J Emerg Surg.</i> 2022.</li>
+      <li>ESC 2019 Guidelines for the Diagnosis and Management of Acute Pulmonary Embolism. <i>Eur Heart J.</i></li>
+      <li>NCCN Clinical Practice Guidelines — Colon Cancer, 2024 Update.</li>
+      <li>ACR Appropriateness Criteria — Acute Onset Flank Pain, 2023 Update.</li>
+    </ol>
+    <p style="margin-top:18px;">هذا الدليل مرجع تعليمي مساعد ولا يغني عن الحكم الإكلينيكي والفحص الكامل عند تقييم أي مريض فعلي.</p>
+    <a class="back-top" href="#top">↑ العودة إلى بداية المحاضرة</a>
+  </div>
+</footer>
+
+
+
+<script src="./luq.js"></script><script src="./bridge.js"></script></body>
+</html>

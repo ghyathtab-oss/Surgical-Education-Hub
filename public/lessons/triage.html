@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./lesson.css"><script src="./mermaid.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تصنيف البطن الجراحي حسب الإلحاح — إسعافي حار، إسعافي مبرد، وحاد غير إسعافي</title>
+
+
+
+<style>
+  :root{
+    --ink:#17211f; --paper:#f4f1e9; --panel:#ffffff;
+    --teal:#0e3b3a; --teal-2:#155e56; --coral:#b3452f; --coral-soft:#f0e0d8;
+    --gold:#a9822f; --line:#d9d2c2; --muted:#5c6864;
+    --pearl-bg:#fff8e6; --pearl-border:#c99a2e;
+    --hot:#a13333; --cold:#2b6cb0; --acutec:#2c6b3f;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:16px;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.85;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 40px;}
+
+  header.hero{background:linear-gradient(160deg,var(--teal) 0%,#0a2a29 100%);color:#f4f1e9;padding:56px 24px 44px;position:relative;overflow:hidden;}
+  header.hero .wrap{position:relative;z-index:2;padding-bottom:0;}
+  .eyebrow{font-family:'Almarai',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;}
+  h1.title{font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);margin:0 0 14px;line-height:1.4;}
+  .subtitle{font-size:16px;color:#cfe3df;max-width:780px;margin:0 0 6px;}
+  .meta-line{font-size:13px;color:#9fc4bd;margin-top:16px;}
+
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:-26px auto 10px;position:relative;z-index:3;max-width:1132px;box-shadow:0 6px 24px rgba(0,0,0,.08);}
+  nav.toc h2{font-family:'Almarai',sans-serif;font-size:15px;color:var(--teal);margin:0 0 12px;}
+  nav.toc ol{margin:0;padding-inline-start:22px;columns:2;column-gap:32px;}
+  nav.toc li{margin-bottom:8px;font-size:14px;}
+  nav.toc a{color:var(--coral);text-decoration:none;font-weight:700;font-family:'Almarai',sans-serif;font-size:13.5px;}
+  nav.toc a span{color:var(--ink);font-weight:400;font-family:'Tajawal',sans-serif;margin-inline-start:6px;}
+  @media(max-width:720px){nav.toc ol{columns:1;}}
+
+  section.block{padding:46px 0 6px;border-top:3px solid var(--teal);}
+  section.block:first-of-type{border-top:none;}
+  .block-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+  .block-badge{font-family:'Almarai',sans-serif;font-weight:800;font-size:14px;color:#fff;background:var(--teal);
+    width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+  h2.block-title{font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,27px);color:var(--teal);margin:0;}
+  h2.block-title .en{display:block;font-family:'Tajawal',sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px;}
+  .block-intro{color:var(--muted);font-size:14.5px;max-width:860px;margin:14px 0 0;}
+
+  table.hx{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;background:var(--panel);border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  table.hx th{background:var(--teal);color:#fff;font-family:'Almarai',sans-serif;font-weight:700;font-size:13px;padding:12px 14px;text-align:right;}
+  table.hx td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;}
+  table.hx tr:nth-child(even) td{background:#fbfaf6;}
+  table.hx td.q{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);width:22%;}
+  table.hx td.y{color:#5c2a1c;}
+
+  /* tier classification table */
+  table.tiers{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px;background:var(--panel);border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  table.tiers th{font-family:'Almarai',sans-serif;font-weight:800;font-size:13.5px;padding:14px;text-align:center;color:#fff;}
+  table.tiers th.hot{background:var(--hot);} table.tiers th.cold{background:var(--cold);} table.tiers th.acute{background:var(--acutec);}
+  table.tiers td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:13.5px;}
+  table.tiers td.label{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);background:#fbfaf6;width:16%;}
+
+  .exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;}
+  @media(max-width:760px){.exam-grid{grid-template-columns:1fr;}}
+  .exam-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+  .exam-card h3{font-family:'Almarai',sans-serif;font-size:15.5px;color:var(--coral);margin:0 0 8px;}
+  .exam-card p{font-size:14.5px;margin:0 0 8px;color:#33403c;}
+  .exam-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .stat-pill{background:var(--coral-soft);color:#5c2a1c;font-size:12.5px;font-family:'Almarai',sans-serif;font-weight:700;padding:5px 11px;border-radius:999px;}
+
+  .algo-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:24px;overflow-x:auto;}
+  .algo-wrap pre.mermaid{background:transparent;}
+  .algo-caption{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;}
+  .legend-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:16px;font-size:13px;}
+  .legend-row span{display:flex;align-items:center;gap:7px;font-family:'Almarai',sans-serif;font-weight:700;}
+  .legend-dot{width:14px;height:14px;border-radius:4px;display:inline-block;}
+
+  /* reference table of all prior diagnoses by tier */
+  table.refmap{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px;background:var(--panel);border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  table.refmap th{background:var(--teal);color:#fff;font-family:'Almarai',sans-serif;font-weight:700;font-size:12.5px;padding:10px 12px;text-align:right;}
+  table.refmap td{padding:9px 12px;border-top:1px solid var(--line);}
+  table.refmap tr:nth-child(even) td{background:#fbfaf6;}
+  .tier-pill{font-family:'Almarai',sans-serif;font-weight:700;font-size:11.5px;padding:4px 10px;border-radius:999px;color:#fff;white-space:nowrap;display:inline-block;}
+  .tier-pill.hot{background:var(--hot);} .tier-pill.cold{background:var(--cold);} .tier-pill.acute{background:var(--acutec);}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:30px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 26px;background:linear-gradient(180deg,#fbfaf6,var(--panel));border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .card-num{font-family:'Almarai',sans-serif;font-weight:800;font-size:13px;color:var(--gold);letter-spacing:.5px;}
+  .card-title{font-family:'Almarai',sans-serif;font-weight:800;font-size:22px;color:var(--teal);margin:4px 0 2px;}
+  .card-title .en{font-family:'Tajawal',sans-serif;font-weight:400;font-size:14px;color:var(--muted);display:block;margin-top:3px;}
+  .freq-badge{font-size:12px;font-family:'Almarai',sans-serif;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap;margin-top:4px;}
+  .freq-high{background:#e6efe6;color:#2c6b3f;}
+  .freq-mid{background:#fbeadb;color:#a15a12;}
+  .freq-low{background:#f2e1e1;color:#a13333;}
+  .tier-badge{font-size:12px;font-family:'Almarai',sans-serif;font-weight:800;padding:6px 14px;border-radius:999px;white-space:nowrap;margin-top:4px;color:#fff;align-self:flex-start;}
+  .tier-hot{background:var(--hot);}
+  .tier-cold{background:var(--cold);}
+  .tier-acute{background:var(--acutec);}
+  .card-body{padding:6px 26px 26px;}
+  .section{padding:16px 0;border-bottom:1px solid #efece2;}
+  .section:last-child{border-bottom:none;}
+  .section h4{font-family:'Almarai',sans-serif;font-weight:700;font-size:14.5px;color:var(--coral);margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .section h4::before{content:"";width:6px;height:6px;background:var(--coral);border-radius:50%;display:inline-block;}
+  .section p,.section li{font-size:15px;color:#33403c;}
+  .section ul{margin:0;padding-inline-start:20px;}
+  .section ul li{margin-bottom:6px;}
+  .sub{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);font-size:14px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:720px){.two-col{grid-template-columns:1fr;}}
+  .key-diff{background:var(--coral-soft);border-inline-start:4px solid var(--coral);border-radius:8px;padding:14px 18px;margin-top:6px;}
+  .key-diff p{margin:0;color:#5c2a1c;font-size:14.5px;}
+
+  .pearl-box{background:var(--pearl-bg);border:1px solid var(--pearl-border);border-radius:10px;padding:16px 20px;margin:16px 0 0;}
+  .pearl-h{font-family:'Almarai',sans-serif;font-weight:800;font-size:14px;color:#7a5a0a;margin:0 0 8px;}
+  .pearl-box p{font-size:14.5px;color:#4a3a10;margin:0 0 8px;}
+  .pearl-box p:last-child{margin-bottom:0;}
+  .pearl-box p.citation{font-size:12.5px;color:#8a6f2a;font-style:italic;}
+
+  footer.final{margin-top:60px;padding:34px 24px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;background:#fbfaf6;}
+  footer.final b{color:var(--teal);}
+  .back-top{display:inline-block;margin-top:14px;font-size:13px;color:var(--coral);text-decoration:none;font-family:'Almarai',sans-serif;font-weight:700;}
+  .refs{max-width:860px;margin:18px auto 0;text-align:right;font-size:13px;color:var(--muted);}
+  .refs li{margin-bottom:6px;}
+
+  @media print{
+    header.hero{background:var(--teal) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section.block{break-before:page;}
+    .card{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<a id="top"></a>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">محاضرة متقدمة — تصنيف البطن الجراحي حسب درجة الإلحاح</span>
+    <h1 class="title">البطن الجراحي: الإسعافي الحار، الإسعافي المبرد، والحاد غير الإسعافي<br>التفريق العملي الدقيق من القصة والفحص حتى القرار العلاجي</h1>
+    <p class="subtitle">مقاربة خوارزمية موحّدة لأطباء الإقامة في الجراحة العامة والباطنة الهضمية، تُصنِّف كل سبب من أسباب البطن الحاد إلى واحدة من ثلاث فئات إلحاح واضحة المعايير، مع آلية مرضية مفصّلة ومخطط قرار شامل يبدأ من الحمى ويصل لكل تشخيص مع تصنيفه.</p>
+    <p class="meta-line">هذا الدليل يُكمِّل أدلة الأرباع الأربعة والألم المعمم — هنا المحور هو "متى يجب التدخل؟" لا "أين يقع الألم؟".</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>فهرس المحتويات</h2>
+  <ol>
+    <li><a href="#classification">01</a><span>تعريف الفئات الثلاث ومعاييرها الدقيقة</span></li>
+    <li><a href="#history">02</a><span>القصة والفحص الموجّهان لتصنيف الإلحاح</span></li>
+    <li><a href="#pathophys">03</a><span>الآلية الفيزيولوجية المرضية — لماذا يهم الوقت؟</span></li>
+    <li><a href="#algorithm">04</a><span>الخوارزمية الرئيسية الشاملة (تبدأ من الحمى)</span></li>
+    <li><a href="#refmap">05</a><span>جدول مرجعي — تصنيف 40+ تشخيصاً سابقاً حسب الفئة</span></li>
+    <li><a href="#cards">06</a><span>البطاقات التشخيصية الجديدة (10 — جراحي وباطني)</span></li>
+    <li><a href="#refs">07</a><span>قائمة المراجع العلمية</span></li>
+  </ol>
+</nav>
+
+<!-- ============ SECTION: CLASSIFICATION ============ -->
+<section class="block" id="classification">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">01</div>
+      <h2 class="block-title">تعريف الفئات الثلاث ومعاييرها الدقيقة<span class="en">Precise Criteria for the Three Urgency Tiers</span></h2>
+    </div>
+    <p class="block-intro">التصنيف الصحيح لفئة الإلحاح هو القرار السريري الأول والأهم عند أي بطن حاد — يسبق حتى تحديد التشخيص الدقيق نفسه أحياناً، لأنه يحدد سرعة ومسار كل الخطوات التالية.</p>
+
+    <table class="tiers">
+      <tr>
+        <th class="hot">🔴 إسعافي حار<br><span style="font-weight:400;font-size:11px;">Hot / Immediate Emergency</span></th>
+        <th class="cold">🔵 إسعافي مبرد<br><span style="font-weight:400;font-size:11px;">Cold / Urgent</span></th>
+        <th class="acute">🟢 حاد غير إسعافي<br><span style="font-weight:400;font-size:11px;">Acute Non-Emergency</span></th>
+      </tr>
+      <tr>
+        <td class="label">الاستقرار الهيموديناميكي</td>
+        <td>غير مستقر أو صدمة فعلية/وشيكة</td>
+        <td>مستقر، قد يحتاج إنعاشاً أولياً بسيطاً قبل التدخل</td>
+        <td>مستقر تماماً دوماً</td>
+      </tr>
+      <tr>
+        <td class="label">علامات الصفاق</td>
+        <td>تيبّس لا إرادي معمم أو نزف نشط مستمر</td>
+        <td>التهاب موضعي محدود، كتلة محتواة، أو لا تيبّس حقيقي رغم العدوى</td>
+        <td>لا تيبّس، فحص بطني طري أو شبه طبيعي</td>
+      </tr>
+      <tr>
+        <td class="label">الإطار الزمني للتدخل</td>
+        <td>دقائق إلى ساعة واحدة — غرفة عمليات مباشرة</td>
+        <td>6-24 ساعة، بعد تحضير/تصريف/تحسين الحالة أولاً</td>
+        <td>أيام إلى أسابيع، أو علاج طبي/محافظ فقط دون جراحة إطلاقاً</td>
+      </tr>
+      <tr>
+        <td class="label">المبدأ التوجيهي</td>
+        <td>"لا وقت للتصوير إن كان غير مستقر — غرفة العمليات أولاً"</td>
+        <td>"ثبّت وحضّر وصرّف أولاً، ثم تدخّل جراحياً ضمن الإطار الزمني الآمن"</td>
+        <td>"العلاج الطبي أو المراقبة أولاً؛ الجراحة الاختيارية لاحقاً إن لزم"</td>
+      </tr>
+      <tr>
+        <td class="label">أمثلة نموذجية</td>
+        <td>تمزق أبهر، نقص تروية مساريقي، انثقاب حر مع تيبّس معمم، فتق مختنق، التواء خصية/مبيض</td>
+        <td>التهاب زائدة غير معقد، التهاب رتوج Hinchey I-II، خراج يحتاج تصريفاً، التهاب مرارة TG18 Grade I-II</td>
+        <td>مغص صفراوي بسيط، مغص حالبي، التهاب رتوج خفيف جداً، معظم الأسباب الاستقلابية/الطبية</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECTION: HISTORY/EXAM ============ -->
+<section class="block" id="history">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">02</div>
+      <h2 class="block-title">القصة والفحص الموجّهان لتصنيف الإلحاح<span class="en">History &amp; Exam for Urgency Triage</span></h2>
+    </div>
+    <p class="block-intro">هنا الهدف من القصة والفحص ليس فقط "ما التشخيص؟" بل أولاً وقبل كل شيء "في أي فئة إلحاح يقع هذا المريض الآن؟".</p>
+
+    <table class="hx">
+      <tr><th>المحور</th><th>السؤال/الفحص الدقيق</th><th>القيمة التصنيفية</th></tr>
+      <tr>
+        <td class="q">العلامات الحيوية فوراً</td>
+        <td>ضغط، نبض، تنفس، حرارة — قبل أي سؤال تاريخي مطوّل</td>
+        <td class="y">هبوط ضغط أو تسرع قلب شديد (>120) ينقل المريض فوراً لمسار "إسعافي حار" بصرف النظر عن التشخيص النهائي المحتمل.</td>
+      </tr>
+      <tr>
+        <td class="q">الفحص البطني الموجّه</td>
+        <td>تيبّس لا إرادي معمم أم موضعي أم غائب؟ إيلام ارتدادي منتشر أم محدود؟</td>
+        <td class="y">تيبّس معمم = حار؛ تيبّس/كتلة موضعية = مبرد؛ طري أو إيلام خفيف فقط = غير إسعافي على الأرجح.</td>
+      </tr>
+      <tr>
+        <td class="q">عدم التناسب</td>
+        <td>هل شدة الألم الذاتية تفوق بكثير ما يُظهره الفحص الموضوعي؟</td>
+        <td class="y">إذا نعم: ارفع فوراً الشك لحار محتمل (نقص تروية مساريقي، تمزق أبهر) حتى لو بدا الفحص "مطمئناً".</td>
+      </tr>
+      <tr>
+        <td class="q">الاستجابة للإنعاش الأولي</td>
+        <td>هل تحسّن الضغط/النبض بعد بلعة سوائل وريدية أولية (500مل-1ل)؟</td>
+        <td class="y">استجابة سريعة ومستمرة تدعم الانتقال من "حار" إلى "مبرد" (وقت أطول للتحضير)؛ عدم استجابة يُبقي التصنيف حاراً.</td>
+      </tr>
+      <tr>
+        <td class="q">مدة الأعراض والتطور</td>
+        <td>نوبة واحدة حادة جديدة أم تفاقم تدريجي على أيام؟ هل تحسّنت الأعراض سابقاً بعلاج بسيط مماثل؟</td>
+        <td class="y">تاريخ نوبات مشابهة تحسّنت محافظاً يدعم التصنيف "غير إسعافي"؛ تدهور تصاعدي رغم العلاج يرفع التصنيف لمبرد أو حار.</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section class="block" id="pathophys">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">03</div>
+      <h2 class="block-title">الآلية الفيزيولوجية المرضية — لماذا يهم الوقت؟<span class="en">Why Timing Matters: The Pathophysiology of Urgency</span></h2>
+    </div>
+    <p class="block-intro">تصنيف الإلحاح ليس تعسفياً — كل فئة تعكس نافذة زمنية بيولوجية حقيقية قبل أن يتحوّل الضرر من قابل للعكس إلى دائم.</p>
+
+    <div class="exam-grid" style="grid-template-columns:1fr;">
+      <div class="exam-card">
+        <h3>1) نوافذ نقص التروية العضوية — لماذا "الحار" لا يحتمل التأخير</h3>
+        <p>كل عضو له "نافذة ذهبية" مختلفة لنقص التروية الكامل قبل الاحتشاء غير القابل للعكس: الخصية والمبيض (6-8 ساعات تقريباً عند التواء كامل)، الأمعاء الدقيقة (ساعات قليلة عند انسداد مغلق الحلقة)، الطحال والكبد (تحمّل أطول نسبياً لنقص تروية جزئي لكن النزف الحاد منهما مهدد فوري بذاته بصرف النظر عن الزمن). المبدأ الفيزيولوجي المشترك: الخلايا تعتمد على الفسفرة التأكسدية لإنتاج ATP؛ انقطاع الأكسجين يُجبرها على التحلل اللاهوائي المؤقت (ينتج لاكتات وحماضاً موضعياً)، وهذا احتياطي محدود زمنياً — بعد استنفاده تبدأ مضخات الغشاء الخلوي بالفشل، يدخل الكالسيوم بشكل غير منضبط للخلية، وتبدأ سلسلة تنشط إنزيمات محلِّلة تُدمِّر الخلية نهائياً (موت خلوي نخري لا رجعة فيه). هذا بالضبط سبب كون "الحار" يعني حرفياً دقائق إلى ساعة واحدة لا أكثر.</p>
+      </div>
+      <div class="exam-card">
+        <h3>2) مبدأ السيطرة على المصدر (Source Control) — لماذا "المبرد" يحتاج تحضيراً لا تأخيراً</h3>
+        <p>في العدوى داخل البطن (التهاب مرارة، زائدة، رتوج)، الجسم غالباً ينجح في احتواء البؤرة موضعياً (التصاق ثربي، تشكّل خراج محدود الجدران) قبل أن تصل لمرحلة الانتشار المعمم — هذا الاحتواء الطبيعي يمنح نافذة زمنية حقيقية (ساعات) يمكن خلالها تحسين حالة المريض (سوائل، مضادات حيوية تُقلّل الحمل الجرثومي، تصريف يُخفّف الضغط والتلوث) <u>قبل</u> التدخل الجراحي النهائي، مما يُحسِّن نتائج الجراحة نفسها بشكل كبير (مريض أقل جفافاً، أقل حماضاً، نسيج محيط أقل هشاشة للخياطة). التسرّع الجراحي الفوري دون هذا التحضير قد يكون أخطر من الانتظار المحسوب القصير — هذا هو جوهر الفرق بين "حار" و"مبرد": ليس خطورة أقل، بل نافذة تحضير آمنة متاحة.</p>
+      </div>
+      <div class="exam-card">
+        <h3>3) سلسلة الإنتان من الموضعي إلى الجهازي (SIRS → Sepsis → Septic Shock)</h3>
+        <p>أي بؤرة عدوى موضعية تُطلق وسائط التهابية (سيتوكينات كـTNF-α وIL-6) محلياً أولاً للمساعدة في مكافحة العدوى؛ عند تجاوز حجم أو شدة العدوى عتبة معينة، "تنسكب" هذه الوسائط للدوران الجهازي محدثة استجابة التهابية جهازية (SIRS: حمى أو نقص حرارة، تسرع قلب، تسرع تنفس، تغيّر كريات بيضاء) — إذا ترافقت مع خلل عضوي أصبحت "إنتاناً" (Sepsis)، وإذا تدهورت الدورة الدموية رغم الإنعاش الكافي أصبحت "صدمة إنتانية" (Septic shock). كل درجة من هذا التصاعد تُقلِّل الوقت المتاح للتحضير وترفع فئة الإلحاح — مريض بالتهاب زائدة بسيط (SIRS موضعي محدود) يبقى "مبرداً"، لكن نفس المريض عند تطور صدمة إنتانية يتحوّل فوراً لـ"حار" بصرف النظر عن التشخيص الأساسي نفسه.</p>
+      </div>
+      <div class="exam-card">
+        <h3>4) آلية "غير الإسعافي" — متى يكون التدخل الجراحي أخطر من المرض نفسه؟</h3>
+        <p>كثير من الحالات (المغص الصفراوي البسيط، المغص الحالبي، معظم الأسباب الاستقلابية) تتميّز بآلية مرضية إما عابرة ذاتياً (تمر الحصاة، يُصحَّح الاستقلاب) أو بطيئة التطور بما يكفي لعدم تهديد حياة أو عضو خلال أيام إلى أسابيع — في هذه الحالات، مخاطر التخدير والجراحة نفسها (نزف، عدوى جرحية، مضاعفات تخديرية) تتجاوز أحياناً مخاطر المرض الأساسي إذا أُجريت الجراحة بشكل إسعافي غير ضروري. هذا المبدأ — "لا تجعل العلاج أخطر من المرض" — هو جوهر الفئة الثالثة، ويُفسّر لماذا يبقى العلاج المحافظ أو المؤجل الاختياري الخيار الأذكى طبياً رغم وجود مرض حقيقي وأعراض حقيقية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION: ALGORITHM ============ -->
+<section class="block" id="algorithm">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">04</div>
+      <h2 class="block-title">الخوارزمية الرئيسية الشاملة<span class="en">Master Triage Algorithm — Starting from Fever</span></h2>
+    </div>
+    <p class="block-intro">خوارزمية موحّدة تبدأ من بوابة الحمى، وتتفرع حتى كل تشخيص رئيسي، مع تصنيف كل عقدة نهائية إلى فئتها الإلحاحية بالألوان.</p>
+
+    <div class="legend-row">
+      <span><span class="legend-dot" style="background:var(--hot);"></span> إسعافي حار</span>
+      <span><span class="legend-dot" style="background:var(--cold);"></span> إسعافي مبرد</span>
+      <span><span class="legend-dot" style="background:var(--acutec);"></span> حاد غير إسعافي / طبي بحت</span>
+    </div>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:28px 0 4px;">الفرع (A) — ألم بطني حاد مع حمى أو قشعريرة</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  A0["ألم بطني حاد + حمى/قشعريرة"] --> A1{"صدمة إنتانية<br/>أو تيبّس لا إرادي معمم؟"}
+  A1 -->|نعم| T1["<b>التهاب صفاق ثانوي معمم</b><br/>(انثقاب حر، نخر معوي واسع)<br/>سيطرة فورية على المصدر"]
+
+  A1 -->|لا| A2{"علامة مورفي<br/>+ معايير TG18 مكتملة؟"}
+  A2 -->|نعم| A3{"TG18 Grade III<br/>(خلل عضوي)؟"}
+  A3 -->|نعم| T2["<b>التهاب مرارة حاد شديد</b><br/>تصريف فوري بقسطرة"]
+  A3 -->|لا، Grade I/II| T3["<b>التهاب مرارة حاد (خفيف/متوسط)</b><br/>استئصال مبكر 7-10 أيام"]
+
+  A2 -->|لا| A4{"يرقان + ركود صفراوي<br/>+ استجابة التهابية جهازية؟"}
+  A4 -->|نعم، Grade III| T4["<b>التهاب أقنية صفراوية شديد</b><br/>تصريف <24 ساعة"]
+  A4 -->|نعم، Grade I/II| T5["<b>التهاب أقنية صفراوية (خفيف/متوسط)</b><br/>ERCP خلال 48-72س"]
+
+  A4 -->|لا| A5{"إيلام حرقفي أيمن<br/>+ هجرة ألم + Alvarado عالية؟"}
+  A5 -->|نعم، <48 ساعة| T6["<b>التهاب زائدة غير معقد</b><br/>جراحة خلال ساعات"]
+  A5 -->|نعم، كتلة/خراج >4-5 أيام| T7["<b>التهاب زائدة منثقب مع كتلة</b><br/>تصريف ± مضادات، استئصال مؤجل"]
+
+  A5 -->|لا| A6{"إيلام حرقفي أيسر<br/>+ تصوير يدعم التهاب رتوج؟"}
+  A6 -->|نعم، Hinchey I-II| T8["<b>التهاب رتوج معقّد محدود</b><br/>مضادات ± تصريف خراج"]
+  A6 -->|نعم، Hinchey III-IV| T9["<b>التهاب رتوج مع التهاب صفاق</b><br/>جراحة إسعافية"]
+
+  A6 -->|لا| A7{"تليّف كبدي/استسقاء<br/>+ ألم خفيف فقط؟"}
+  A7 -->|نعم| T10["<b>التهاب الصفاق الجرثومي التلقائي</b><br/>مضادات فقط — لا جراحة إطلاقاً"]
+
+  A7 -->|لا| A8{"إسهال توقف فجأة<br/>+ كريات بيضاء مرتفعة جداً<br/>+ انتفاخ متصاعد؟"}
+  A8 -->|نعم، قولون متسمم| T11["<b>القولون المتسمم الحاد</b><br/>تقييم جراحي عاجل"]
+  A8 -->|نعم، بلا توسّع ضخم| T12["<b>التهاب قولون بالمطثية العسيرة</b><br/>فانكومايسين فموي"]
+
+  A8 -->|لا| A9{"إيلام زاوية ضلع فقرية<br/>+ أعراض بولية سفلية؟"}
+  A9 -->|نعم| T13["<b>التهاب حويضة وكلية</b><br/>مضادات — جراحي فقط إن تقيّح"]
+
+  A9 -->|لا| T14["إعادة تقييم شاملة<br/>+ CT بالصبغة + زرع دم"]
+
+  style T1 fill:#a13333,color:#fff,stroke:#7a2424
+  style T2 fill:#a13333,color:#fff,stroke:#7a2424
+  style T4 fill:#a13333,color:#fff,stroke:#7a2424
+  style T9 fill:#a13333,color:#fff,stroke:#7a2424
+  style T11 fill:#a13333,color:#fff,stroke:#7a2424
+  style T3 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T5 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T6 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T7 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T8 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T12 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T10 fill:#2c6b3f,color:#fff,stroke:#1e4a2b
+  style T13 fill:#2c6b3f,color:#fff,stroke:#1e4a2b
+</pre>
+    </div>
+    <p class="algo-caption">لاحظ كيف تنقسم نفس العائلة المرضية (مثلاً التهاب المرارة أو الأقنية الصفراوية) بين "حار" و"مبرد" حسب درجة الشدة TG18 وحدها — لا حسب التشخيص نفسه.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الفرع (B) — ألم بطني حاد بدون حمى</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  B0["ألم بطني حاد بدون حمى"] --> B1{"ألم غير متناسب مع الفحص<br/>+ عوامل خطر صمّية/وعائية<br/>أو عمر>60 + كتلة نابضة؟"}
+  B1 -->|نعم| T15["<b>نقص تروية مساريقي / تمزق أبهر</b><br/>CT Angiography عاجل فوراً"]
+
+  B1 -->|لا| B2{"كتلة فتقية أو صفنية<br/>مؤلمة غير قابلة للرد؟"}
+  B2 -->|نعم، علامات اختناق| T16["<b>فتق مختنق (أي نوع)</b><br/>جراحة فورية — لا محاولات رد"]
+  B2 -->|نعم، صفن + Howship-Romberg<br/>أو غياب منعكس مشّمة| T17["<b>التواء خصية / فتق سدادي</b><br/>استكشاف جراحي فوري"]
+
+  B2 -->|لا| B3{"اختبار حمل إيجابي<br/>+ ألم حوضي مفاجئ شديد<br/>± نزف/دوخة؟"}
+  B3 -->|نعم| T18["<b>حمل خارج الرحم / تمزقه</b><br/>حتى يثبت العكس"]
+
+  B3 -->|لا| B4{"ألم مفاجئ جداً<br/>+ كيس/ورم مبيضي معروف؟"}
+  B4 -->|نعم| T19["<b>التواء المبيض</b><br/>'الوقت هو المبيض'"]
+
+  B4 -->|لا| B5{"انتفاخ ضخم مفاجئ<br/>+ CT: دوامة مساريقية<br/>أو حلقة ثابتة؟"}
+  B5 -->|نعم| T20["<b>انسداد معوي مغلق الحلقة</b><br/>جراحة مباشرة — لا علاج محافظ"]
+
+  B5 -->|لا، انسداد بسيط<br/>بلا علامات خنق| T21["<b>انسداد معوي بسيط (التصاقات)</b><br/>تجربة علاج محافظ 24-48س أولاً"]
+
+  B5 -->|لا| B6{"ألم بعد وجبة دسمة<br/>يزول <6 ساعات، لا حمى؟"}
+  B6 -->|نعم| T22["<b>مغص صفراوي بسيط</b><br/>لا جراحة إسعافية — استئصال اختياري"]
+
+  B6 -->|لا| B7{"ألم تشنجي نوبي شديد<br/>+ بيلة دموية، لا تيبّس؟"}
+  B7 -->|نعم| T23["<b>المغص الحالبي</b><br/>علاج طبي ± تصريف إن انسداد+عدوى"]
+
+  B7 -->|لا| B8{"سكري معروف<br/>+ عطش/كوسمول؟"}
+  B8 -->|نعم| T24["<b>الحماض الكيتوني السكري</b><br/>علاج استقلابي — لا جراحة"]
+
+  B8 -->|لا| T25["إعادة تقييم شاملة<br/>+ CT بالصبغة"]
+
+  style T15 fill:#a13333,color:#fff,stroke:#7a2424
+  style T16 fill:#a13333,color:#fff,stroke:#7a2424
+  style T17 fill:#a13333,color:#fff,stroke:#7a2424
+  style T18 fill:#a13333,color:#fff,stroke:#7a2424
+  style T19 fill:#a13333,color:#fff,stroke:#7a2424
+  style T20 fill:#a13333,color:#fff,stroke:#7a2424
+  style T21 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T23 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T22 fill:#2c6b3f,color:#fff,stroke:#1e4a2b
+  style T24 fill:#2c6b3f,color:#fff,stroke:#1e4a2b
+</pre>
+    </div>
+    <p class="algo-caption">معظم العقد الحمراء هنا مشتركة بسمة واحدة: "الوقت" في اسم المبدأ التوجيهي (وقت المبيض، وقت الخصية) — كل دقيقة تأخير تُترجَم مباشرة لخسارة نسيجية لا رجعة فيها.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION: REFERENCE MAP ============ -->
+<section class="block" id="refmap">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">05</div>
+      <h2 class="block-title">جدول مرجعي — تصنيف التشخيصات السابقة حسب الفئة<span class="en">Quick-Reference Urgency Map</span></h2>
+    </div>
+    <p class="block-intro">يربط هذا الجدول التشخيصات المفصّلة في أدلة الأرباع الأربعة والألم المعمم بفئة إلحاحها هنا — مرجع سريع لا يغني عن قراءة البطاقة الكاملة في دليلها الأصلي.</p>
+
+    <table class="refmap">
+      <tr><th>التشخيص</th><th>الفئة</th><th>الدليل المرجعي</th></tr>
+      <tr><td>تمزق الطحال الرضّي / التلقائي</td><td><span class="tier-pill hot">حار</span></td><td>LUQ</td></tr>
+      <tr><td>تمزق أم الدم الشريانية الطحالية</td><td><span class="tier-pill hot">حار</span></td><td>LUQ</td></tr>
+      <tr><td>التواء الأعور</td><td><span class="tier-pill hot">حار</span></td><td>RLQ</td></tr>
+      <tr><td>انثقاب المرارة</td><td><span class="tier-pill hot">حار</span></td><td>RUQ</td></tr>
+      <tr><td>التهاب المرارة الغازي</td><td><span class="tier-pill hot">حار</span></td><td>RUQ</td></tr>
+      <tr><td>إصابة الكبد الرضية (غير مستقر)</td><td><span class="tier-pill hot">حار</span></td><td>RUQ</td></tr>
+      <tr><td>نزف/تمزق ورم كبدي خلوي</td><td><span class="tier-pill hot">حار</span></td><td>RUQ</td></tr>
+      <tr><td>التهاب الوريد البابي القيحي (مع إنتان شديد)</td><td><span class="tier-pill cold">مبرد</span></td><td>RUQ</td></tr>
+      <tr><td>التهاب المرارة الحاد اللاحصوي</td><td><span class="tier-pill cold">مبرد</span></td><td>RUQ</td></tr>
+      <tr><td>خراج الكبد (قيحي/أميبي)</td><td><span class="tier-pill cold">مبرد</span></td><td>RUQ</td></tr>
+      <tr><td>متلازمة ميريزي</td><td><span class="tier-pill cold">مبرد</span></td><td>RUQ</td></tr>
+      <tr><td>الكيس العداري الكبدي (غير مصاب)</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>RUQ</td></tr>
+      <tr><td>التسرب الصفراوي بعد الاستئصال</td><td><span class="tier-pill cold">مبرد</span></td><td>RUQ</td></tr>
+      <tr><td>حصاة القناة الجامعة بلا التهاب أقنية</td><td><span class="tier-pill cold">مبرد</span></td><td>RUQ</td></tr>
+      <tr><td>سرطان المرارة / الأقنية الصفراوية / الكبد (مزمن)</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>RUQ</td></tr>
+      <tr><td>المرارة الخزفية (عرضية)</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>RUQ</td></tr>
+      <tr><td>مخاطين الزائدة/الورم المخاطي (غير منثقب)</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>RLQ</td></tr>
+      <tr><td>التهاب الزائدة الجذعي / خلف اللفائفي</td><td><span class="tier-pill cold">مبرد</span></td><td>RLQ / RUQ</td></tr>
+      <tr><td>التهاب الزوائد الشحمية الثربية</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>RLQ / LLQ</td></tr>
+      <tr><td>التهاب الأعور العدلي (Typhlitis)</td><td><span class="tier-pill cold">مبرد</span></td><td>RLQ</td></tr>
+      <tr><td>الحمى المتوسطة العائلية</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>RLQ</td></tr>
+      <tr><td>فرفرية IgA (هينوخ-شونلاين)</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>RLQ</td></tr>
+      <tr><td>انثقاب القولون البرازي</td><td><span class="tier-pill hot">حار</span></td><td>LLQ</td></tr>
+      <tr><td>ورم دموي غمد العضلة المستقيمة</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>LLQ</td></tr>
+      <tr><td>الانثقاب القولوني بعد التنظير (مكتشف فوراً)</td><td><span class="tier-pill cold">مبرد</span></td><td>LLQ</td></tr>
+      <tr><td>الناسور القولوني المثاني/المهبلي</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>LLQ</td></tr>
+      <tr><td>سرطان القولون الانسدادي</td><td><span class="tier-pill cold">مبرد</span></td><td>LLQ / RLQ</td></tr>
+      <tr><td>التهاب القولون الإقفاري (غير غرغريني)</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>LLQ</td></tr>
+      <tr><td>الانتباذ البطاني الرحمي المعوي</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>LLQ</td></tr>
+      <tr><td>SCAD (التهاب القولون القطعي)</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>LLQ</td></tr>
+      <tr><td>انثقاب قرحة هضمية</td><td><span class="tier-pill hot">حار</span></td><td>الشرسوف</td></tr>
+      <tr><td>متلازمة بورهاف</td><td><span class="tier-pill hot">حار</span></td><td>الشرسوف</td></tr>
+      <tr><td>قرحة هضمية بسيطة / عسر هضم وظيفي</td><td><span class="tier-pill acute">غير إسعافي</span></td><td>الشرسوف</td></tr>
+      <tr><td>الأزمة الكبدية/الطحالية المنجلية</td><td><span class="tier-pill cold">مبرد</span></td><td>متعدد</td></tr>
+      <tr><td>أزمة قصور الكظر الحاد</td><td><span class="tier-pill hot">حار (طبي)</span></td><td>المعمم</td></tr>
+      <tr><td>البرفيرية الحادة المتقطعة / القولنج الرصاصي</td><td><span class="tier-pill acute">غير إسعافي (طبي)</span></td><td>المعمم</td></tr>
+      <tr><td>التهاب الصفاق السلي</td><td><span class="tier-pill acute">غير إسعافي (طبي)</span></td><td>المعمم</td></tr>
+      <tr><td>متلازمة الأمعاء المخدّرة / الشقيقة البطنية</td><td><span class="tier-pill acute">غير إسعافي (وظيفي)</span></td><td>المعمم</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECTION: CARDS ============ -->
+<section class="block" id="cards">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">06</div>
+      <h2 class="block-title">البطاقات التشخيصية الجديدة<span class="en">10 New Diagnostic Cards — Surgical &amp; Medical, Tagged by Urgency Tier</span></h2>
+    </div>
+    <p class="block-intro">عشر حالات تمثيلية إضافية لم تُفصَّل سابقاً، تُظهر تنوّع فئات الإلحاح الثلاث عبر طيف جراحي وباطني واسع. <b>البطاقات 1-5 جراحية؛ 6-10 باطنية (مع تركيز خاص على المُقلِّدات الباطنية للبطن الجراحي).</b></p>
+
+    <div class="grid">
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">01 — جراحي</div>
+          <div class="card-title">الانسداد القولوني الكاذب الحاد (متلازمة أوجيلفي)<span class="en">Acute Colonic Pseudo-Obstruction (Ogilvie's Syndrome)</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر — فخ تشخيصي خطير</div>
+        <div class="tier-badge tier-cold">إسعافي مبرد</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>اختلال في التوازن الودي-نظير الودي المتحكم بحركية القولون (فرط نشاط ودي أو نقص نشاط نظير ودي) عند مريض حرج أو طريح فراش (بعد جراحة كبرى غير بطنية، رضّ شديد، اضطراب كهارل، أدوية مخدرة/مضادة للكولين) يسبب توسّعاً قولونياً ضخماً <u>دون أي انسداد ميكانيكي حقيقي</u> — القولون كله مُشلول وظيفياً، لكن الخطر الحقيقي مطابق تماماً لخطر الانسداد الميكانيكي: توسّع الأعور (أكبر قطر، أقل سماكة جدارية حسب قانون لابلاس) يتجاوز عتبة التروية الحرجة فيؤدي لنقص تروية وانثقاب رغم غياب أي عائق ميكانيكي فعلي.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>انتفاخ بطني ضخم تدريجي مع ألم خفيف إلى متوسط (أقل حدة بكثير من الانسداد الميكانيكي الحقيقي)، عند مريض حرج أو مسنّ طريح فراش بلا تاريخ جراحي بطني سابق يُفسّر التصاقات — غياب الألم الشديد رغم الانتفاخ الضخم هو نقطة تمييز مهمة.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>انتفاخ بطني ضخم متناظر (خلافاً للالتواء غير المتناظر).</li>
+              <li>قطر الأعور بالتصوير هو المحدد الحاسم للخطورة: >12 سم يرفع خطر الانثقاب بشكل حاد.</li>
+              <li>غياب نقطة انسداد ميكانيكية بالتصوير (القولون متصل بلا انقطاع تشريحي حقيقي) — يُؤكَّد أحياناً بحقنة شرجية ظليلة محدودة عند الشك.</li>
+              <li>عوامل محرِّضة شائعة: جراحة عظمية أو قلبية حديثة، اضطراب كهارل (نقص بوتاسيوم/مغنيزيوم)، أدوية أفيونية/مضادة كولين.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نخر وانثقاب أعوري — نفس خطورة الانسداد الميكانيكي تماماً رغم الآلية المختلفة.</li>
+              <li>التهاب صفاق برازي معمم عند الانثقاب.</li>
+              <li>فشل العلاج الدوائي (نيوستيغمين) في نسبة من الحالات يستوجب تدخلاً إضافياً.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> تشخيص استبعادي يتطلب نفي الانسداد الميكانيكي الحقيقي أولاً (بالتصوير)؛ قطر الأعور >12 سم أو فشل الاستجابة للعلاج المحافظ خلال 24-48 ساعة يحوّل الحالة من "إسعافي مبرد" (مراقبة وعلاج دوائي) إلى احتمال تدخل تنظيري أو جراحي عاجل.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>النيوستيغمين الوريدي (مع مراقبة قلبية لخطر بطء القلب) فعّال جداً (>80% استجابة) كخط علاج أول بعد تصحيح الكهارل ووقف الأدوية المحرِّضة؛ فك الضغط بالمنظار القولوني يُحجز لفشل النيوستيغمين أو قطر أعور >12 سم مستمر، والجراحة (فغر أعوري أو استئصال) تُحجز لعلامات نخر أو انثقاب فقط.</p>
+          <p class="citation">المصدر: ACG Clinical Guideline — Management of Acute Colonic Pseudo-obstruction, Am J Gastroenterol; Vanek &amp; Al-Salti, Acute Pseudo-obstruction of the Colon, Dis Colon Rectum.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">02 — جراحي</div>
+          <div class="card-title">فتق ريختر المختنق<span class="en">Strangulated Richter's Hernia</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر — فخ تشخيصي خطير جداً</div>
+        <div class="tier-badge tier-hot">إسعافي حار</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>بدل انحصار كامل محيط لقطعة الأمعاء (كما في الفتق المختنق المعتاد)، فتق ريختر ينحصر فيه <u>جزء من محيط جدار الأمعاء فقط</u> (Antimesenteric border) دون انسداد كامل للتجويف — هذا يعني أن الأمعاء قد تستمر بتمرير الغازات والبراز بشكل شبه طبيعي حتى مع وجود اختناق وعائي حقيقي ونخر جداري متقدم في الجزء المنحصر، مما يُخفي الصورة السريرية الكلاسيكية للانسداد المعوي تماماً رغم الخطورة الحقيقية المتصاعدة.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>كتلة فتقية صغيرة مؤلمة (غالباً إربية أو فخذية أو عند موقع منفذ تروكار سابق) <u>دون علامات انسداد معوي كلاسيكية</u> (لا انتفاخ ضخم، لا توقف كامل عن الغازات/البراز) — هذا الغياب المطمئن كاذب هو بالضبط ما يجعل هذا الفتق خطيراً جداً، إذ يُطمئن الفاحص وينسب الألم لمجرد "فتق بسيط" بينما النخر يتقدم داخل الكيس.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتلة فتقية صغيرة مؤلمة جداً نسبياً لحجمها الصغير — ألم غير متناسب مع صغر حجم الكتلة الظاهرة.</li>
+              <li>احمرار وتوهج موضعي فوق الكتلة مع تطور النخر — العلامة الأبرز المتاحة.</li>
+              <li>حمى وتسرع قلب مع تطور الإنتان الموضعي ثم الجهازي رغم غياب علامات الانسداد المعوي الكلاسيكية.</li>
+              <li>أشيع عند النساء كبيرات السن (فتوق فخذية) وعند مواقع منافذ تنظير البطن الصغيرة (فتق تروكار).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نخر جداري موضعي قد يتطور لانثقاب داخل كيس الفتق مع خراج موضعي، أو انثقاب حر نحو الصفاق.</li>
+              <li>التأخر التشخيصي الشائع (بسبب غياب الصورة الانسدادية الكلاسيكية) يرفع خطورة الانثقاب والإنتان بشكل كبير.</li>
+              <li>إنتان جهازي وصدمة إنتانية في الحالات المهملة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> أي كتلة فتقية مؤلمة <u>مهما كان حجمها صغيراً</u> وحتى مع غياب كامل لعلامات الانسداد المعوي يجب تقييمها كمختنقة محتملة حتى يثبت العكس — الاعتماد على "لا يوجد انسداد إذن لا اختناق" خطأ تشخيصي كلاسيكي قاتل في هذا النوع تحديداً من الفتوق.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يجب فحص كل منافذ الفتق المحتملة (إربي، فخذي، سري، مواقع تروكار سابقة) بعناية فائقة عند أي ألم موضعي غير مفسَّر في هذه المناطق، حتى عند غياب تام لعلامات الانسداد — الاستكشاف الجراحي المبكر عند الشك أفضل بكثير من انتظار تطور صورة انسدادية كلاسيكية قد لا تظهر أبداً قبل حدوث النخر الكامل.</p>
+          <p class="citation">المصدر: Steinke &amp; Zani, Richter's Hernia — Review, Hernia Journal; HerniaSurge Group, International Guidelines for Groin Hernia Management, 2018.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">03 — جراحي</div>
+          <div class="card-title">فتق السدادة المختنق<span class="en">Strangulated Obturator Hernia</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر جداً (<1%) — "فتق الست العجوز النحيلة"</div>
+        <div class="tier-badge tier-hot">إسعافي حار</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>بروز كيس صفاقي عبر القناة السدادية (الثقب الضيق الذي يمر عبره العصب والأوعية السدادية بين الحوض والفخذ العلوي الإنسي) — نادر جداً لأن هذه القناة ضيقة جداً طبيعياً، لكنه يحدث بشكل شبه حصري عند النساء النحيلات كبيرات السن متعددات الولادات (فقدان الدهن خلف الصفاق الذي يسد القناة طبيعياً، مع ارتخاء أربطة الحوض من الولادات المتكررة) — موقعه العميق جداً خلف العضلة المقرّبة يجعله غير قابل للجس خارجياً إطلاقاً خلافاً لكل الفتوق الأخرى.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم فخذي-حوضي داخلي غامض، أو ألم ينتشر نحو الركبة الداخلية عبر توزيع العصب السدادي المضغوط (علامة Howship-Romberg — ألم أو تنميل من الفخذ الداخلي حتى الركبة يزداد بمد الفخذ أو تدويره للداخل ويخف بثنيه — علامة شبه تشخيصية عند وجودها لكنها غير ثابتة)؛ <u>لا توجد كتلة خارجية مجسوسة إطلاقاً</u> — وهذا هو سبب التأخر التشخيصي الشديد النموذجي لهذا الفتق.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>علامة Howship-Romberg (ألم/تنميل الفخذ الداخلي-الركبة يتفاقم بمد/تدوير الفخذ للداخل) — موجودة في أقل من 50% من الحالات لكنها شبه قاطعة عند وجودها.</li>
+              <li>غياب تام لأي كتلة خارجية مجسوسة (خلافاً لكل الفتوق الأخرى) — نقطة التمييز الأهم.</li>
+              <li>علامات انسداد معوي تدريجية (انتفاخ، قيء، توقف تبرز) عند انحشار قطعة معوية.</li>
+              <li>التصوير المقطعي هو الوسيلة التشخيصية الحاسمة الوحيدة عملياً — يُظهر حلقة معوية بارزة عبر القناة السدادية بين العضلتين المقرّبة القصيرة والهرمية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>معدل تأخر تشخيصي مرتفع جداً جداً (يصل حتى 70-80% من الحالات تُشخَّص فقط أثناء جراحة استكشافية لانسداد معوي غير مفسَّر) بسبب غياب الكتلة الخارجية.</li>
+              <li>معدل وفيات مرتفع نسبياً (يصل حتى 13-40% في بعض السلاسل القديمة) بسبب هذا التأخر التشخيصي النموذجي والعمر المتقدم للمريضات المصابات.</li>
+              <li>نخر وانثقاب معوي عند الاختناق المستمر.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب التفكير بهذا التشخيص عند أي امرأة مسنّة نحيلة متعددة الولادات بانسداد معوي غير مفسَّر <u>دون تاريخ جراحي سابق يُفسّر التصاقات ودون أي فتق خارجي ظاهر</u> — التصوير المقطعي بالصبغة هو السبيل الوحيد العملي للتشخيص المسبق قبل الجراحة.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>عند أي امرأة مسنّة نحيلة بانسداد معوي "مجهول السبب" دون تاريخ جراحي بطني سابق، يجب طلب تصوير مقطعي موجّه يشمل الحوض بالكامل (لا البطن فقط) للبحث تحديداً عن فتق سدادي قبل افتراض سبب آخر أو المضي لاستكشاف جراحي بلا تشخيص مسبق واضح.</p>
+          <p class="citation">المصدر: Mantoo et al., Obturator Hernia — Diagnosis and Treatment in the Modern Era, Colorectal Dis; Hannington-Kiff, Absent Thigh Adductor Reflex in Obturator Hernia (Howship-Romberg sign review).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">04 — جراحي</div>
+          <div class="card-title">التواء الخصية (ألم بطني منعكس)<span class="en">Testicular Torsion — Referred Abdominal Pain</span></div>
+        </div>
+        <div class="freq-badge freq-mid">متوسط الشيوع (شباب/مراهقون) — فخ تشخيصي عند الأطفال</div>
+        <div class="tier-badge tier-hot">إسعافي حار</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>التواء الحبل المنوي حول نفسه (غالباً بسبب تشوّه خلقي في تثبيت الخصية داخل كيس الصفن - "تشوّه جرس الناقوس" Bell-clapper deformity) يقطع التروية الدموية عن الخصية بشكل حاد كامل — الألم الموضعي الصفني الشديد ينتقل أيضاً حشوياً نحو أسفل البطن والحفرة الحرقفية عبر نفس الألياف العصبية الودية المشتركة (T10-T11) التي تُعصِّب الخصية جنينياً (نشأت أصلاً داخل البطن قبل نزولها للصفن)، تماماً كما يحدث الألم الحشوي المبهم حول السرة في بداية التهاب الزائدة.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم بطني سفلي أو حرقفي حاد مفاجئ <u>يرافقه أو يسبقه ألم صفني/خصوي شديد</u> — عند صبي أو مراهق شاب، قد يكون الألم البطني هو الشكوى الرئيسية المُقدَّمة (خصوصاً عند الأطفال الصغار المترددين أو المحرجين من الإشارة لمنطقة الصفن)، مما يُضلِّل الفاحص نحو البحث حصراً عن سبب بطني دون فحص الصفن.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>خصية مرتفعة الموقع، أفقية الوضعية (بدل الرأسية الطبيعية)، شديدة الإيلام عند الفحص.</li>
+              <li>غياب منعكس المَشِّمة (Cremasteric reflex) على الجانب المصاب — علامة فحص مفيدة (حساسية جيدة لكن غير كاملة).</li>
+              <li>غثيان وقيء مرافقان شائعان (يُحاكي أعراض بطنية حادة أخرى).</li>
+              <li>علامة Prehn (تخفيف الألم برفع الخصية) غير موثوقة وغير نوعية — لا تُستخدَم لاستبعاد التشخيص.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>احتشاء ونخر الخصية الكامل إذا تجاوز زمن الالتواء 6-8 ساعات (نافذة الإنقاذ الحرجة) — معدل الحفاظ على الخصية يهبط بشكل حاد بعد هذه النافذة.</li>
+              <li>فقدان الخصية بالكامل (استئصال إسعافي) في الحالات المتأخرة.</li>
+              <li>تأثير محتمل على الخصوبة المستقبلية حتى مع إنقاذ الخصية جزئياً.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> فحص الأعضاء التناسلية الخارجية <u>إلزامي ولا يُستغنى عنه</u> عند أي صبي أو شاب بألم بطني سفلي أو حرقفي حاد غير مفسَّر — إغفال هذا الفحص البسيط هو السبب الأشيع للتأخر التشخيصي الكارثي في هذه الحالة الإسعافية الحقيقية القصوى.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>"الوقت هو الخصية" — نافذة الإنقاذ الذهبية تضيق سريعاً بعد 6 ساعات من بدء الألم؛ عند الشك السريري القوي، الاستكشاف الجراحي الفوري لا ينبغي أن يتأخر بانتظار دوبلر فوق صوتي إذا كان ذلك سيُهدر وقتاً ثميناً — الفحص السريري وحده كافٍ لاتخاذ قرار الاستكشاف الجراحي الإسعافي عند الصورة النموذجية الواضحة.</p>
+          <p class="citation">المصدر: AUA Guideline — Evaluation and Management of Testicular Torsion; Mellick, Testicular Torsion — Time to Detorsion, Pediatr Emerg Care.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">05 — جراحي</div>
+          <div class="card-title">القولون المتسمم الحاد<span class="en">Toxic Megacolon</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر — مضاعفة إسعافية حرجة لعدة أمراض</div>
+        <div class="tier-badge tier-hot">إسعافي حار</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>التهاب قولوني حاد شديد وعميق (يمتد عبر كل طبقات الجدار لا المخاطية فقط) — سواء من التهاب القولون التقرحي الحاد الشديد، التهاب القولون بالمطثية العسيرة الخاطف، أو نادراً عدوى أخرى (CMV، شيغيلا) — يُدمِّر الطبقة العضلية الملساء وأعصابها الذاتية (الضفيرة العضلية المعوية)، مُسبِّباً شلل كامل لحركية القولون مع توسّع ضخم تدريجي؛ هذا التوسّع، مقترناً بالتهاب جداري عميق شديد يُضعف الجدار ميكانيكياً، يخلق خطورة قصوى مزدوجة (شلل + ضعف جداري + توسّع) للانثقاب الوشيك.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>تدهور حاد مفاجئ عند مريض بالتهاب قولوني معروف (تقرحي أو بالمطثية العسيرة) — <u>قد يتوقف الإسهال الغزير المعتاد فجأة</u> (مع الشلل المعوي الكامل) بينما تتدهور الحالة العامة بشدة، نفس المفارقة الموصوفة في التهاب القولون الخاطف بالمطثية لكن هنا كمضاعفة متقدمة أكثر خطورة من أي سبب محرِّض.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>معايير التشخيص الكلاسيكية (Jalan criteria): توسّع قولوني >6 سم بالأشعة + 3 من: حمى>38، تسرع قلب>120، كريات بيضاء>10,500، فقر دم؛ مع واحد على الأقل من: جفاف، تخليط ذهني، اضطراب كهارل، هبوط ضغط.</li>
+              <li>انتفاخ بطني متصاعد سريع مع إيلام منتشر وتيبّس متزايد.</li>
+              <li>توقف الإسهال المفاجئ (علامة سوء إنذار لا تحسن).</li>
+              <li>صورة بطن بسيطة تُظهر توسّعاً قولونياً ضخماً (غالباً القولون المستعرض) مع فقدان الهاوسترا الطبيعية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انثقاب قولوني مع التهاب صفاق برازي معمم شديد — معدل وفيات مرتفع جداً عند حدوثه (يتجاوز 40-50%).</li>
+              <li>إنتان شديد وصدمة إنتانية حتى دون انثقاب فعلي (من انتقال الجراثيم عبر الجدار المتضرر - Bacterial translocation).</li>
+              <li>اضطراب كهارل شديد (بوتاسيوم خصوصاً) من فقدان السوائل الضخم والتهاب الجدار.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب قياس قطر القولون بالأشعة البسيطة المتسلسلة (كل 12-24 ساعة) لأي مريض بنوبة التهاب قولون شديدة معروفة — تجاوز 6 سم مع المعايير الجهازية المرافقة يحوّل الحالة فوراً من "إدارة طبية مكثفة" إلى "تقييم جراحي إسعافي حار" حتى لو لم يحدث انثقاب بعد.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يجب تجنّب كل العوامل التي قد تُفاقم الشلل المعوي أو تُخفي التدهور السريري (مضادات الإسهال، مضادات الكولين، الأفيونات، ومناظير القولون التشخيصية غير الضرورية التي تحمل خطر انثقاب مباشر على جدار مريض بالفعل) — القرار الجراحي (فغر لفائفي مع حفظ القولون أو استئصال قولون تام) يجب أن يُتخذ بالتشاور المبكر بين الجراحة والباطنة الهضمية، لا بعد تطور الانثقاب.</p>
+          <p class="citation">المصدر: Jalan et al., Original Toxic Megacolon Criteria (مرجع كلاسيكي)؛ ECCO Guidelines on Therapeutics in Ulcerative Colitis — Acute Severe Colitis Section, J Crohns Colitis 2022.</p>
+        </div>
+      </div>
+    </div>
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">06 — باطني</div>
+          <div class="card-title">العاصفة الدرقية<span class="en">Thyroid Storm</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر — إسعاف طبي خالص يُحاكي البطن الحاد</div>
+        <div class="tier-badge tier-hot">إسعافي حار (طبي)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>تحرر مفاجئ ضخم لهرمونات الدرقية الحرة (عند فرط نشاط درقية مزمن غير مضبوط يتعرض لعامل محرِّض كعدوى، جراحة، أو إيقاف مفاجئ لأدوية مضادة للدرقية) يُسبِّب فرط استقلاب جهازي شديد يُصيب كل الأجهزة معاً — يشمل ذلك فرط حركية معوية حاد وأحياناً نقص تروية معوي نسبي ثانوي للحالة فرط الاستقلابية الشديدة المترافقة بتسرع قلب كبير وزيادة الطلب الأكسجيني للأنسجة يتجاوز أحياناً قدرة التروية المعوية.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم بطني منتشر حاد مع غثيان وقيء وإسهال شديد، يترافق مع حمى مرتفعة جداً (قد تتجاوز 40 درجة) وتسرع قلب شديد جداً غير متناسب مع أي سبب آخر ظاهر، عند مريض بفرط نشاط درقية معروف أو غير مشخَّص سابقاً تعرّض لعامل محرِّض حديث.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حمى مرتفعة جداً (غالباً >39-40°م) — غير متناسبة مع أي مصدر عدوى واضح.</li>
+              <li>تسرع قلب شديد جداً (غالباً >140) مع احتمال رجفان أذيني جديد.</li>
+              <li>تخليط ذهني أو هياج شديد أو حتى غيبوبة في الحالات الشديدة (مقياس Burch-Wartofsky للتشخيص والتصنيف).</li>
+              <li>رعاش، تعرّق غزير، وقد يكون هناك تاريخ معروف لفرط نشاط درقية أو جحوظ عيني.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>فشل قلب احتقاني حاد ووذمة رئة من الإجهاد القلبي الشديد المطوّل.</li>
+              <li>فشل أعضاء متعدد ووفاة إذا لم يُعالَج بسرعة — معدل وفيات مرتفع دون علاج فوري.</li>
+              <li>خطورة إجراء جراحة بطنية غير ضرورية على مريض بعاصفة درقية غير مصحَّحة (خطورة جراحية وتخديرية مرتفعة جداً في هذه الحالة الاستقلابية).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> حمى شديدة جداً مع تسرع قلب شديد جداً غير متناسبين مع أي مصدر عدوى بطني واضح، عند مريض بتاريخ درقي معروف أو علامات فرط نشاط درقية (جحوظ، رعاش)، يجب أن يثير الشك الفوري بالعاصفة الدرقية — فحص وظائف الدرقية إجراء سريع رخيص يُجنِّب تأخيراً تشخيصياً خطيراً.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>العلاج التجريبي الفوري (حاصرات بيتا، أدوية مضادة للدرقية، يود، وستيروئيدات) يُبدأ عند الشك السريري القوي (مقياس Burch-Wartofsky ≥45) دون انتظار نتائج وظائف الدرقية المؤكدة — التأخير قاتل، والعلاج التجريبي آمن نسبياً حتى لو تبيّن التشخيص غير دقيق لاحقاً.</p>
+          <p class="citation">المصدر: ATA Guidelines for Diagnosis and Management of Hyperthyroidism and Thyrotoxicosis; Burch &amp; Wartofsky, Thyroid Storm Scoring System, Endocrinol Metab Clin North Am.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">07 — باطني</div>
+          <div class="card-title">الانسداد المعوي الوذمي المخاطي (قصور الدرقية الشديد)<span class="en">Myxedema Ileus — Severe Hypothyroidism</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر جداً — الطرف المقابل للعاصفة الدرقية</div>
+        <div class="tier-badge tier-cold">إسعافي مبرد (طبي)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>نقص هرمون الدرقية الشديد المطوّل يُبطئ كل العمليات الاستقلابية بما فيها الحركية العضلية الملساء المعوية — ترسّب مواد مخاطية بروتينية سكرية (Glycosaminoglycans) داخل الأنسجة بما فيها جدار الأمعاء يُسبِّب وذمة نسيجية إضافية تُضعف الانقباض العضلي الطبيعي أكثر، مؤدياً لشلل معوي وظيفي تدريجي يحاكي الانسداد الميكانيكي الحقيقي سريرياً وشعاعياً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>انتفاخ بطني تدريجي مع إمساك شديد مزمن متصاعد نحو انسداد كامل، عند مريض بقصور درقية شديد معروف أو غير مشخَّص (غالباً مسنّ، مع علامات قصور درقية جهازية أخرى: بطء نبض، عدم تحمل برد، جفاف جلد، بطء ذهني واضح) — المسار بطيء تدريجي خلافاً لمعظم أسباب الانسداد الحاد الأخرى.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>علامات قصور درقية جهازية بارزة: بطء نبض، انخفاض حرارة الجسم، جفاف وخشونة الجلد، بطء ذهني وكلام.</li>
+              <li>انتفاخ بطني تدريجي مع تباطؤ شديد في حركة الأمعاء بالتسمع.</li>
+              <li>تصوير يُظهر توسّعاً معوياً شاملاً دون نقطة انسداد ميكانيكية محددة — يشبه صورة أوجيلفي لكن بآلية هرمونية مختلفة تماماً.</li>
+              <li>ارتفاع TSH شديد مع انخفاض هرمونات الدرقية الحرة يؤكد التشخيص.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>غيبوبة الوذمة المخاطية (Myxedema coma) — أخطر مضاعفة لقصور الدرقية الشديد، معدل وفيات مرتفع جداً دون علاج سريع.</li>
+              <li>نخر معوي ثانوي للتمدد الشديد المطوّل في الحالات المهملة جداً (نادر لكن موصوف).</li>
+              <li>جراحة غير ضرورية إذا لم يُفكَّر بالسبب الهرموني الكامن.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> انسداد معوي وظيفي تدريجي مع علامات قصور درقية جهازية واضحة (بطء نبض، جفاف جلد، بطء ذهني) عند مريض مسنّ يجب أن يستوجب فحص TSH قبل أي تدخل جراحي — التعويض الهرموني التدريجي الحذر (البدء بجرعات منخفضة جداً، خصوصاً عند مرضى القلب) يُحسِّن الحركية المعوية خلال أيام دون جراحة في الغالبية العظمى من الحالات.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يجب تعويض الكورتيزول (هيدروكورتيزون) قبل أو بالتزامن مع بدء هرمون الدرقية عند الاشتباه بقصور كظر مرافق (شائع عند قصور الدرقية الشديد المزمن المهمل) — إعطاء هرمون الدرقية وحده دون تغطية كظرية قد يُحرِّض أزمة كظرية حادة بزيادة الاستقلاب فجأة دون احتياطي كورتيزول كافٍ لمواجهته.</p>
+          <p class="citation">المصدر: ATA/AACE Guidelines for Hypothyroidism Management; Wall, Myxedema Coma — Diagnosis and Treatment, Am Fam Physician.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">08 — باطني</div>
+          <div class="card-title">لدغة الأرملة السوداء/لسعة العقرب (توتر بطني كاذب)<span class="en">Black Widow Envenomation / Scorpion Sting — Pseudo-Peritonitis</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر — مُقلِّد جراحي كلاسيكي للتدريس</div>
+        <div class="tier-badge tier-hot">إسعافي حار (كاذب)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>سم عنكبوت الأرملة السوداء يحتوي على ألفا-لاتروتوكسين (α-Latrotoxin) الذي يُحرِّض تحرراً هائلاً وغير منضبط للناقلات العصبية (أستيل كولين ونورإبينفرين) عند الوصلات العصبية-العضلية، مُسبِّباً تشنجاً عضلياً إراديا معمماً شديداً — بما في ذلك عضلات جدار البطن نفسها، التي تتشنج بقوة شديدة تُحاكي تماماً التيبّس اللاإرادي الحقيقي لالتهاب الصفاق، رغم عدم وجود أي التهاب صفاقي حقيقي داخل البطن إطلاقاً. بعض لسعات العقارب السامة (خصوصاً عقارب معينة في مناطق جغرافية محددة) قد تُسبِّب صورة مشابهة عبر آليات سمّية عصبية مختلفة.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>تشنج عضلي بطني شديد جداً مع تيبّس جداري لا إرادي يحاكي البطن الحاد الجراحي الحقيقي تماماً، يبدأ خلال دقائق إلى ساعة من اللدغة/اللسعة — غالباً مع تشنجات عضلية أخرى متزامنة في مناطق بعيدة (ظهر، صدر، أطراف) تساعد على كشف الآلية العصبية-العضلية المعممة بدل الصفاقية الموضعية.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تاريخ لدغة/لسعة حديثة (قد لا يُلاحَظ دوماً من المريض نفسه، خصوصاً أثناء النوم).</li>
+              <li>علامة موضعية صغيرة عند موقع اللدغة أحياناً (احمرار خفيف، نقطتان صغيرتان) — قد تكون خفية جداً أو غائبة.</li>
+              <li>تشنجات عضلية متعددة بعيدة عن البطن (ظهر، صدر، أطراف) تتزامن مع التيبّس البطني — علامة تفريقية مهمة جداً.</li>
+              <li>تعرّق غزير، فرط ضغط، تسرع قلب من التنشيط الودي الناتج عن السم.</li>
+              <li>فحص دم وتصوير بطني طبيعيان تماماً (لا كريات بيضاء مرتفعة بشكل التهابي حقيقي، لا هواء حر، لا سوائل حرة) رغم التيبّس الظاهري الشديد.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>الخطورة الحقيقية الوحيدة تقريباً هي <u>جراحة استكشافية غير ضرورية</u> إذا لم يُفكَّر بهذا التشخيص — المضاعفات الجراحية لبطن طبيعي أخطر من اللدغة نفسها في معظم الحالات.</li>
+              <li>اضطراب نظم قلبي أو أزمة ارتفاع ضغط حادة نادراً في الحالات الشديدة جداً من السم نفسه.</li>
+              <li>الألم والتشنج يستمران عادة ساعات إلى أيام قليلة ثم يزولان ذاتياً تماماً مع العلاج الداعم.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> تشنجات عضلية متعددة بعيدة عن البطن تتزامن مع التيبّس البطني، مع فحوصات دم وتصوير طبيعية تماماً رغم شدة التيبّس الظاهري، يميّز هذا التقليد العضلي-العصبي عن الالتهاب الصفاقي الحقيقي — السؤال المباشر عن أي لدغة أو لسعة حديثة (حتى لو بدت غير ذات صلة للمريض نفسه) قد يحسم التشخيص فوراً.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>العلاج الداعم (مرخيات عضلية، مسكنات أفيونية، كالسيوم وريدي أحياناً) كافٍ في معظم الحالات؛ مصل مضاد السم النوعي (Antivenom) يُحجز للحالات الشديدة جداً (أعراض قلبية وعائية شديدة، تشنجات لا تستجيب للعلاج الداعم) نظراً لخطورة التحسس المرافقة لاستخدامه — تجنّب الجراحة الاستكشافية غير الضرورية هو الهدف العلاجي الأهم عملياً.</p>
+          <p class="citation">المصدر: Vetter &amp; Isbister, Medical Aspects of Spider Bites, Annu Rev Entomol; Chippaux, Emerging Options for the Management of Scorpion Stings, Drug Des Devel Ther.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">09 — باطني</div>
+          <div class="card-title">التسمم بأول أكسيد الكربون (عرض بطني)<span class="en">Carbon Monoxide Poisoning — Abdominal Presentation</span></div>
+        </div>
+        <div class="freq-badge freq-low">نادر التقديم بهذا الشكل — خطر يصيب عدة أفراد معاً</div>
+        <div class="tier-badge tier-cold">إسعافي مبرد (طبي)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>استنشاق أول أكسيد الكربون (من تسرّب تدفئة معيبة، مولّد كهرباء بمكان مغلق، أو حريق) يرتبط بالهيموغلوبين بألفة تفوق الأكسجين بمئات المرات مُشكِّلاً كربوكسي هيموغلوبين غير القادر على نقل الأكسجين — نقص الأكسجة النسيجي الناتج يُصيب كل الأعضاء ذات الاستهلاك الأكسجيني العالي بما فيها الجهاز الهضمي، مُسبِّباً غثياناً وألماً بطنياً من نقص التروية النسيجي النسبي، إضافة لتأثير سمّي خلوي مباشر مستقل عن نقص الأكسجة وحده على مستوى الميتوكوندريا.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم بطني منتشر مع غثيان وقيء وصداع شديد، عند مريض تعرّض لمصدر احتراق في مكان مغلق سيئ التهوية — العلامة الأكثر قيمة تشخيصية هي <u>إصابة عدة أفراد من نفس الأسرة أو المكان بأعراض متشابهة في آن واحد</u> (زملاء عمل، أفراد أسرة في نفس المنزل)، وهي علامة وبائية تفتقدها كل الأسباب البطنية الأخرى الفردية.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>صداع شديد، دوخة، تخليط ذهني خفيف — أعراض عصبية بارزة مرافقة للألم البطني.</li>
+              <li>إصابة متعددة الأفراد متزامنة في نفس المكان — العلامة الوبائية الأهم.</li>
+              <li>قياس التأكسج النبضي العادي (Pulse oximetry) قد يُظهر خطأً تشبعاً طبيعياً أو شبه طبيعي (لا يُميّز كربوكسي هيموغلوبين عن أوكسي هيموغلوبين) — فخ تشخيصي شائع يجب الانتباه إليه.</li>
+              <li>مستوى كربوكسي هيموغلوبين الدموي (يتطلب قياساً نوعياً - Co-oximetry) هو التأكيد الحاسم.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>متلازمة عصبية متأخرة (Delayed neurological sequelae) تظهر بعد أسابيع من التعرض الظاهري المتعافي — اضطراب معرفي وحركي قد يكون دائماً.</li>
+              <li>إصابة قلبية (احتشاء عضلة قلب ثانوي لنقص الأكسجة الشديد عند مرضى الشرايين التاجية).</li>
+              <li>غيبوبة وموت في التعرض الشديد غير المُعالَج.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> إصابة عدة أفراد بأعراض بطنية وصداع متشابهة في آن واحد من نفس المكان (منزل، مكان عمل) يجب أن يثير الشك الفوري بالتسمم الجماعي بأول أكسيد الكربون — قياس التأكسج النبضي الطبيعي لا ينفي التشخيص إطلاقاً ويجب عدم الاعتماد عليه.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>الأكسجين بتركيز 100% (عبر قناع بلا إعادة تنفس، أو الأكسجين عالي الضغط في الحالات الشديدة جداً — تخليط ذهني شديد، حمل، إصابة قلبية) يُسرِّع بشكل كبير إطراح أول أكسيد الكربون من الهيموغلوبين ويُقلِّل خطورة المتلازمة العصبية المتأخرة — البدء الفوري بالأكسجين عالي التركيز عند مجرد الاشتباه (قبل تأكيد المستوى الدموي) آمن ومفيد دوماً.</p>
+          <p class="citation">المصدر: Weaver, Clinical Practice: Carbon Monoxide Poisoning, N Engl J Med; Undersea and Hyperbaric Medical Society Guidelines on CO Poisoning.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">10 — باطني</div>
+          <div class="card-title">ضربة الحرارة الشديدة (عرض بطني)<span class="en">Heat Stroke — Abdominal Presentation</span></div>
+        </div>
+        <div class="freq-badge freq-low">مهم موسمياً وإقليمياً (مناخ حار)</div>
+        <div class="tier-badge tier-hot">إسعافي حار (طبي)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>فشل الآليات التنظيمية الحرارية المركزية في مواجهة حرارة بيئية شديدة أو مجهود بدني شاق في بيئة حارة رطبة يؤدي لارتفاع حرارة الجسم المركزية فوق 40°م — هذا التسخين المباشر الشديد يُسبِّب أذية خلوية مباشرة (تغيّر البروتينات الخلوية، تفعيل مسارات التهابية جهازية حادة) تُصيب الأمعاء بشكل خاص بآلية مزدوجة: تحويل الدم بعيداً عن الأحشاء نحو الجلد للتبريد (نقص تروية معوي نسبي) مترافقاً بأذية حرارية مباشرة لحاجز المخاطية المعوية، مما يسمح بانتقال السموم الداخلية الجرثومية (Endotoxin translocation) من لمعة الأمعاء للدوران الجهازي، مُضخِّماً الاستجابة الالتهابية الجهازية الشاملة أكثر.</p>
+        </div>
+        <div class="section">
+          <h4>نمط الألم والعرض السريري</h4>
+          <p>ألم بطني منتشر مع غثيان وإسهال، يترافق مع حرارة جسم مركزية شديدة جداً (>40°م) واختلال حالة الوعي (من الارتباك الخفيف حتى الغيبوبة — معيار تشخيصي أساسي يفرّق ضربة الحرارة عن الإجهاد الحراري الأخف)، عند مريض بتعرض حراري بيئي شديد أو مجهود بدني شاق حديث في جو حار.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حرارة مركزية >40°م مع اختلال حالة وعي — المعيار التشخيصي الأساسي المُعرِّف لضربة الحرارة (يميّزها عن الإجهاد الحراري البسيط).</li>
+              <li>جلد جاف حار (في الشكل الكلاسيكي غير المرتبط بمجهود) أو متعرق غزير (في الشكل المرتبط بمجهود بدني عند الشباب الرياضيين).</li>
+              <li>تسرع قلب وتنفس شديدان، قد يصل لهبوط ضغط.</li>
+              <li>علامات تلف عضوي متعدد: ارتفاع إنزيمات الكبد، إصابة كلوية حادة، اضطراب تخثر (DIC في الحالات الشديدة جداً).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>فشل أعضاء متعدد (كبدي، كلوي، تخثري) — معدل وفيات مرتفع في الحالات الشديدة المتأخرة العلاج.</li>
+              <li>انحلال عضلي مخطّط (Rhabdomyolysis) خصوصاً في الشكل المرتبط بالمجهود البدني.</li>
+              <li>إنتان جهازي ثانوي لانتقال السموم المعوية عبر حاجز معوي متضرر.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> حرارة مركزية شديدة جداً مع اختلال حالة الوعي عند مريض بتعرض بيئي حراري شديد أو مجهود رياضي حديث يُشخِّص الحالة سريرياً بثقة عالية — التبريد الفوري السريع (لا انتظار التأكيد المخبري الكامل) هو التدخل الأهم الذي يُحدِّد النتيجة النهائية بشكل مباشر.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>سرعة التبريد هي العامل الأهم المحدد للنجاة والتعافي الكامل دون مخلفات — الغمر بالماء البارد (Cold water immersion) هو الأسرع والأكثر فعالية لتخفيض الحرارة المركزية (أسرع من الرش بالماء مع المراوح)، ويجب أن يبدأ فوراً في موقع الحدث قبل النقل للمستشفى كلما أمكن، لا الانتظار للوصول لبيئة المستشفى.</p>
+          <p class="citation">المصدر: Bouchama et al., Classic and Exertional Heatstroke, Nat Rev Dis Primers; Wexler, Evaluation and Treatment of Heat-Related Illnesses, Am Fam Physician.</p>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="final" id="refs">
+  <div class="wrap">
+    <p><b>قائمة المراجع العلمية</b></p>
+    <ol class="refs">
+      <li>ACG Clinical Guideline — Management of Acute Colonic Pseudo-obstruction, Am J Gastroenterol.</li>
+      <li>HerniaSurge Group, International Guidelines for Groin Hernia Management, Hernia 2018.</li>
+      <li>Mantoo S, et al. Obturator Hernia — Diagnosis and Treatment in the Modern Era, Colorectal Dis.</li>
+      <li>AUA Guideline — Evaluation and Management of Testicular Torsion.</li>
+      <li>ECCO Guidelines on Therapeutics in Ulcerative Colitis — Acute Severe Colitis, J Crohns Colitis 2022.</li>
+      <li>ATA Guidelines for Diagnosis and Management of Hyperthyroidism and Thyrotoxicosis.</li>
+      <li>Vetter RS, Isbister GK. Medical Aspects of Spider Bites, Annu Rev Entomol.</li>
+      <li>Weaver LK. Clinical Practice: Carbon Monoxide Poisoning, N Engl J Med.</li>
+      <li>Bouchama A, et al. Classic and Exertional Heatstroke, Nat Rev Dis Primers.</li>
+      <li>Yokoe M, et al. TG18 Diagnostic Criteria and Severity Grading, J Hepatobiliary Pancreat Sci 2018.</li>
+      <li>WSES Jerusalem Guidelines for Acute Appendicitis, World J Emerg Surg 2020.</li>
+      <li>WSES 2020 Guidelines for Acute Left-Sided Colonic Diverticulitis.</li>
+    </ol>
+    <p style="margin-top:18px;">هذا الدليل مرجع تعليمي مساعد ولا يغني عن الحكم الإكلينيكي والفحص الكامل عند تقييم أي مريض فعلي — تصنيف الإلحاح يُعاد تقييمه باستمرار مع تطور حالة المريض، لا يُحدَّد مرة واحدة فقط.</p>
+    <a class="back-top" href="#top">↑ العودة إلى بداية المحاضرة</a>
+  </div>
+</footer>
+
+
+
+<script src="./triage.js"></script><script src="./bridge.js"></script></body>
+</html>

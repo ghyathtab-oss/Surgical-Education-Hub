@@ -1,0 +1,16 @@
+{
+  "id": "rlq",
+  "titleEn": "Right Lower Quadrant Pain",
+  "titleAr": "ألم الربع السفلي الأيمن",
+  "category": "c12",
+  "lesson": "lessons/rlq.html",
+  "sourceName": "rlq_algorithm_lecture.html",
+  "featured": false,
+  "order": 9,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 138641
+}

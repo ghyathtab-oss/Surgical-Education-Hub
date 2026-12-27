@@ -1,0 +1,16 @@
+{
+  "id": "triage",
+  "titleEn": "Surgical Abdomen Triage",
+  "titleAr": "تصنيف البطن الجراحي حسب درجة الإلحاح",
+  "category": "c12",
+  "lesson": "lessons/triage.html",
+  "sourceName": "surgical_abdomen_triage_lecture.html",
+  "featured": true,
+  "order": 2,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 94296
+}

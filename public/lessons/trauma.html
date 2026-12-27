@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./lesson.css"><script src="./mermaid.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مقاربة مرضى الرضوض المتعددة والطلق الناري</title>
+
+
+
+<style>
+  :root{
+    --ink:#17211f; --paper:#f4f1e9; --panel:#ffffff;
+    --teal:#0e3b3a; --teal-2:#155e56; --coral:#b3452f; --coral-soft:#f0e0d8;
+    --gold:#a9822f; --line:#d9d2c2; --muted:#5c6864;
+    --pearl-bg:#fff8e6; --pearl-border:#c99a2e;
+    --hot:#a13333; --cold:#2b6cb0; --acutec:#2c6b3f;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:16px;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.85;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 40px;}
+
+  header.hero{background:linear-gradient(160deg,var(--teal) 0%,#0a2a29 100%);color:#f4f1e9;padding:56px 24px 44px;position:relative;overflow:hidden;}
+  header.hero .wrap{position:relative;z-index:2;padding-bottom:0;}
+  .eyebrow{font-family:'Almarai',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;}
+  h1.title{font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);margin:0 0 14px;line-height:1.4;}
+  .subtitle{font-size:16px;color:#cfe3df;max-width:780px;margin:0 0 6px;}
+  .meta-line{font-size:13px;color:#9fc4bd;margin-top:16px;}
+
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:-26px auto 10px;position:relative;z-index:3;max-width:1132px;box-shadow:0 6px 24px rgba(0,0,0,.08);}
+  nav.toc h2{font-family:'Almarai',sans-serif;font-size:15px;color:var(--teal);margin:0 0 12px;}
+  nav.toc ol{margin:0;padding-inline-start:22px;columns:2;column-gap:32px;}
+  nav.toc li{margin-bottom:8px;font-size:14px;}
+  nav.toc a{color:var(--coral);text-decoration:none;font-weight:700;font-family:'Almarai',sans-serif;font-size:13.5px;}
+  nav.toc a span{color:var(--ink);font-weight:400;font-family:'Tajawal',sans-serif;margin-inline-start:6px;}
+  @media(max-width:720px){nav.toc ol{columns:1;}}
+
+  section.block{padding:46px 0 6px;border-top:3px solid var(--teal);}
+  section.block:first-of-type{border-top:none;}
+  .block-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+  .block-badge{font-family:'Almarai',sans-serif;font-weight:800;font-size:14px;color:#fff;background:var(--teal);
+    width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+  h2.block-title{font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,27px);color:var(--teal);margin:0;}
+  h2.block-title .en{display:block;font-family:'Tajawal',sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px;}
+  .block-intro{color:var(--muted);font-size:14.5px;max-width:860px;margin:14px 0 0;}
+
+  table.hx{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;background:var(--panel);border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  table.hx th{background:var(--teal);color:#fff;font-family:'Almarai',sans-serif;font-weight:700;font-size:13px;padding:12px 14px;text-align:right;}
+  table.hx td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;}
+  table.hx tr:nth-child(even) td{background:#fbfaf6;}
+  table.hx td.q{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);width:22%;}
+  table.hx td.y{color:#5c2a1c;}
+
+  .exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;}
+  @media(max-width:760px){.exam-grid{grid-template-columns:1fr;}}
+  .exam-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+  .exam-card h3{font-family:'Almarai',sans-serif;font-size:15.5px;color:var(--coral);margin:0 0 8px;}
+  .exam-card p{font-size:14.5px;margin:0 0 8px;color:#33403c;}
+  .exam-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .stat-pill{background:var(--coral-soft);color:#5c2a1c;font-size:12.5px;font-family:'Almarai',sans-serif;font-weight:700;padding:5px 11px;border-radius:999px;}
+
+  .algo-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:24px;overflow-x:auto;}
+  .algo-wrap pre.mermaid{background:transparent;}
+  .algo-caption{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;}
+  .legend-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:16px;font-size:13px;}
+  .legend-row span{display:flex;align-items:center;gap:7px;font-family:'Almarai',sans-serif;font-weight:700;}
+  .legend-dot{width:14px;height:14px;border-radius:4px;display:inline-block;}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:30px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 26px;background:linear-gradient(180deg,#fbfaf6,var(--panel));border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .card-num{font-family:'Almarai',sans-serif;font-weight:800;font-size:13px;color:var(--gold);letter-spacing:.5px;}
+  .card-title{font-family:'Almarai',sans-serif;font-weight:800;font-size:22px;color:var(--teal);margin:4px 0 2px;}
+  .card-title .en{font-family:'Tajawal',sans-serif;font-weight:400;font-size:14px;color:var(--muted);display:block;margin-top:3px;}
+  .tier-badge{font-size:12px;font-family:'Almarai',sans-serif;font-weight:800;padding:6px 14px;border-radius:999px;white-space:nowrap;margin-top:4px;color:#fff;align-self:flex-start;}
+  .tier-hot{background:var(--hot);}
+  .tier-cold{background:var(--cold);}
+  .tier-acute{background:var(--acutec);}
+  .card-body{padding:6px 26px 26px;}
+  .section{padding:16px 0;border-bottom:1px solid #efece2;}
+  .section:last-child{border-bottom:none;}
+  .section h4{font-family:'Almarai',sans-serif;font-weight:700;font-size:14.5px;color:var(--coral);margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .section h4::before{content:"";width:6px;height:6px;background:var(--coral);border-radius:50%;display:inline-block;}
+  .section p,.section li{font-size:15px;color:#33403c;}
+  .section ul{margin:0;padding-inline-start:20px;}
+  .section ul li{margin-bottom:6px;}
+  .sub{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);font-size:14px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:720px){.two-col{grid-template-columns:1fr;}}
+  .key-diff{background:var(--coral-soft);border-inline-start:4px solid var(--coral);border-radius:8px;padding:14px 18px;margin-top:6px;}
+  .key-diff p{margin:0;color:#5c2a1c;font-size:14.5px;}
+
+  .pearl-box{background:var(--pearl-bg);border:1px solid var(--pearl-border);border-radius:10px;padding:16px 20px;margin:16px 0 0;}
+  .pearl-h{font-family:'Almarai',sans-serif;font-weight:800;font-size:14px;color:#7a5a0a;margin:0 0 8px;}
+  .pearl-box p{font-size:14.5px;color:#4a3a10;margin:0 0 8px;}
+  .pearl-box p:last-child{margin-bottom:0;}
+  .pearl-box p.citation{font-size:12.5px;color:#8a6f2a;font-style:italic;}
+
+  footer.final{margin-top:60px;padding:34px 24px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;background:#fbfaf6;}
+  footer.final b{color:var(--teal);}
+  .back-top{display:inline-block;margin-top:14px;font-size:13px;color:var(--coral);text-decoration:none;font-family:'Almarai',sans-serif;font-weight:700;}
+  .refs{max-width:860px;margin:18px auto 0;text-align:right;font-size:13px;color:var(--muted);}
+  .refs li{margin-bottom:6px;}
+
+  @media print{
+    header.hero{background:var(--teal) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section.block{break-before:page;}
+    .card{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<a id="top"></a>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">محاضرة متقدمة — مقاربة مرضى الرضوض المتعددة والطلق الناري</span>
+    <h1 class="title">التعامل المنهجي مع الرضوض المتعددة وإصابات الطلق الناري<br>من الوصول إلى الطوارئ حتى القرار الجراحي النهائي</h1>
+    <p class="subtitle">مقاربة خوارزمية منظمة لأطباء الإقامة في الجراحة العامة، مبنية على ATLS الإصدار العاشر وأدلة WSES وWestern Trauma Association، تغطي المسح الأولي ABCDE، القرار الجراحي في إصابات الطلق الناري البطنية، وفيزيولوجيا الصدمة والتحكم بالضرر.</p>
+    <p class="meta-line">يُنصح باستخدام هذا الدليل مع أدلة الأرباع الأربعة للبطن الحاد وتصنيف الإلحاح الجراحي كمراجع تكميلية.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>فهرس المحتويات</h2>
+  <ol>
+    <li><a href="#history">01</a><span>القصة (AMPLE) والمسح الأولي والثانوي</span></li>
+    <li><a href="#exam">02</a><span>العلامات السريرية النوعية في الرضوض</span></li>
+    <li><a href="#pathophys">03</a><span>الآلية الفيزيولوجية المرضية — فيزياء الإصابة والصدمة</span></li>
+    <li><a href="#algorithm">04</a><span>الخوارزميات التشخيصية والعلاجية الثلاث</span></li>
+    <li><a href="#cards">05</a><span>البطاقات التشخيصية التفصيلية (12 إصابة ومضاعفة)</span></li>
+    <li><a href="#refs">06</a><span>قائمة المراجع العلمية</span></li>
+  </ol>
+</nav>
+
+<!-- ============ SECTION 1: HISTORY ============ -->
+<section class="block" id="history">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">01</div>
+      <h2 class="block-title">القصة (AMPLE) والمسح الأولي والثانوي<span class="en">AMPLE History, Primary &amp; Secondary Survey</span></h2>
+    </div>
+    <p class="block-intro">في الرضوض، "القصة المرضية" التقليدية تُستبدَل بإطار AMPLE المختصر الذي يُؤخَذ بالتوازي مع العلاج لا قبله، إضافة لمعلومات آلية الإصابة المحورية.</p>
+
+    <table class="hx">
+      <tr><th>المحور</th><th>التفصيل</th><th>القيمة العملية</th></tr>
+      <tr>
+        <td class="q">A — الحساسية (Allergies)</td>
+        <td>حساسية دوائية معروفة، خصوصاً للمضادات الحيوية والمسكنات المتوقع استخدامها فوراً.</td>
+        <td class="y">يُسأل سريعاً قبل أي دواء وريدي يُعطى في غرفة الصدمة.</td>
+      </tr>
+      <tr>
+        <td class="q">M — الأدوية (Medications)</td>
+        <td>مميعات دم أو مضادات صفيحات (الأهم بفارق كبير في الرضوض — تُغيّر عتبة القرار الجراحي والتصويري بالكامل)، أدوية قلبية قد تُخفي علامات الصدمة (حاصرات بيتا تمنع تسرع القلب التعويضي الطبيعي).</td>
+        <td class="y">مريض على مميعات دم مع رضّ رأس ولو بسيط يستوجب عتبة أدنى بكثير لتصوير دماغي عاجل.</td>
+      </tr>
+      <tr>
+        <td class="q">P — التاريخ المرضي (Past History)</td>
+        <td>أمراض قلبية/رئوية مزمنة (تُقلِّل احتياطي المريض الفيزيولوجي لتحمّل الصدمة)، جراحات بطنية سابقة (التصاقات تُغيّر صورة الفحص).</td>
+        <td class="y">مريض كبير السن بقصور قلب معروف قد "يُخفي" علامات الصدمة المبكرة بسبب أدويته واحتياطيه القلبي المحدود أصلاً.</td>
+      </tr>
+      <tr>
+        <td class="q">L — آخر وجبة (Last Meal)</td>
+        <td>توقيت آخر طعام/شراب — يؤثر على قرار وتوقيت التخدير العام إن استدعت الحالة جراحة إسعافية.</td>
+        <td class="y">لا يُؤخِّر أبداً جراحة ضرورية حياتياً، لكنه يُبلِّغ فريق التخدير لاتخاذ احتياطات شفط مناسبة.</td>
+      </tr>
+      <tr>
+        <td class="q">E — أحداث الإصابة (Events/Environment)</td>
+        <td>آلية الإصابة بالتفصيل: سرعة التصادم، ارتفاع السقوط، نوع السلاح وعدد الطلقات المسموعة/المحتملة، المسافة التقريبية لإطلاق النار.</td>
+        <td class="y">آلية عالية الطاقة (تصادم >60كم/س، سقوط >6 أمتار، طلق ناري بندقية) ترفع تلقائياً مؤشر الشك بإصابات داخلية خطيرة حتى مع فحص أولي مطمئن ظاهرياً.</td>
+      </tr>
+      <tr>
+        <td class="q">المسح الأولي (Primary Survey)</td>
+        <td>ABCDE بالتتابع الصارم — يُعالَج كل تهديد فور اكتشافه، لا يُنتظَر إكمال المسح بالكامل.</td>
+        <td class="y">أساس الخوارزمية الرئيسية في القسم التالي — يتكرر عند أي تغيّر في حالة المريض.</td>
+      </tr>
+      <tr>
+        <td class="q">المسح الثانوي (Secondary Survey)</td>
+        <td>فحص كامل من الرأس للقدمين بعد استقرار ABCDE، يشمل Log roll لفحص الظهر، وفحص مستقيمي عند الاشتباه بإصابة حوضية/إحليلية.</td>
+        <td class="y">لا يبدأ أبداً قبل إكمال المسح الأولي والتأكد من استقرار نسبي — إصابة ثانية مفوّتة بسبب التسرع للمسح الثانوي خطأ شائع وخطير.</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: EXAM ============ -->
+<section class="block" id="exam">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">02</div>
+      <h2 class="block-title">العلامات السريرية النوعية في الرضوض<span class="en">Trauma-Specific Clinical Signs</span></h2>
+    </div>
+    <p class="block-intro">علامات فحص محورية تُستخدَم أثناء المسح الأولي والثانوي للكشف السريع عن إصابات مهددة للحياة.</p>
+
+    <div class="exam-grid">
+      <div class="exam-card">
+        <h3>FAST / eFAST (Focused Assessment with Sonography for Trauma)</h3>
+        <p>فحص فوق صوتي سريع عند السرير لأربع (أو خمس مع الصدر) نوافذ: حول القلب (تامور)، الربع العلوي الأيمن (جيب موريسون)، الربع العلوي الأيسر، الحوض، ± الجنب لاسترواح/دم صدري.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">حساسية عالية لسائل حر >200مل</span>
+          <span class="stat-pill">لا يُحدِّد مصدر السائل أو درجة الإصابة</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>ضيق ضغط النبض (Narrowing Pulse Pressure)</h3>
+        <p>الفرق بين الضغط الانقباضي والانبساطي يضيق مبكراً (درجة II من الصدمة) قبل هبوط الضغط الانقباضي نفسه — علامة مبكرة يُغفلها كثيرون لأنهم يراقبون الانقباضي فقط.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">أبكر من هبوط الضغط الانقباضي</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>فحص النبض المحيطي التدريجي</h3>
+        <p>وجود نبض كعبري يُقدِّر تقريباً ضغطاً انقباضياً ≥80، نبض فخذي ≥70، نبض سباتي ≥60 (تقدير سريع تقليدي عند غياب جهاز قياس فوري، رغم محدودية دقته في الدراسات الحديثة).</p>
+        <div class="exam-stats">
+          <span class="stat-pill">تقدير سريع أولي فقط</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>مقياس غلاسكو للغيبوبة (GCS)</h3>
+        <p>تقييم الاستجابة العينية + اللفظية + الحركية (3-15) — GCS ≤8 يُعرَّف تقليدياً كعتبة لتأمين مجرى هوائي محدد وقائياً (المريض لا يستطيع حماية مجراه الهوائي ذاتياً).</p>
+        <div class="exam-stats">
+          <span class="stat-pill">يُعاد تقييمه باستمرار، لا لقطة واحدة</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>فحص جرح الدخول/الخروج (الطلق الناري)</h3>
+        <p>تحديد عدد الجروح ومواقعها بدقة، ومحاولة تقدير المسار المحتمل — دون افتراض خط مستقيم (انظر الآلية المرضية)؛ عدّ الجروح الفردي قد يُخطئ (جرح دخول وخروج قد يُحسَبان جرحين منفصلين خطأً).</p>
+        <div class="exam-stats">
+          <span class="stat-pill">فحص كامل الجسم إلزامي — لا تفوّت جرحاً خفياً</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>Log Roll والفحص الخلفي</h3>
+        <p>تدوير المريض ككتلة واحدة (مع تثبيت العمود الفقري) لفحص الظهر كاملاً — موقع شائع لإغفال جروح دخول/خروج خفية في إصابات الطلق الناري، وكسور أو جروح خلفية في الرضّ المباشر.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">خطوة إلزامية في كل مريض رضّي</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pathophys">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">03</div>
+      <h2 class="block-title">الآلية الفيزيولوجية المرضية الأساسية لإصابات الرضوض والطلق الناري<span class="en">Core Pathophysiology of Multi-Trauma &amp; Gunshot Wounds</span></h2>
+    </div>
+    <p class="block-intro">فهم فيزياء الإصابة وفيزيولوجيا الصدمة هو ما يُحوِّل التعامل مع مريض الرضوض من رد فعل فوضوي إلى بروتوكول منهجي قابل للتنبؤ.</p>
+
+    <div class="exam-grid" style="grid-template-columns:1fr;">
+      <div class="exam-card">
+        <h3>1) فيزياء إصابات الطلق الناري (Ballistics &amp; Tissue Cavitation)</h3>
+        <p>الطاقة الحركية للمقذوف تُحسَب بالمعادلة KE = ½mv² — الملاحظة الحاسمة أن السرعة (v) مُربَّعة بينما الكتلة (m) خطية، فمضاعفة السرعة تُرَبِّع الطاقة المنقولة للنسيج بينما مضاعفة الكتلة تُضاعفها فقط — هذا يُفسّر لماذا تُصنَّف إصابات الطلق الناري عالية السرعة (البنادق العسكرية/الصيد، >600 م/ث) أشد تدميراً بكثير من إصابات السرعة المنخفضة (معظم المسدسات، <300 م/ث) رغم تشابه حجم المقذوف أحياناً. عند اختراق المقذوف للنسيج، يُنتج <b>تجويفاً مؤقتاً</b> (Temporary cavity) يتمدد بسرعة فائقة لأضعاف قطر المقذوف نفسه ثم ينهار جزئياً تاركاً <b>تجويفاً دائماً</b> (Permanent cavity) أصغر — في المقذوفات عالية السرعة، التجويف المؤقت الهائل يُسبب تمزقاً وسحقاً للنسيج المحيط بعيداً عن المسار المباشر للمقذوف نفسه (إصابة "عن بُعد" غير متوقعة من الفحص الظاهري للجرح وحده)، وهذا يُفسّر لماذا قد يبدو جرح الدخول صغيراً بينما الضرر الداخلي العميق واسع جداً.</p>
+      </div>
+      <div class="exam-card">
+        <h3>2) مسار المقذوف ومبدأ "لا تفترض خطاً مستقيماً"</h3>
+        <p>المقذوف قد ينحرف عن مساره المستقيم المتوقع داخل الجسم (Yaw وTumbling — اهتزاز وانقلاب المقذوف حول محوره) عند اصطدامه بأنسجة مختلفة الكثافة (عظم، عضو كثيف)، وقد يرتد عن سطح عظمي صلب (Ricochet) مغيّراً اتجاهه تماماً داخل التجويف الجسدي؛ هذا يُفسّر لماذا لا يمكن أبداً افتراض أن الإصابات الداخلية تقع ببساطة على الخط المستقيم الواصل بين جرحي الدخول والخروج الظاهرين — فحص شامل لكل الأعضاء المحتمل تأثرها ضمن التجويف المصاب (لا فقط على "المسار المتوقع") هو الأساس المنهجي لتقييم أي إصابة نافذة.</p>
+      </div>
+      <div class="exam-card">
+        <h3>3) فيزيولوجيا درجات الصدمة النزفية الأربع (ATLS Hemorrhagic Shock Classes)</h3>
+        <p>الجسم يُعوِّض فقدان الدم تدريجياً عبر آليات تراكمية حتى نقطة انهيار حرجة: <b class="sub">الدرجة I</b> (فقد &lt;15% من حجم الدم، &lt;750 مل عند بالغ 70كغ) — تعويض كامل تقريباً، علامات حيوية طبيعية أو شبه طبيعية. <b class="sub">الدرجة II</b> (15-30%، 750-1500 مل) — بدء تسرع القلب التعويضي (100-120)، ضيق ضغط النبض (الفرق بين الانقباضي والانبساطي يضيق بسبب تضيق وعائي محيطي تعويضي) قبل أي هبوط ضغط انقباضي ملحوظ — <u>علامة مبكرة يُغفلها كثيرون لأن الضغط الانقباضي "يبدو طبيعياً" بعد</u>. <b class="sub">الدرجة III</b> (30-40%، 1500-2000 مل) — نقطة الانهيار التعويضي: هبوط ضغط انقباضي حقيقي يظهر أخيراً، تسرع قلب شديد (120-140)، قلة بول، تخليط ذهني — هنا تُستنفَد آليات التعويض (تضيق وعائي محيطي أقصى، تسرع قلب أقصى) ولم يعد الجسم قادراً على إخفاء النزف. <b class="sub">الدرجة IV</b> (&gt;40%، &gt;2000 مل) — صدمة عميقة، نبض يصعب جسه، خطر سكتة قلبية وشيكة. <b>الدرس الأهم:</b> الاعتماد على الضغط الانقباضي وحده للكشف المبكر عن النزف خاطئ جداً — بحلول وقت هبوطه، يكون المريض قد فقد بالفعل 30% من حجم دمه.</p>
+      </div>
+      <div class="exam-card">
+        <h3>4) مبدأ إعادة التقييم المستمر (Continuous Reassessment)</h3>
+        <p>حالة مريض الرضوض ليست ثابتة أبداً — إصابة بدت بسيطة في الفحص الأول (تمزق طحالي صغير مُحتوى، ورم دموي تحت محفظي) قد تتفاقم فجأة خلال ساعات (التمزق ذو المرحلتين، تدهور تدريجي لتوسّع ورم دموي خلف صفاقي)؛ هذا هو الأساس الفيزيولوجي وراء مبدأ "كرر المسح الأولي ABCDE كاملاً عند أي تغيّر في الحالة" بدل الاكتفاء بفحص أولي واحد — فسيولوجيا الصدمة والنزف ديناميكية ومتغيرة بطبيعتها، لا لقطة ثابتة واحدة في الزمن.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 3: ALGORITHM ============ -->
+<section class="block" id="algorithm">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">04</div>
+      <h2 class="block-title">الخوارزميات التشخيصية والعلاجية الثلاث<span class="en">Three-Part Assessment &amp; Management Algorithm</span></h2>
+    </div>
+    <p class="block-intro">ثلاث خوارزميات مترابطة: (A) المسح الأولي ABCDE العام لأي مريض رضوض متعددة، تبدأ من التقييم الأولي للمجرى الهوائي؛ (B) خوارزمية خاصة بالإصابات البطنية النافذة والطلق الناري تحديداً؛ (C) مسار الصدمة المستمرة والتحكم بالضرر.</p>
+
+    <div class="legend-row">
+      <span><span class="legend-dot" style="background:var(--hot);"></span> إسعاف فوري / غرفة عمليات مباشرة</span>
+      <span><span class="legend-dot" style="background:var(--cold);"></span> تحضير أو تصريف أولاً</span>
+      <span><span class="legend-dot" style="background:var(--acutec);"></span> مراقبة / إدارة انتقائية غير جراحية</span>
+    </div>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:28px 0 4px;">الخوارزمية (A) — المسح الأولي ABCDE</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  S0["مريض رضوض متعددة / طلق ناري<br/>يصل غرفة الطوارئ"] --> A1{"A — مجرى هوائي سالك؟<br/>(كلام طبيعي = سالك)"}
+
+  A1 -->|"لا: شخير/غرغرة/<br/>عدم قدرة على الكلام"| A2["رفع فك + شفط<br/>→ فشل: تنبيب رغامي<br/>(مع تثبيت عنقي يدوي)<br/>→ فشل: بضع غشاء حلقي درقي إسعافي"]
+  A2 --> B1
+  A1 -->|"نعم، سالك"| B1{"B — تنفس كافٍ؟<br/>فحص بصري + تسمع + قرع"}
+
+  B1 -->|"رنين طبلي<br/>+ غياب أصوات تنفسية<br/>+ احتقان وداجي"| D1["<b>استرواح صدر ضاغط</b><br/>⚠ تخفيف بالإبرة فوراً<br/>ثم أنبوب صدري"]
+  B1 -->|"جرح مفتوح<br/>+ صوت مصّ"| D2["<b>جرح صدري ماص</b><br/>⚠ ضمادة 3 جهات + أنبوب صدري"]
+  B1 -->|"تعتيم بالقرع<br/>+ غياب أصوات + صدمة"| D3["<b>دم صدري غزير</b><br/>⚠ أنبوب صدري<br/>>1500مل=جراحة"]
+  B1 -->|"حركة جدارية<br/>متناقضة + ألم شديد"| D4["<b>صدر مدلفن/رضّ رئوي</b><br/>⚑ تسكين قوي + مراقبة أكسجة 24-72س"]
+
+  B1 -->|"تنفس كافٍ<br/>أو بعد علاج B"| C1{"C — نزف خارجي ظاهر؟"}
+  C1 -->|"نعم"| C2["ضغط مباشر فوري<br/>أو عاصبة للأطراف<br/>(لا تؤخَّر لحظة)"]
+  C2 --> C3
+  C1 -->|"لا"| C3{"علامات صدمة؟<br/>(تسرع قلب، ضيق ضغط نبض،<br/>تخليط، شحوب)"}
+
+  C3 -->|"نعم، لا نزف<br/>خارجي ظاهر"| C4{"ابحث عن مصدر خفي:<br/>FAST + فحص حوض + أطراف"}
+  C4 -->|"FAST إيجابي بطني<br/>+ غير مستقر"| T1["<b>نزف داخل بطني</b><br/>⚠ لابارتومي إسعافي مباشر<br/>لا وقت لتصوير إضافي"]
+  C4 -->|"تشوّه حوضي/<br/>عدم تناظر أطراف"| T2["<b>كسر حوض غير مستقر</b><br/>⚠ رباط حوض فوري<br/>ثم IR/حشو خلف صفاقي"]
+  C4 -->|"جرح بمنطقة قلبية<br/>+ FAST تامور إيجابي"| T3["<b>دكاك قلبي رضّي</b><br/>⚠ استكشاف صدر فوري"]
+
+  C3 -->|"نعم، مستمرة رغم<br/>بلعة سوائل أولية"| MT["⟶ انتقل للخوارزمية (C)<br/>نقل دم ضخم + تحكم بالضرر"]
+
+  C3 -->|"لا صدمة"| D5{"D — الحالة العصبية<br/>GCS؟"}
+  D5 -->|"≤8 أو تدهور سريع"| D6["أمّن مجرى هوائي محدد<br/>(إن لم يُؤمَّن) + CT دماغ عاجل<br/>بعد استقرار ABC"]
+  D5 -->|">8 مستقر"| E1
+
+  D6 --> E1{"E — كشف كامل<br/>+ Log roll + منع نقص حرارة"}
+  E1 --> SEC["⟶ المسح الثانوي<br/>AMPLE + فحص رأس-قدم<br/>إصابة بطنية نافذة؟<br/>→ الخوارزمية (B)"]
+
+  style D1 fill:#a13333,color:#fff,stroke:#7a2424
+  style D2 fill:#a13333,color:#fff,stroke:#7a2424
+  style T1 fill:#a13333,color:#fff,stroke:#7a2424
+  style T2 fill:#a13333,color:#fff,stroke:#7a2424
+  style T3 fill:#a13333,color:#fff,stroke:#7a2424
+  style D3 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style D4 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+</pre>
+    </div>
+    <p class="algo-caption">كل تهديد يُعالَج فور اكتشافه في نفس الخطوة — لا يُنتظَر إكمال الحرف التالي من ABCDE.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الخوارزمية (B) — الإصابة البطنية النافذة وإصابات الطلق الناري</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  G0["إصابة بطنية نافذة<br/>(طلق ناري أو طعنة)"] --> G1{"غير مستقر هيموديناميكياً<br/>رغم إنعاش أولي<br/>أو خروج أحشاء (Evisceration)؟"}
+
+  G1 -->|"نعم"| T4["<b>لابارتومي إسعافي فوري</b><br/>⚠⚠ لا تصوير، لا تأخير<br/>غرفة العمليات مباشرة"]
+
+  G1 -->|"لا، مستقر"| G2{"فحص بطني:<br/>تيبّس لا إرادي<br/>أو إيلام ارتدادي منتشر؟"}
+  G2 -->|"نعم"| T5["<b>التهاب صفاق حقيقي</b><br/>⚠ لابارتومي<br/>(حتى مع استقرار الضغط)"]
+
+  G2 -->|"لا، فحص<br/>بطني هادئ"| G3{"نوع الإصابة؟"}
+
+  G3 -->|"طعنة بسكين"| G4{"عمق الاختراق مؤكد<br/>بفحص موضعي للجرح<br/>أو تصوير؟"}
+  G4 -->|"اختراق صفاقي مؤكد<br/>لكن لا علامات صفاقية"| T6["<b>مراقبة بفحص متسلسل</b><br/>⚑ كل 4-6 ساعات، 24 ساعة<br/>± CT للتوجيه"]
+  G4 -->|"سطحي، لا اختراق<br/>صفاقي (فحص موضعي)"| T7["<b>تنظيف جرح + خروج</b><br/>لا حاجة لمراقبة استشفائية"]
+
+  G3 -->|"طلق ناري (GSW)"| G5{"مماسي (Tangential)<br/>بلا اختراق صفاقي<br/>مؤكد بالتصوير؟"}
+  G5 -->|"نعم، مماسي مؤكد"| T8["<b>إدارة انتقائية غير جراحية</b><br/>⚑ CT + مراقبة + فحص متسلسل"]
+
+  G5 -->|"لا، اختراق<br/>صفاقي مؤكد/مشتبه"| G6{"إصابة معزولة بالمراق<br/>الأيمن + فحص موثوق<br/>+ استقرار تام؟"}
+  G6 -->|"نعم"| T9["<b>إدارة انتقائية حذرة</b><br/>(مراكز ذات خبرة فقط)<br/>⚑ CT + مراقبة دقيقة مكثفة"]
+  G6 -->|"لا"| T10["<b>لابارتومي استكشافي</b><br/>(معظم GSW البطنية<br/>تُدار جراحياً)"]
+
+  style T4 fill:#a13333,color:#fff,stroke:#7a2424
+  style T5 fill:#a13333,color:#fff,stroke:#7a2424
+  style T10 fill:#a13333,color:#fff,stroke:#7a2424
+  style T6 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T9 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style T8 fill:#2c6b3f,color:#fff,stroke:#1e4a2b
+  style T7 fill:#2c6b3f,color:#fff,stroke:#1e4a2b
+</pre>
+    </div>
+    <p class="algo-caption">معظم إصابات الطلق الناري البطنية تُدار جراحياً؛ الإدارة الانتقائية غير الجراحية خيار محدود لحالات مختارة بعناية فائقة في مراكز ذات خبرة متخصصة فقط — ليست القاعدة.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الخوارزمية (C) — الصدمة المستمرة، نقل الدم الضخم، والتحكم بالضرر</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  M0["صدمة نزفية مستمرة<br/>رغم بلعة سوائل أولية (1-2 لتر)"] --> M1["فعّل بروتوكول نقل الدم الضخم<br/>(MTP) — نسبة 1:1:1<br/>خلايا حمراء:بلازما:صفيحات"]
+  M1 --> M2{"خلال 3 ساعات<br/>من وقت الإصابة؟"}
+  M2 -->|"نعم"| M3["أعطِ حمض الترانيكساميك (TXA)<br/>وريدياً فوراً"]
+  M2 -->|"لا، تجاوز 3 ساعات"| M4["لا تُعطِ TXA<br/>(لا فائدة مثبتة، خطر محتمل)"]
+
+  M3 --> M5["حدِّد مصدر النزف<br/>بالتوازي: صدر/بطن/حوض/أطراف"]
+  M4 --> M5
+
+  M5 --> M6{"حرارة <35°م<br/>أو pH<7.2<br/>أو اعتلال تخثر موثق؟"}
+  M6 -->|"نعم = الثالوث القاتل"| M7["<b>فعّل مسار التحكم بالضرر</b><br/>(Damage Control Surgery)<br/>⚠ عملية مختصرة <90 دقيقة فقط"]
+  M7 --> M8{"REBOA متوفر<br/>+ فريق مدرَّب<br/>+ نزف تحت الحجاب؟"}
+  M8 -->|"نعم"| M9["استخدم REBOA كجسر مؤقت<br/>(Zone I أو III حسب الموقع)<br/>⚑ وقت انسداد آمن <30-60 دقيقة"]
+  M8 -->|"لا"| M10["سيطرة يدوية مباشرة<br/>على الأبهر إن لزم"]
+
+  M6 -->|"لا، فيزيولوجيا<br/>مقبولة نسبياً"| M11["جراحة نهائية كاملة<br/>في جلسة واحدة ممكنة"]
+
+  style M7 fill:#a13333,color:#fff,stroke:#7a2424
+  style M9 fill:#a13333,color:#fff,stroke:#7a2424
+</pre>
+    </div>
+    <p class="algo-caption">هذه الخوارزمية تُفعَّل بالتوازي مع أي من الخوارزميتين A أو B عند استمرار عدم الاستقرار — ليست مساراً منفصلاً زمنياً بل طبقة إدارة متزامنة.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: CARDS ============ -->
+<section class="block" id="cards">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">05</div>
+      <h2 class="block-title">البطاقات التشخيصية التفصيلية<span class="en">12 Detailed Injury &amp; Complication Cards</span></h2>
+    </div>
+    <p class="block-intro">كل بطاقة تغطي الآلية المرضية، نمط العرض السريري، العلامات الحاسمة، المضاعفات، نقطة تفريقية مفتاحية، وملاحظة عملية مرتبطة بأحدث الأدلة العلمية. <b>البطاقات 1-8 إصابات تشريحية محددة؛ 9-10 مفاهيم إدارية/تقنية؛ 11-12 مضاعفات فيزيولوجية جهازية.</b></p>
+
+    <div class="grid">
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">01 — جراحي</div>
+          <div class="card-title">استرواح الصدر الضاغط<span class="en">Tension Pneumothorax</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار — تشخيص سريري بحت</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>تمزق رئوي أو جداري صدري يسمح بدخول هواء للجوف الجنبي مع آلية "صمام أحادي الاتجاه" (الهواء يدخل بالشهيق لكن لا يخرج بالزفير) — تراكم الهواء التصاعدي يرفع الضغط داخل الجوف الجنبي المصاب فوق الضغط الجوي، مسبباً انخماصاً رئوياً كاملاً على الجانب المصاب، ثم دفع المنصف (القلب، الأوعية الكبرى، القصبة الهوائية) نحو الجانب السليم — هذا الانزياح المنصفي يُحني ويضغط الأوردة الأجوف العلوي والسفلي، مُقلِّلاً العود الوريدي للقلب بشكل حاد (صدمة انسدادية - Obstructive shock) بالتوازي مع فشل التنفس من انخماص الرئتين كلتيهما تدريجياً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ضيق نفس حاد شديد مفاجئ مع هبوط ضغط سريع التطور، عند مريض برضّ صدري (مباشر أو نافذ) — <u>هذا تشخيص سريري بحت لا يحتمل انتظار أي تصوير شعاعي</u>.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>العلامات السريرية الحاسمة</h4>
+            <ul>
+              <li>انحراف الرغامى (Tracheal deviation) بعيداً عن الجانب المصاب — علامة متأخرة نسبياً، لا تُنتظَر.</li>
+              <li>غياب تام للأصوات التنفسية على الجانب المصاب مع رنين طبلي بالقرع (فرط رنين من الهواء المحبوس).</li>
+              <li>احتقان الأوردة الوداجية (Jugular venous distension) من انضغاط العود الوريدي.</li>
+              <li>هبوط ضغط سريع التطور وتسرع قلب شديد، نقص أكسجة حاد.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات دون علاج فوري</h4>
+            <ul>
+              <li>سكتة قلبية نشاط كهربائي بلا نبض (PEA arrest) من الانزياح المنصفي الكامل — نهاية سريعة مميتة دون تدخل.</li>
+              <li>نقص أكسجة شديد يسبق توقف القلب مباشرة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يُشخَّص سريرياً فقط (لا ينتظر أشعة صدر) — ضيق نفس حاد + غياب أصوات تنفسية أحادي الجانب + احتقان وداجي + هبوط ضغط عند مريض رضّ صدري يكفي لبدء العلاج فوراً.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>التخفيف الفوري بالإبرة (Needle decompression) في الحيز الوربي الثاني بخط منتصف الترقوة (أو الحيز الخامس بالخط الإبطي الأمامي حسب الدليل الأحدث لزيادة نجاح الوصول للجوف الجنبي عند المرضى ذوي الجدار الصدري السميك) هو إجراء إنقاذ حياة فوري، يتبعه فوراً إدخال أنبوب صدري نهائي (Chest tube) — لا تنتظر تجهيز الأنبوب الصدري قبل التخفيف بالإبرة عند عدم الاستقرار الحاد.</p>
+          <p class="citation">المصدر: ATLS 10th Edition — Thoracic Trauma Chapter; Laan et al., Needle Decompression Site Comparison, Injury.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">02 — جراحي</div>
+          <div class="card-title">الدكاك القلبي الرضّي<span class="en">Traumatic Cardiac Tamponade</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>إصابة نافذة (طلق ناري أو طعن) للقلب أو الأوعية القريبة تسمح بتسرب دم داخل الكيس التاموري المحيط بالقلب — هذا الكيس غير مطاوع نسبياً (ليفي محكم)، فحتى كمية صغيرة نسبياً من الدم (50-100 مل بتراكم سريع) ترفع الضغط داخل التامور بسرعة فوق ضغط الملء الانبساطي للبطينين، مانعة عودة الدم الوريدي من ملء القلب بشكل كافٍ — نتاج قلبي منخفض بشدة رغم قلب يعمل ميكانيكياً بشكل طبيعي (صدمة انسدادية أخرى).</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>صدمة مع احتقان وريدي وداجي عند مريض بجرح نافذ في "المنطقة الخطرة" للقلب (بين الحلمتين أفقياً، من الترقوة للضلع السفلي عمودياً، أمامياً أو خلفياً) — ثالوث بيك الكلاسيكي (هبوط ضغط + احتقان وداجي + كتم أصوات القلب) حساسيته منخفضة (يظهر في أقل من ثلث الحالات) ولا يُعتمَد عليه للاستبعاد.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>العلامات السريرية الحاسمة</h4>
+            <ul>
+              <li>جرح نافذ في المنطقة القلبية الخطرة + صدمة غير مفسَّرة بوضوح بفقد دم خارجي كافٍ.</li>
+              <li>احتقان وداجي بارز (قد يغيب إذا كان المريض ناقص حجم دم شديداً بالتزامن).</li>
+              <li>نبض متناقض (Pulsus paradoxus) — هبوط ضغط انقباضي >10 ملم زئبق مع الشهيق، علامة إضافية داعمة.</li>
+              <li>FAST السريع عند السرير (نافذة تحت الخنجر Subxiphoid) يُظهر سائلاً حول القلب — أداة التشخيص الأسرع والأهم في غرفة الصدمة.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات دون علاج فوري</h4>
+            <ul>
+              <li>نشاط كهربائي بلا نبض (PEA arrest) من فشل الملء القلبي الكامل.</li>
+              <li>الوفاة السريعة خلال دقائق دون تصريف الدكاك.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يُفرَّق عن استرواح الصدر الضاغط بموقع الجرح (قلبي مقابل رئوي) والفحص (أصوات تنفسية طبيعية متماثلة في الدكاك مقابل غيابها أحادياً في الاسترواح) — FAST عند السرير يحسم التشخيص خلال ثوانٍ عند توفره.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>بزل التامور بالإبرة (Pericardiocentesis) إجراء جسر مؤقت فقط عند عدم توفر غرفة عمليات فورية — العلاج النهائي الحاسم هو استكشاف الصدر الجراحي (فتح صدر أمامي وحشي طارئ - Resuscitative thoracotomy في السكتة القلبية الوشيكة أو الحادثة، أو استكشاف مخطط في غرفة العمليات عند الاستقرار النسبي) لإصلاح الإصابة القلبية مباشرة — البزل وحده لا يُعالج المصدر.</p>
+          <p class="citation">المصدر: WSES Guidelines on Cardiac Injuries Management, World J Emerg Surg; ATLS 10th Edition — Thoracic Trauma.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">03 — جراحي</div>
+          <div class="card-title">الدم الصدري الغزير<span class="en">Massive Hemothorax</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>تمزق وعاء وربي أو ثديي داخلي أو وعاء نقيري رئوي كبير (من رضّ مباشر أو إصابة نافذة) يسبب نزفاً غزيراً داخل الجوف الجنبي — يُعرَّف "غزيراً" بتجمّع >1500 مل فوراً عند إدخال الأنبوب الصدري أو >200 مل/ساعة مستمرة لعدة ساعات. يجمع هذا بين خطرين متزامنين: صدمة نزفية حقيقية (فقدان حجم دم كبير) وضغط ميكانيكي على الرئة المصابة يُضعف التنفس.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>صدمة نزفية مع ضيق نفس، عند مريض رضّ صدري مباشر أو نافذ — تعتيم بالقرع (خلافاً للرنين الطبلي في الاسترواح الضاغط) وغياب الأصوات التنفسية على الجانب المصاب.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>العلامات السريرية الحاسمة</h4>
+            <ul>
+              <li>تعتيم بالقرع أحادي الجانب (يُميّزه عن الرنين الطبلي للاسترواح الضاغط).</li>
+              <li>غياب الأصوات التنفسية + علامات صدمة نزفية (شحوب، تعرّق، تسرع قلب، هبوط ضغط).</li>
+              <li>خرج دموي فوري غزير عند إدخال الأنبوب الصدري يؤكد التشخيص ويحدد الخطورة.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>صدمة نزفية حرجة مستمرة إذا لم يُسيطَر على مصدر النزف.</li>
+              <li>دبيلة جنبية متأخرة أو دم جنبي متجلّط (Retained hemothorax) إذا لم يُصرَّف الدم بالكامل مبكراً.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> التعتيم بالقرع (لا الرنين) هو المفتاح للتفريق عن استرواح الصدر الضاغط عند فحص أول وهلة؛ خرج الأنبوب الصدري الفوري (>1500 مل) أو المستمر (>200 مل/س لـ2-4 ساعات) هو معيار الاستطباب الجراحي القاطع.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>تجاوز معيار الخرج الدموي (>1500 مل فوري أو >200 مل/س مستمرة) يستوجب فتح صدر إسعافي (Thoracotomy) للسيطرة المباشرة على مصدر النزف — الاعتماد على الأنبوب الصدري وحده دون جراحة عند تجاوز هذه العتبات تأخير خطير.</p>
+          <p class="citation">المصدر: ATLS 10th Edition — Thoracic Trauma; WSES Thoracic Trauma Management Guidelines.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">04 — جراحي</div>
+          <div class="card-title">الجرح الصدري الماص (استرواح مفتوح)<span class="en">Open Pneumothorax — Sucking Chest Wound</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>عيب جداري صدري كبير (>ثلثي قطر الرغامى تقريباً) يُنتج طريقاً بديلاً لمرور الهواء أسهل نسبياً من الطريق الطبيعي عبر الرغامى — مع كل محاولة شهيق، يتدفق الهواء خلال العيب الجداري مباشرة بدل أن يسلك الرغامى والشعب الهوائية، مُنتجاً صوت "المصّ" المميز ومانعاً تهوية فعالة للرئة رغم جهد تنفسي كامل من المريض.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>جرح صدري مفتوح واضح مع صوت مصّ مسموع عند التنفس وضيق نفس شديد — التشخيص بصري وسمعي فوري عند الفحص الأولي.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>العلامات السريرية الحاسمة</h4>
+            <ul>
+              <li>عيب جداري صدري مفتوح ظاهر مع صوت مصّ مسموع مع كل شهيق/زفير.</li>
+              <li>ضيق نفس شديد مع جهد تنفسي مرئي رغم عدم فعاليته.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>قد يتحوّل لاسترواح صدر ضاغط إذا أُغلق العيب الجداري بضمادة محكمة من كل الجوانب دون صمام تنفيسي — خطأ علاجي كلاسيكي خطير.</li>
+              <li>نقص أكسجة شديد وفشل تنفسي إذا لم يُغلَق العيب بالطريقة الصحيحة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> خطورة هذه الإصابة الفريدة أنها قد "تتحسن" ظاهرياً بإغلاق خاطئ (ضمادة محكمة من 4 جهات) لتتحول فوراً لاسترواح ضاغط أشد خطورة — طريقة الإغلاق الصحيحة هي ما يحدد السلامة لا مجرد تغطية الجرح.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>الضمادة الصحيحة تُثبَّت من 3 جهات فقط (تاركة جانباً واحداً مفتوحاً كصمام أحادي الاتجاه) — تسمح للهواء بالخروج عند الزفير لكن تمنع دخوله بالشهيق، مانعة بذلك تحوّل الإصابة لاسترواح ضاغط؛ يُتبَع ذلك بإدخال أنبوب صدري نهائي بأقرب وقت ممكن بعيداً عن موقع الجرح نفسه.</p>
+          <p class="citation">المصدر: ATLS 10th Edition — Thoracic Trauma Chapter.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">05 — جراحي</div>
+          <div class="card-title">الصدر المدلفن مع الرضّ الرئوي<span class="en">Flail Chest with Pulmonary Contusion</span></div>
+        </div>
+        <div class="tier-badge tier-cold">إسعافي مبرد</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>كسور ضلعية متعددة (3 أضلاع متتالية أو أكثر، كل منها مكسور بأكثر من نقطة) تُنتج قطعة جدارية صدرية "طليقة" غير متصلة ميكانيكياً ببقية القفص الصدري — هذه القطعة تتحرك بشكل متناقض (Paradoxical movement: تنغمس للداخل بالشهيق بدل الانتفاخ للخارج، والعكس بالزفير)، مُقلِّلة كفاءة التهوية الميكانيكية؛ لكن الخطر الحقيقي الأكبر ليس الحركة المتناقضة نفسها بل <u>الرضّ الرئوي الكامن تحتها دوماً تقريباً</u> — نزف وذمة داخل النسيج الرئوي من الطاقة الرضية المنقولة، يتطور ويزداد سوءاً تدريجياً خلال 24-72 ساعة الأولى.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم صدري شديد مع ضيق نفس متصاعد تدريجياً (لا فوري بالضرورة) على مدى الساعات الأولى، عند مريض برضّ صدري مباشر شديد (حادث سير، سقوط من ارتفاع)؛ الحركة المتناقضة قد تكون خفية سريرياً في البداية بسبب التشنج العضلي الوقائي المحيط.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>العلامات السريرية الحاسمة</h4>
+            <ul>
+              <li>حركة جدارية متناقضة مرئية أو مجسوسة (قد تحتاج ملاحظة دقيقة، خصوصاً مع التشنج العضلي الأولي المُخفي لها).</li>
+              <li>ألم شديد مع تنفس سطحي ضحل (المريض "يحمي" الصدر من الألم، مما يزيد سوء التهوية أكثر).</li>
+              <li>نقص أكسجة متصاعد تدريجياً مع تطور الرضّ الرئوي الكامن خلال الساعات الأولى — ليس فورياً بالضرورة.</li>
+              <li>تصوير مقطعي صدري يُظهر مدى الرضّ الرئوي الحقيقي بدقة أكبر بكثير من الأشعة البسيطة.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>فشل تنفسي تدريجي من تفاقم الرضّ الرئوي خلال 24-72 ساعة — قد يستدعي تهوية آلية.</li>
+              <li>التهاب رئوي ثانوي شائع (من ضعف السعال الفعّال بسبب الألم).</li>
+              <li>تثبيت ضلعي جراحي (Rib fixation) يُحسِّن النتائج في حالات مختارة شديدة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الخطر الحقيقي هو الرضّ الرئوي الكامن المتصاعد تدريجياً، لا الكسور الضلعية أو الحركة المتناقضة بذاتها — يجب مراقبة الأكسجة ووظيفة التنفس بشكل متسلسل خلال أول 24-72 ساعة حتى مع عرض أولي مطمئن نسبياً.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>السيطرة الفعالة على الألم (حصار عصبي وربي أو فوق جافوي Epidural) هي حجر الأساس العلاجي — تسمح للمريض بالتنفس العميق والسعال الفعّال، مما يُقلِّل بشكل كبير خطر الالتهاب الرئوي والحاجة للتهوية الآلية؛ يجب تجنّب الإفراط بالسوائل الوريدية (يُفاقم وذمة الرضّ الرئوي) — إدارة سوائل محافظة ومتوازنة.</p>
+          <p class="citation">المصدر: EAST Practice Management Guidelines for Pulmonary Contusion and Flail Chest.</p>
+        </div>
+      </div>
+    </div>
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">06 — جراحي</div>
+          <div class="card-title">كسر الحوض غير المستقر مع نزف<span class="en">Unstable Pelvic Fracture with Hemorrhage</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>كسر حلقي للحوض (غالباً من رضّ عالي الطاقة: حادث سير، سقوط من ارتفاع، سحق) يُمزِّق الضفيرة الوريدية الحوضية الغنية (المصدر الأشيع للنزف الحوضي، لا الشرايين كما يُعتقَد شائعاً — نسبة النزف الوريدي تصل 80-90%) إضافة لاحتمال تمزق شرياني مباشر (الشريان الحرقفي الداخلي وفروعه) في الكسور الشديدة؛ فقدان التماسك الحلقي الطبيعي للحوض يسمح بتمدد الحيز خلف الصفاق بشكل كبير، فيستوعب كمية هائلة من الدم (قد تتجاوز 3-4 لترات) دون أي علامة خارجية ظاهرة للنزف.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>صدمة نزفية غير مفسَّرة بمصدر نزف خارجي ظاهر، عند مريض برضّ عالي الطاقة مع تشوّه حوضي واضح أو عدم تناظر في طول الطرفين السفليين — يجب الاشتباه بمصدر نزف حوضي حتى بغياب تشوّه خارجي واضح أحياناً.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>العلامات السريرية الحاسمة</h4>
+            <ul>
+              <li>عدم استقرار ميكانيكي للحلقة الحوضية عند الفحص اللطيف (يُجرى مرة واحدة فقط — الفحص المتكرر يُفاقم النزف بتحريك الكسر وتخلخل الخثرات المتشكلة).</li>
+              <li>صدمة نزفية مع فحص بطني وصدري سلبيين نسبياً (يوجّه الشك نحو الحوض كمصدر رئيسي).</li>
+              <li>تمزق إحليلي مرافق محتمل (دم عند فوهة الإحليل، بروستاتا مرتفعة الموقع بالفحص المستقيمي) — يمنع إدخال قسطرة بولية عشوائية قبل نفيه.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>صدمة نزفية كارثية مستمرة إذا لم يُسيطَر على مصدر النزف بسرعة — أحد أخطر مصادر النزف الرضّي عموماً.</li>
+              <li>إصابات مرافقة شائعة: مثانة، إحليل، مستقيم، أعصاب حوضية.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> النزف الحوضي يُستوعَب خلف الصفاق بصمت نسبي (لا انتفاخ بطني ظاهر مبكراً كما في النزف داخل الصفاق) — يجب افتراضه كمصدر محتمل لأي صدمة غير مفسَّرة عند رضّ عالي الطاقة حتى بغياب علامات بطنية واضحة.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>رباط الحوض الخارجي (Pelvic binder) على مستوى المدورين الكبيرين يُطبَّق فوراً عند الاشتباه بكسر حوضي غير مستقر — إجراء بسيط جداً وسريع يُقلِّل حجم الحيز الحوضي ميكانيكياً فيُبطئ النزف الوريدي بشكل كبير قبل أي تدخل آخر؛ التصميم الشرياني عبر القسطرة (IR embolization) أو الحشو خلف الصفاق المباشر (Preperitoneal packing) هما خطا التدخل التاليان حسب توفر الموارد وحالة المريض.</p>
+          <p class="citation">المصدر: WSES-AAST Pelvic Trauma Management Guidelines, World J Emerg Surg 2024 Update; ATLS 10th Edition.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">07 — جراحي</div>
+          <div class="card-title">إصابة الأوعية الكبرى البطنية<span class="en">Major Abdominal Vascular Injury (Aorta/IVC/Iliac)</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار — أعلى وفيات ما قبل المستشفى</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>إصابة نافذة (طلق ناري أو طعن بشكل خاص) أو نادراً رضّ مباشر شديد يُمزِّق مباشرة الأبهر البطني، الوريد الأجوف السفلي، أو الأوعية الحرقفية — بسبب القطر الكبير والتدفق العالي لهذه الأوعية، النزف يكون فورياً وغزيراً جداً، وغالباً ما يكون المريض ميتاً في موقع الحادثة قبل الوصول للمستشفى؛ من يصل حياً غالباً لديه إصابة محدودة نسبياً أو احتواء خلف صفاقي مؤقت (ورم دموي محتوى) يمنحه نافذة زمنية ضيقة جداً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>صدمة نزفية شديدة جداً أو سكتة قلبية وشيكة عند الوصول، عند مريض بجرح نافذ في البطن أو الخاصرة أو الظهر، أو انتفاخ بطني ضخم سريع التطور عند الرضّ المباشر الشديد.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>العلامات السريرية الحاسمة</h4>
+            <ul>
+              <li>مسار الجرح النافذ (دخول/خروج) يُقدِّر احتمالية إصابة الأوعية الكبرى حسب القرب التشريحي من خط الوسط.</li>
+              <li>انتفاخ بطني ضخم ومتصاعد بسرعة غير اعتيادية.</li>
+              <li>تفاوت أو غياب نبض طرف سفلي (إصابة حرقفية) مع عدم استقرار همودينامي شديد.</li>
+              <li>FAST إيجابي بكمية سائل حر ضخمة مع عدم استقرار شديد — لا وقت لتصوير إضافي.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>وفاة في موقع الحادثة أو خلال دقائق من الوصول في الغالبية العظمى من الحالات غير المُدارة فوراً.</li>
+              <li>نقص تروية طرف سفلي حاد إذا كانت الإصابة حرقفية مع انقطاع تدفق مستمر.</li>
+              <li>متلازمة الحيز البطني ثانوية للورم الدموي الضخم بعد السيطرة على النزف.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> لا وقت للتصوير التشخيصي المطوّل عند عدم الاستقرار الشديد — الانتقال المباشر لغرفة العمليات (أو تطبيق REBOA كجسر مؤقت) هو القرار الصحيح الوحيد؛ التصوير المقطعي يُحجز حصراً للمريض المستقر نسبياً بعد إنعاش أولي ناجح.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>السيطرة الداخلية على الأبهر (Proximal aortic control، إما يدوياً عبر فتح البطن مباشرة بضغط على الأبهر فوق الحجاب أو عبر REBOA — انظر البطاقة المستقلة) يجب أن تُجرى قبل محاولة إصلاح الإصابة الوعائية المحددة — مبدأ "السيطرة القريبة أولاً" (Proximal control first) هو حجر الأساس في جراحة الأوعية الرضّية الكبرى.</p>
+          <p class="citation">المصدر: WSES Guidelines for Management of Abdominal Vascular Injuries, World J Emerg Surg; ATLS 10th Edition — Abdominal Trauma.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">08 — جراحي</div>
+          <div class="card-title">إصابة الحجاب الحاجز الرضّية<span class="en">Traumatic Diaphragmatic Injury</span></div>
+        </div>
+        <div class="tier-badge tier-cold">إسعافي مبرد — يُفوَّت بسهولة شديدة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>إصابة نافذة عابرة لمستوى الحجاب الحاجز (أي جرح بين الحلمتين أمامياً أو زاوية لوح الكتف خلفياً، وحتى الضلع الثامن تقريباً) أو تمزق حجابي رضّي من ارتفاع مفاجئ حاد في الضغط داخل البطن (حزام أمان، ضغط مباشر شديد) يخلق فتحة تسمح بهجرة تدريجية للأحشاء البطنية (معدة، طحال، قولون) نحو الجوف الصدري — الجانب الأيسر أكثر عرضة (الكبد يحمي الجانب الأيمن نسبياً)؛ الفتحة الصغيرة قد تبقى صامتة لسنوات قبل أن تتسع تدريجياً وتسمح بهجرة حشوية كافية لتسبب أعراضاً أو اختناقاً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>قد يكون صامتاً تماماً وقت الإصابة الأولية (خصوصاً النافذة الصغيرة) ويُكتشف فقط لاحقاً — أحياناً بعد أشهر أو سنوات — بألم بطني/صدري أو ضيق نفس عند هجرة حشوية متأخرة واختناقها، أو يُكتشف عرضياً بتصوير صدر روتيني (علو نصف القبة الحجابية، ظل غازي غير طبيعي فوق الحجاب).</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>العلامات السريرية الحاسمة</h4>
+            <ul>
+              <li>أي جرح نافذ في "المنطقة الحجابية الخطرة" (بين الحلمتين أمامياً، زاوية لوح الكتف خلفياً، حتى الضلع الثامن) يستوجب افتراض إصابة حجابية محتملة حتى يُنفى.</li>
+              <li>صوت أمعاء مسموع بالصدر (نادر لكن شبه تشخيصي عند وجوده).</li>
+              <li>صورة صدر تُظهر ارتفاع نصف قبة حجابية أو فقاعة غازية فوق مستوى الحجاب الطبيعي.</li>
+              <li>تنظير بطن تشخيصي (Diagnostic laparoscopy) هو الأداة الأدق لكشف التمزقات الصغيرة التي يُفوِّتها التصوير المقطعي.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>اختناق حشوي متأخر (أحياناً بعد سنوات) للأحشاء المُهاجرة — طارئ جراحي حقيقي عند حدوثه.</li>
+              <li>فشل تنفسي من انضغاط الرئة بالأحشاء المهاجرة الواسعة.</li>
+              <li>تأخر تشخيصي شائع جداً بسبب الصمت السريري الأولي — من أكثر الإصابات الرضّية التي تُفوَّت في الفحص الأولي.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب افتراض إصابة حجابية محتملة بناءً على <u>مسار الجرح</u> وحده (موقع الدخول/الخروج ضمن المنطقة الخطرة) بصرف النظر عن غياب الأعراض الفورية — التصوير المقطعي وحده غير كافٍ لنفي التمزقات الصغيرة، والتنظير التشخيصي يُفضَّل عند الشك المستمر رغم تصوير سلبي.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>أي تمزق حجابي مؤكد يستوجب إصلاحاً جراحياً (بالمنظار أو المفتوح) حتى لو كان صغيراً وصامتاً تماماً — خلافاً لمبدأ "العلاج المحافظ عند غياب الأعراض" المطبَّق على إصابات أخرى، فالحجاب الحاجز لا يلتئم ذاتياً أبداً بسبب الحركة التنفسية المستمرة، والفتحة ستتسع حتماً مع الوقت.</p>
+          <p class="citation">المصدر: WSES Guidelines for Diaphragmatic Injuries, World J Emerg Surg; Mjoli et al., Laparoscopy in Diaphragmatic Injury, Injury.</p>
+        </div>
+      </div>
+    </div>
+    <!-- 9 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">09 — جراحي (مفهوم إداري)</div>
+          <div class="card-title">جراحة التحكم بالضرر<span class="en">Damage Control Surgery (DCS)</span></div>
+        </div>
+        <div class="tier-badge tier-hot">مبدأ إداري للمريض شديد الحرج</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية — لماذا لا تُجرى جراحة "كاملة" دفعة واحدة؟</h4>
+          <p>المريض الذي وصل لمرحلة "الثالوث القاتل" (انظر البطاقة المستقلة) أو في طريقه إليها لا يستطيع فسيولوجياً تحمّل جراحة ترميمية كاملة مطوّلة — محاولة إكمال كل الإصلاحات النهائية (مفاغرات معوية، إصلاحات وعائية دقيقة) في عملية واحدة طويلة عند مريض حماضي ناقص حرارة ومُعتل التخثر ستزيد سوء هذه الحالة الفيزيولوجية الثلاثية أكثر فأكثر مع كل ساعة إضافية على طاولة العمليات، مُدخِلة المريض في حلقة مفرغة قد تنتهي بالوفاة على الطاولة نفسها رغم "نجاح" الإصلاح التشريحي التقني.</p>
+        </div>
+        <div class="section">
+          <h4>المراحل الثلاث لجراحة التحكم بالضرر</h4>
+          <p><b class="sub">المرحلة 1 — عملية مختصرة (Abbreviated laparotomy):</b> السيطرة الفورية على النزف فقط (ربط/حشو، لا إصلاح دقيق) + السيطرة المؤقتة على التلوث (تدبيس أطراف الأمعاء المقطوعة دون مفاغرة، لا استئصال واسع) + إغلاق مؤقت للبطن (Temporary abdominal closure) — الهدف الزمني: أقل من 60-90 دقيقة على الطاولة.<br>
+          <b class="sub">المرحلة 2 — إنعاش بالعناية المركزة:</b> تصحيح الحماض ونقص الحرارة واعتلال التخثر بشكل مكثف قبل أي عودة للجراحة — عادة 24-48 ساعة.<br>
+          <b class="sub">المرحلة 3 — عودة مخطَّطة للجراحة النهائية:</b> بعد التصحيح الفيزيولوجي الكافي، تُجرى الإصلاحات النهائية الدقيقة (مفاغرات معوية، إصلاحات وعائية نهائية، إغلاق بطن نهائي).</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>معايير اتخاذ القرار بالتحول لهذا المسار</h4>
+            <ul>
+              <li>حرارة مركزية &lt;35°م، pH &lt;7.2، اعتلال تخثر مخبري موثق أو نزف منتشر مستمر غير جراحي المنشأ على الطاولة.</li>
+              <li>إصابات متعددة معقدة تتطلب وقتاً جراحياً طويلاً جداً لو أُكمِلت دفعة واحدة.</li>
+              <li>الحاجة لنقل دم ضخم مستمر (Massive transfusion) دون استقرار.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المخاطر عند عدم تطبيق هذا المبدأ في الوقت المناسب</h4>
+            <ul>
+              <li>وفاة على طاولة العمليات من تدهور الثالوث القاتل التصاعدي.</li>
+              <li>فشل أعضاء متعدد ما بعد الجراحة حتى عند النجاة من العملية نفسها.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> القرار بالتحول لمسار التحكم بالضرر يجب أن يُتخذ <u>مبكراً واستباقياً</u> (قبل وصول المريض لحالة فيزيولوجية حرجة جداً على الطاولة)، لا كقرار إنقاذ أخير بعد فوات الأوان — "الأفضل أن تقرر مبكراً جداً من أن تقرر متأخراً جداً".</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>الإغلاق المؤقت للبطن (أشيعها تقنية الـVAC المعدَّلة - Vacuum-assisted closure) يحمي الأحشاء ويُدير السوائل الزائدة مع إبقاء خيار العودة السريع للجراحة مفتوحاً — يجب التخطيط لإعادة الإغلاق النهائي خلال أيام قليلة لتجنّب مضاعفات البطن المفتوح المطوّل (ناسور معوي-جلدي، فشل إغلاق جداري نهائي).</p>
+          <p class="citation">المصدر: Rotondo et al., Damage Control — Original Concept Paper, J Trauma; WSES Position Paper on Damage Control Surgery, World J Emerg Surg.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">10 — جراحي (تقنية تداخلية)</div>
+          <div class="card-title">الإنعاش داخل الأوعية بالبالون الحاجز للأبهر<span class="en">REBOA — Resuscitative Endovascular Balloon Occlusion of the Aorta</span></div>
+        </div>
+        <div class="tier-badge tier-hot">جسر إنقاذي مؤقت</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>المبدأ التقني</h4>
+          <p>إدخال قسطرة بالون عبر الشريان الفخذي (غالباً بتقنية سيلدينغر بدون تنظير مباشر عند الحاجة الإسعافية الفورية) وتوجيهها للأبهر، ثم نفخ البالون لإغلاقه كلياً في منطقة محددة (Zone I فوق الجذع البطني للنزف البطني/الحوضي غير المحدد المصدر، أو Zone III بين أدنى شريان كلوي والتشعب الحرقفي للنزف الحوضي المعزول) — هذا يُحدث سيطرة قريبة فورية على النزف (Proximal aortic control) دون فتح بطن، محوِّلاً الدم المتبقي نحو الدماغ والقلب مؤقتاً بينما يُحضَّر الفريق للسيطرة الجراحية أو التداخلية النهائية.</p>
+        </div>
+        <div class="section">
+          <h4>الاستطباب والسياق السريري</h4>
+          <p>مريض صدمة نزفية شديدة جداً تحت الحجاب الحاجز (بطني، حوضي، أو أطراف سفلية قريبية) غير مستجيب أو متجاوب جزئياً فقط للإنعاش الأولي، كجسر مؤقت ريثما يصل الفريق الجراحي أو فريق الأشعة التداخلية لتدخل نهائي — ليس علاجاً نهائياً بذاته أبداً.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الاعتبارات العملية الحاسمة</h4>
+            <ul>
+              <li>وقت الانسداد الآمن محدود (عادة أقل من 30-60 دقيقة في المنطقة الأولى) — إقفار كامل تحت مستوى الانسداد، خطر نقص تروية حاد للأحشاء والنخاع الشوكي مع الإطالة.</li>
+              <li>يستلزم فريقاً مدرَّباً ومعدات متاحة فوراً — ليس إجراءً يُطبَّق بلا تدريب سابق محدد.</li>
+              <li>لا يُغني إطلاقاً عن التحضير المتوازي الفوري للسيطرة الجراحية أو التداخلية النهائية — هو جسر لا وجهة نهائية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المخاطر والمضاعفات</h4>
+            <ul>
+              <li>نقص تروية حاد للأعضاء والأطراف تحت مستوى الانسداد إذا طال الوقت.</li>
+              <li>إصابة وعائية فخذية موضعية من إدخال القسطرة (تسلّخ، نزف موضعي).</li>
+              <li>متلازمة إعادة التروية (Reperfusion injury) عند إنهاء الانسداد المفاجئ بعد فترة طويلة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> REBOA بديل أقل توغّلاً نسبياً عن السيطرة الأبهرية اليدوية المباشرة عبر فتح صدر أو بطن إسعافي، لكنه يتطلب معدات وتدريباً غير متوفرين في كل مركز — غياب توفره لا يعني عدم وجود بديل، فالسيطرة اليدوية المباشرة تبقى خياراً فعالاً دوماً عند عدم التوفر.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>يُستخدَم بشكل متزايد كجسر "مؤقت موثَّق بالوقت" (Time-limited bridge) ضمن بروتوكولات مراكز الصدمة المتقدمة — نجاحه يعتمد كلياً على التنسيق الفوري المتزامن مع الفريق الجراحي/التداخلي الجاهز للتدخل النهائي خلال نافذة الانسداد الآمنة، لا على الإجراء نفسه بمعزل عن بقية الفريق.</p>
+          <p class="citation">المصدر: DuBose et al., AAST AORTA Registry — REBOA Outcomes, J Trauma Acute Care Surg; WSES Position Paper on REBOA.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">11 — باطني/فيزيولوجي</div>
+          <div class="card-title">الثالوث القاتل واعتلال التخثر الرضّي<span class="en">The Lethal Triad &amp; Trauma-Induced Coagulopathy</span></div>
+        </div>
+        <div class="tier-badge tier-hot">يُحدِّد مصير كل مريض رضّي حرج</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>ثلاث حالات فيزيولوجية تتفاقم كل منها الأخرى في حلقة مفرغة تصاعدية: <b class="sub">نقص الحرارة</b> (من التعرض البيئي، الإنعاش بسوائل باردة غير مُدفَّأة، وتعطل آليات التنظيم الحراري أثناء الصدمة) يُبطئ تفاعلات إنزيمات التخثر مباشرة (كل درجة انخفاض حرارة تحت الطبيعي تُبطئ كاسكاد التخثر بشكل ملموس)؛ <b class="sub">الحماض</b> (من التحلل اللاهوائي الناتج عن نقص التروية النسيجية الواسع) يُعطِّل وظيفة إنزيمات التخثر أكثر ويُضعف انقباضية عضلة القلب؛ <b class="sub">اعتلال التخثر</b> (استهلاك عوامل التخثر من النزف المستمر + تخفيف دموي من الإنعاش الكريستالويدي الزائد + الآلية الحديثة المكتشفة لاعتلال تخثر رضّي حاد ابتدائي مستقل - Acute Traumatic Coagulopathy ينشأ خلال دقائق من الرضّ الشديد عبر تفعيل بروتين C المُنشَّط) يُفاقم النزف أكثر، الذي يُفاقم نقص التروية والحماض، في حلقة مفرغة ذاتية التعزيز تؤدي للوفاة إن لم تُكسَر بسرعة.</p>
+        </div>
+        <div class="section">
+          <h4>العرض السريري والعلامات</h4>
+          <p>نزف منتشر غير جراحي المنشأ من كل مواقع الجروح والقسطرات (Oozing من أماكن لم تكن تنزف سابقاً) عند مريض رضّي حرج تلقى إنعاشاً ضخماً — علامة سريرية مباشرة لتفعّل الحلقة المفرغة، تستوجب تدخلاً فورياً متعدد الجبهات بدل الاستمرار بمحاولات السيطرة الجراحية الدقيقة وحدها.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الوقاية والتصحيح</h4>
+            <ul>
+              <li>تدفئة فورية ومستمرة (بطانيات تدفئة هوائية، سوائل ومنتجات دم مُدفَّأة قبل التسريب) — تبدأ من لحظة الوصول، لا تُؤجَّل.</li>
+              <li>الإنعاش بنسبة متوازنة من مكونات الدم (خلايا حمراء:بلازما:صفيحات بنسبة 1:1:1 تقريباً) بدل الاعتماد على السوائل الكريستالويدية — "الإنعاش بالدم كدم" (Damage control resuscitation).</li>
+              <li>الإنعاش بنقص الضغط المسموح به (Permissive hypotension — استهداف ضغط انقباضي أدنى من الطبيعي بقليل حتى السيطرة الجراحية على النزف) يُقلِّل خطر "تخفيف" الخثرات الذاتية المتشكلة.</li>
+              <li>حمض الترانيكساميك (TXA) خلال 3 ساعات من الإصابة يُقلِّل الوفيات المرتبطة بالنزف بشكل موثق إحصائياً.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات عند الإهمال</h4>
+            <ul>
+              <li>نزف مستمر غير قابل للسيطرة الجراحية وحدها (المشكلة أصبحت فيزيولوجية جهازية لا تشريحية موضعية).</li>
+              <li>فشل أعضاء متعدد ووفاة — الثالوث القاتل مسؤول عن نسبة كبيرة من وفيات الرضوض القابلة للوقاية نظرياً.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> نزف منتشر من مواقع متعددة غير جراحية المنشأ (لا من موقع إصابة محدد واحد) عند مريض بارد وحماضي هو علامة الثالوث القاتل بامتياز — يستوجب تحولاً فورياً لمسار التحكم بالضرر ونقل الدم المتوازن، لا مزيداً من المحاولات الجراحية الدقيقة المطوّلة.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>الوقاية أفضل بكثير من العلاج هنا — تدفئة المريض فور الوصول (حتى قبل ظهور أي علامة سريرية لنقص الحرارة) وتجنّب الإفراط بالسوائل الكريستالويدية الباردة من أبسط وأهم التدخلات الوقائية المتاحة لكل الطواقم، وتُطبَّق على كل مريض رضّي حرج بشكل روتيني لا انتقائي.</p>
+          <p class="citation">المصدر: CRASH-2 Trial — Tranexamic Acid in Trauma, Lancet; Spahn et al., European Guideline on Management of Major Bleeding and Coagulopathy Following Trauma, Crit Care 2023 Update.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">12 — باطني/فيزيولوجي</div>
+          <div class="card-title">متلازمة الانصمام الدهني ومتلازمة السحق<span class="en">Fat Embolism Syndrome &amp; Crush Syndrome</span></div>
+        </div>
+        <div class="tier-badge tier-cold">مضاعفات مبرّدة الظهور بعد الرضّ</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p><b class="sub">متلازمة الانصمام الدهني:</b> كسور العظام الطويلة (الفخذ خصوصاً) أو الحوض تُحرِّر قطرات دهنية من نقي العظم مباشرة إلى الدوران الوريدي، تنتقل للرئتين (وأحياناً تتجاوزها للدوران الجهازي عبر ثقب بيضوي مفتوح) مسببة انسداداً شعرياً ميكانيكياً مباشراً إضافة لتفاعل التهابي كيميائي ثانوي (تحلل الدهون الثلاثية لأحماض دهنية حرة سامة للبطانة الوعائية) — يظهر نموذجياً بعد 24-72 ساعة من الكسر (لا فوراً).<br>
+          <b class="sub">متلازمة السحق:</b> ضغط عضلي مطوّل (انحشار تحت أنقاض، حادث سحق صناعي) يسبب نخراً عضلياً واسعاً (Rhabdomyolysis)؛ عند تحرير الضغط فجأة (نقطة حرجة خطيرة بذاتها)، تنطلق كميات ضخمة من المايوغلوبين والبوتاسيوم وحمض اليوريك من الأنسجة العضلية المتموّتة دفعة واحدة إلى الدوران الجهازي — المايوغلوبين يترسّب في الأنابيب الكلوية مسبباً أذية كلوية حادة مباشرة.</p>
+        </div>
+        <div class="section">
+          <h4>العرض السريري</h4>
+          <p>الانصمام الدهني: ثالوث كلاسيكي (نقص أكسجة تنفسي + تخليط ذهني/اضطراب وعي + طفح نمشي مميز على الصدر والإبطين والملتحمة) يظهر بعد 24-72 ساعة من كسر عظم طويل. متلازمة السحق: قلة بول حادة مع بول داكن اللون (بني-أحمر من المايوغلوبين) فور تحرير الانحشار، مع اضطراب نظم قلبي من فرط بوتاسيوم الدم الحاد والشديد.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>التشخيص والوقاية</h4>
+            <ul>
+              <li>الانصمام الدهني: تشخيص سريري بالدرجة الأولى (معايير Gurd)؛ تثبيت الكسور الطويلة مبكراً (خلال 24 ساعة) يُقلِّل الخطورة بشكل كبير موثق.</li>
+              <li>متلازمة السحق: يجب <u>إماهة وريدية قوية قبل تحرير الانحشار</u> كلما أمكن تقنياً (لا بعده) لتخفيف تركيز المايوغلوبين وحماية الكلى استباقياً.</li>
+              <li>مراقبة البوتاسيوم وتخطيط القلب الكهربائي فور التحرير — خطر سكتة قلبية مفاجئة من فرط بوتاسيوم حاد.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>فشل تنفسي حاد (ARDS) في متلازمة الانصمام الدهني الشديدة.</li>
+              <li>فشل كلوي حاد يستدعي غسيلاً كلوياً عاجلاً في متلازمة السحق الشديدة.</li>
+              <li>اضطراب نظم قلبي قاتل من فرط بوتاسيوم حاد عند تحرير الانحشار دون تحضير مسبق.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> كلاهما "مبرّد الظهور" — يظهران بعد ساعات من الحادثة الأصلية لا فوراً، مما يجعل المراقبة المتسلسلة بعد الإصابة الأولية (لا الفحص الأولي وحده) ضرورية؛ التمييز بينهما: الانصمام الدهني رئوي-عصبي-جلدي من كسور، والسحق كلوي-قلبي من تحرير انحشار عضلي مطوّل.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية</h4>
+          <p>في متلازمة السحق، التنسيق المسبق بين فريق الإنقاذ (لبدء الإماهة الوريدية فور الوصول للمحاصَر، قبل أي محاولة تحرير) وفريق المستشفى (تجهيز غسيل كلوي طارئ ومراقبة بوتاسيوم فورية) هو ما يُحدِّد النجاة — القرار الأخطر هو توقيت التحرير نفسه، ويجب ألا يُتخذ دون تحضير مسبق كافٍ كلما كان ذلك ممكناً.</p>
+          <p class="citation">المصدر: Gurd &amp; Wilson, Fat Embolism Syndrome Criteria (مرجع كلاسيكي)؛ Sever &amp; Vanholder, Crush Syndrome — Recommendations, Nephrol Dial Transplant.</p>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="final" id="refs">
+  <div class="wrap">
+    <p><b>قائمة المراجع العلمية</b></p>
+    <ol class="refs">
+      <li>American College of Surgeons. Advanced Trauma Life Support (ATLS), 10th Edition.</li>
+      <li>Western Trauma Association. Evaluation and Management of Abdominal Gunshot Wounds — Critical Decisions Algorithm, J Trauma Acute Care Surg.</li>
+      <li>EAST Practice Management Guidelines — Selective Non-Operative Management of Penetrating Abdominal Trauma.</li>
+      <li>WSES-AAST Pelvic Trauma Management Guidelines, World J Emerg Surg 2024 Update.</li>
+      <li>WSES Guidelines for Diaphragmatic Injuries; Cardiac Injuries; Abdominal Vascular Injuries, World J Emerg Surg.</li>
+      <li>Rotondo MF, et al. Damage Control — Original Concept Paper, J Trauma.</li>
+      <li>DuBose JJ, et al. AAST AORTA Registry — REBOA Outcomes, J Trauma Acute Care Surg.</li>
+      <li>CRASH-2 Trial Collaborators. Tranexamic Acid in Trauma, Lancet.</li>
+      <li>Spahn DR, et al. European Guideline on Management of Major Bleeding and Coagulopathy Following Trauma, Crit Care 2023 Update.</li>
+      <li>EAST Practice Management Guidelines for Pulmonary Contusion and Flail Chest.</li>
+      <li>Gurd AR, Wilson RI. Fat Embolism Syndrome (classic criteria paper).</li>
+      <li>Sever MS, Vanholder R. Crush Syndrome — Recommendations, Nephrol Dial Transplant.</li>
+    </ol>
+    <p style="margin-top:18px;">هذا الدليل مرجع تعليمي مساعد ولا يغني عن التدريب العملي المعتمد (شهادة ATLS) والحكم الإكلينيكي عند التعامل مع أي مريض رضوض فعلي.</p>
+    <a class="back-top" href="#top">↑ العودة إلى بداية المحاضرة</a>
+  </div>
+</footer>
+
+
+
+<script src="./trauma.js"></script><script src="./bridge.js"></script></body>
+</html>

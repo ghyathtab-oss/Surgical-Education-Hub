@@ -1,0 +1,254 @@
+[
+  {
+    "id": "c1",
+    "titleEn": "Principles of Surgery",
+    "titleAr": "مبادئ الجراحة",
+    "order": 1,
+    "color": "#0E484A"
+  },
+  {
+    "id": "c2",
+    "titleEn": "Surgical Anatomy",
+    "titleAr": "التشريح الجراحي",
+    "order": 2,
+    "color": "#B2DCC4"
+  },
+  {
+    "id": "c3",
+    "titleEn": "Preoperative Care",
+    "titleAr": "الرعاية قبل العملية",
+    "order": 3,
+    "color": "#345B65"
+  },
+  {
+    "id": "c4",
+    "titleEn": "Postoperative Care",
+    "titleAr": "الرعاية بعد العملية",
+    "order": 4,
+    "color": "#0B4145"
+  },
+  {
+    "id": "c5",
+    "titleEn": "Fluids and Electrolytes",
+    "titleAr": "السوائل والشوارد",
+    "order": 5,
+    "color": "#E1C58D"
+  },
+  {
+    "id": "c6",
+    "titleEn": "Shock",
+    "titleAr": "الصدمة",
+    "order": 6,
+    "color": "#36504C"
+  },
+  {
+    "id": "c7",
+    "titleEn": "Wound Healing",
+    "titleAr": "التئام الجروح",
+    "order": 7,
+    "color": "#29645D"
+  },
+  {
+    "id": "c8",
+    "titleEn": "Surgical Infection",
+    "titleAr": "العدوى الجراحية",
+    "order": 8,
+    "color": "#D1AC69"
+  },
+  {
+    "id": "c9",
+    "titleEn": "Sutures and Instruments",
+    "titleAr": "الغرز والأدوات",
+    "order": 9,
+    "color": "#A3CFC0"
+  },
+  {
+    "id": "c10",
+    "titleEn": "Trauma",
+    "titleAr": "الإصابات",
+    "order": 10,
+    "color": "#AFD5BF"
+  },
+  {
+    "id": "c11",
+    "titleEn": "Burns",
+    "titleAr": "الحروق",
+    "order": 11,
+    "color": "#40716F"
+  },
+  {
+    "id": "c12",
+    "titleEn": "Acute Abdomen",
+    "titleAr": "البطن الحاد",
+    "order": 12,
+    "color": "#1C746A"
+  },
+  {
+    "id": "c13",
+    "titleEn": "Esophagus",
+    "titleAr": "المريء",
+    "order": 13,
+    "color": "#196D65"
+  },
+  {
+    "id": "c14",
+    "titleEn": "Stomach and Duodenum",
+    "titleAr": "المعدة والاثنا عشر",
+    "order": 14,
+    "color": "#ACCEBA"
+  },
+  {
+    "id": "c15",
+    "titleEn": "Small Bowel",
+    "titleAr": "الأمعاء الدقيقة",
+    "order": 15,
+    "color": "#315460"
+  },
+  {
+    "id": "c16",
+    "titleEn": "Appendix",
+    "titleAr": "الزائدة الدودية",
+    "order": 16,
+    "color": "#083A40"
+  },
+  {
+    "id": "c17",
+    "titleEn": "Colon and Rectum",
+    "titleAr": "القولون والمستقيم",
+    "order": 17,
+    "color": "#DEBE88"
+  },
+  {
+    "id": "c18",
+    "titleEn": "Anorectal Diseases",
+    "titleAr": "أمراض الشرج",
+    "order": 18,
+    "color": "#DBB783"
+  },
+  {
+    "id": "c19",
+    "titleEn": "Liver",
+    "titleAr": "الكبد",
+    "order": 19,
+    "color": "#265D58"
+  },
+  {
+    "id": "c20",
+    "titleEn": "Gallbladder",
+    "titleAr": "المرارة",
+    "order": 20,
+    "color": "#CEA564"
+  },
+  {
+    "id": "c21",
+    "titleEn": "Biliary System",
+    "titleAr": "القنوات الصفراوية",
+    "order": 21,
+    "color": "#A0C8BB"
+  },
+  {
+    "id": "c22",
+    "titleEn": "Pancreas",
+    "titleAr": "البنكرياس",
+    "order": 22,
+    "color": "#17363B"
+  },
+  {
+    "id": "c23",
+    "titleEn": "Spleen",
+    "titleAr": "الطحال",
+    "order": 23,
+    "color": "#3D6A6A"
+  },
+  {
+    "id": "c24",
+    "titleEn": "Hernia",
+    "titleAr": "الفتوق",
+    "order": 24,
+    "color": "#0B3439"
+  },
+  {
+    "id": "c25",
+    "titleEn": "Breast Surgery",
+    "titleAr": "جراحة الثدي",
+    "order": 25,
+    "color": "#2E4D5B"
+  },
+  {
+    "id": "c26",
+    "titleEn": "Thyroid Surgery",
+    "titleAr": "جراحة الغدة الدرقية",
+    "order": 26,
+    "color": "#A9C7B5"
+  },
+  {
+    "id": "c27",
+    "titleEn": "Endocrine Surgery",
+    "titleAr": "جراحة الغدد الصماء",
+    "order": 27,
+    "color": "#2B4656"
+  },
+  {
+    "id": "c28",
+    "titleEn": "Vascular Surgery",
+    "titleAr": "جراحة الأوعية",
+    "order": 28,
+    "color": "#05333B"
+  },
+  {
+    "id": "c29",
+    "titleEn": "Pediatric Surgery",
+    "titleAr": "جراحة الأطفال",
+    "order": 29,
+    "color": "#D8B07E"
+  },
+  {
+    "id": "c30",
+    "titleEn": "Surgical Oncology",
+    "titleAr": "الأورام الجراحية",
+    "order": 30,
+    "color": "#334947"
+  },
+  {
+    "id": "c31",
+    "titleEn": "Laparoscopic Surgery",
+    "titleAr": "جراحة المناظير",
+    "order": 31,
+    "color": "#235653"
+  },
+  {
+    "id": "c32",
+    "titleEn": "Surgical Emergencies",
+    "titleAr": "الطوارئ الجراحية",
+    "order": 32,
+    "color": "#CB9E5F"
+  },
+  {
+    "id": "c33",
+    "titleEn": "Clinical Examination",
+    "titleAr": "الفحص السريري",
+    "order": 33,
+    "color": "#9DC1B6"
+  },
+  {
+    "id": "c34",
+    "titleEn": "OSCE",
+    "titleAr": "الاختبار السريري",
+    "order": 34,
+    "color": "#142F36"
+  },
+  {
+    "id": "c35",
+    "titleEn": "Final Revision",
+    "titleAr": "المراجعة النهائية",
+    "order": 35,
+    "color": "#3A6365"
+  },
+  {
+    "id": "medicine",
+    "titleAr": "الباطنية",
+    "titleEn": "Internal Medicine",
+    "order": 36,
+    "color": "#082D34"
+  }
+]

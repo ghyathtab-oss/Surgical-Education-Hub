@@ -1,0 +1,16 @@
+{
+  "id": "luq",
+  "titleEn": "Left Upper Quadrant Pain",
+  "titleAr": "ألم الربع العلوي الأيسر",
+  "category": "c12",
+  "lesson": "lessons/luq.html",
+  "sourceName": "DOC-20261025-WA0035..html",
+  "featured": false,
+  "order": 8,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 131522
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Surgical Education Hub",
+  "short_name": "Surgical Hub",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#0b3439",
+  "background_color": "#f7f8f5",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

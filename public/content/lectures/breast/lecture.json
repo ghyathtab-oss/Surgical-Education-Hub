@@ -1,0 +1,16 @@
+{
+  "id": "breast",
+  "titleEn": "Approach to a Breast Mass",
+  "titleAr": "مقاربة كتلة الثدي",
+  "category": "c25",
+  "lesson": "lessons/breast.html",
+  "sourceName": "breast_mass_algorithm_lecture.html",
+  "featured": true,
+  "order": 4,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 126766
+}

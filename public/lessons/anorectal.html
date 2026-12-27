@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./lesson.css"><script src="./mermaid.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>المقاربة التشخيصية الخوارزمية — أمراض منطقة العجان والشرج</title>
+
+
+
+<style>
+  :root{
+    --ink:#17211f; --paper:#f4f1e9; --panel:#ffffff;
+    --teal:#0e3b3a; --teal-2:#155e56; --coral:#b3452f; --coral-soft:#f0e0d8;
+    --gold:#a9822f; --line:#d9d2c2; --muted:#5c6864;
+    --pearl-bg:#fff8e6; --pearl-border:#c99a2e;
+    --hot:#a13333; --cold:#2b6cb0; --acutec:#2c6b3f;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:16px;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.85;
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 40px;}
+
+  header.hero{background:linear-gradient(160deg,var(--teal) 0%,#0a2a29 100%);color:#f4f1e9;padding:56px 24px 44px;position:relative;overflow:hidden;}
+  header.hero .wrap{position:relative;z-index:2;padding-bottom:0;}
+  .eyebrow{font-family:'Almarai',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;}
+  h1.title{font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(26px,4vw,40px);margin:0 0 14px;line-height:1.4;}
+  .subtitle{font-size:16px;color:#cfe3df;max-width:780px;margin:0 0 6px;}
+  .meta-line{font-size:13px;color:#9fc4bd;margin-top:16px;}
+
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:-26px auto 10px;position:relative;z-index:3;max-width:1132px;box-shadow:0 6px 24px rgba(0,0,0,.08);}
+  nav.toc h2{font-family:'Almarai',sans-serif;font-size:15px;color:var(--teal);margin:0 0 12px;}
+  nav.toc ol{margin:0;padding-inline-start:22px;columns:2;column-gap:32px;}
+  nav.toc li{margin-bottom:8px;font-size:14px;}
+  nav.toc a{color:var(--coral);text-decoration:none;font-weight:700;font-family:'Almarai',sans-serif;font-size:13.5px;}
+  nav.toc a span{color:var(--ink);font-weight:400;font-family:'Tajawal',sans-serif;margin-inline-start:6px;}
+  @media(max-width:720px){nav.toc ol{columns:1;}}
+
+  section.block{padding:46px 0 6px;border-top:3px solid var(--teal);}
+  section.block:first-of-type{border-top:none;}
+  .block-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+  .block-badge{font-family:'Almarai',sans-serif;font-weight:800;font-size:14px;color:#fff;background:var(--teal);
+    width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;}
+  h2.block-title{font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,27px);color:var(--teal);margin:0;}
+  h2.block-title .en{display:block;font-family:'Tajawal',sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px;}
+  .block-intro{color:var(--muted);font-size:14.5px;max-width:860px;margin:14px 0 0;}
+
+  table.hx{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;background:var(--panel);border-radius:10px;overflow:hidden;border:1px solid var(--line);}
+  table.hx th{background:var(--teal);color:#fff;font-family:'Almarai',sans-serif;font-weight:700;font-size:13px;padding:12px 14px;text-align:right;}
+  table.hx td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;}
+  table.hx tr:nth-child(even) td{background:#fbfaf6;}
+  table.hx td.q{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);width:24%;}
+  table.hx td.y{color:#5c2a1c;}
+
+  .exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;}
+  @media(max-width:760px){.exam-grid{grid-template-columns:1fr;}}
+  .exam-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+  .exam-card h3{font-family:'Almarai',sans-serif;font-size:15.5px;color:var(--coral);margin:0 0 8px;}
+  .exam-card p{font-size:14.5px;margin:0 0 8px;color:#33403c;}
+  .exam-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .stat-pill{background:var(--coral-soft);color:#5c2a1c;font-size:12.5px;font-family:'Almarai',sans-serif;font-weight:700;padding:5px 11px;border-radius:999px;}
+
+  .algo-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:24px;overflow-x:auto;}
+  .algo-wrap pre.mermaid{background:transparent;}
+  .algo-caption{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;}
+  .legend-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:16px;font-size:13px;}
+  .legend-row span{display:flex;align-items:center;gap:7px;font-family:'Almarai',sans-serif;font-weight:700;}
+  .legend-dot{width:14px;height:14px;border-radius:4px;display:inline-block;}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:30px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 26px;background:linear-gradient(180deg,#fbfaf6,var(--panel));border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .card-num{font-family:'Almarai',sans-serif;font-weight:800;font-size:13px;color:var(--gold);letter-spacing:.5px;}
+  .card-title{font-family:'Almarai',sans-serif;font-weight:800;font-size:22px;color:var(--teal);margin:4px 0 2px;}
+  .card-title .en{font-family:'Tajawal',sans-serif;font-weight:400;font-size:14px;color:var(--muted);display:block;margin-top:3px;}
+  .tier-badge{font-size:12px;font-family:'Almarai',sans-serif;font-weight:800;padding:6px 14px;border-radius:999px;white-space:nowrap;margin-top:4px;color:#fff;align-self:flex-start;}
+  .tier-hot{background:var(--hot);}
+  .tier-cold{background:var(--cold);}
+  .tier-acute{background:var(--acutec);}
+  .card-body{padding:6px 26px 26px;}
+  .section{padding:16px 0;border-bottom:1px solid #efece2;}
+  .section:last-child{border-bottom:none;}
+  .section h4{font-family:'Almarai',sans-serif;font-weight:700;font-size:14.5px;color:var(--coral);margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .section h4::before{content:"";width:6px;height:6px;background:var(--coral);border-radius:50%;display:inline-block;}
+  .section p,.section li{font-size:15px;color:#33403c;}
+  .section ul{margin:0;padding-inline-start:20px;}
+  .section ul li{margin-bottom:6px;}
+  .sub{font-family:'Almarai',sans-serif;font-weight:700;color:var(--teal-2);font-size:14px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:720px){.two-col{grid-template-columns:1fr;}}
+  .key-diff{background:var(--coral-soft);border-inline-start:4px solid var(--coral);border-radius:8px;padding:14px 18px;margin-top:6px;}
+  .key-diff p{margin:0;color:#5c2a1c;font-size:14.5px;}
+
+  .pearl-box{background:var(--pearl-bg);border:1px solid var(--pearl-border);border-radius:10px;padding:16px 20px;margin:16px 0 0;}
+  .pearl-h{font-family:'Almarai',sans-serif;font-weight:800;font-size:14px;color:#7a5a0a;margin:0 0 8px;}
+  .pearl-box p{font-size:14.5px;color:#4a3a10;margin:0 0 8px;}
+  .pearl-box p:last-child{margin-bottom:0;}
+  .pearl-box p.citation{font-size:12.5px;color:#8a6f2a;font-style:italic;}
+
+  footer.final{margin-top:60px;padding:34px 24px 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;background:#fbfaf6;}
+  footer.final b{color:var(--teal);}
+  .back-top{display:inline-block;margin-top:14px;font-size:13px;color:var(--coral);text-decoration:none;font-family:'Almarai',sans-serif;font-weight:700;}
+  .refs{max-width:860px;margin:18px auto 0;text-align:right;font-size:13px;color:var(--muted);}
+  .refs li{margin-bottom:6px;}
+
+  @media print{
+    header.hero{background:var(--teal) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    section.block{break-before:page;}
+    .card{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<a id="top"></a>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">محاضرة متقدمة — المقاربة الخوارزمية لأمراض منطقة العجان والشرج</span>
+    <h1 class="title">التشخيص التفريقي الدقيق لأمراض العجان والشرج<br>من القصة المرضية والفحص السريري إلى التشخيص النهائي</h1>
+    <p class="subtitle">مقاربة خوارزمية منظمة لأطباء الإقامة في الجراحة العامة وجراحة القولون والمستقيم، مع محور الخراج الغدي الشرجي وخريطة الحيزات التشريحية، مبنية على أحدث معايير ASCRS وWSES، مع ملاحظات عملية ودقة تشخيصية لكل حالة.</p>
+    <p class="meta-line">يُنصح باستخدام هذا الدليل مع أدلة الأرباع الأربعة والألم المعمم وتصنيف الإلحاح الجراحي كمراجع تكميلية.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>فهرس المحتويات</h2>
+  <ol>
+    <li><a href="#history">01</a><span>المقاربة المنهجية للقصة المرضية</span></li>
+    <li><a href="#exam">02</a><span>الفحص السريري الموجّه والعلامات النوعية</span></li>
+    <li><a href="#pathophys">03</a><span>الآلية الفيزيولوجية المرضية الأساسية</span></li>
+    <li><a href="#algorithm">04</a><span>الخوارزميات التشخيصية الأربع (0, A, B, C)</span></li>
+    <li><a href="#cards">05</a><span>البطاقات التشخيصية التفصيلية (22 سبباً)</span></li>
+    <li><a href="#refs">06</a><span>قائمة المراجع العلمية</span></li>
+  </ol>
+</nav>
+
+<!-- ============ SECTION 1: HISTORY ============ -->
+<section class="block" id="history">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">01</div>
+      <h2 class="block-title">المقاربة المنهجية للقصة المرضية<span class="en">Systematic History-Taking Framework</span></h2>
+    </div>
+    <p class="block-intro">موضوع حساس يتطلب أسلوباً مباشراً ومهنياً ومتعاطفاً في آن — الأسئلة الصريحة غير المتحفظة (مع طمأنة المريض بالسرية) ضرورية للوصول لتشخيص دقيق.</p>
+
+    <table class="hx">
+      <tr><th>المحور</th><th>السؤال الدقيق</th><th>القيمة التشخيصية</th></tr>
+      <tr>
+        <td class="q">نمط الألم وتوقيته</td>
+        <td>هل الألم مرتبط بالتبرز مباشرة (أثناءه/بعده)؟ ثابت مستمر؟ نوبات قصيرة جداً متكررة؟</td>
+        <td class="y">مرتبط بالتبرز → شق شرجي؛ ثابت مستمر → خراج/باسور مخثر؛ نوبات ثوانٍ → ألم خاطف؛ دقائق طويلة متكررة تزداد بالجلوس → متلازمة الرافعة.</td>
+      </tr>
+      <tr>
+        <td class="q">الموقع التشريحي الدقيق</td>
+        <td>ملاصق لفتحة الشرج مباشرة، أم جانبي أبعد، أم في الخط الناصف فوق الشرج بسنتيمترات؟</td>
+        <td class="y">ملاصق → خراج غدي سطحي؛ جانبي عميق → حُقّي مستقيمي؛ فوق الشرج بالخط الناصف → عصعصي جيبي (ليس غدياً).</td>
+      </tr>
+      <tr>
+        <td class="q">النمط الزمني الكلي</td>
+        <td>نوبة حادة أولى، أم تكرار (خراج-تصريف-شفاء-تكرار)، أم مزمن مستمر عبر سنوات؟</td>
+        <td class="y">تكرار دوري → ناسور؛ مزمن مع نواسير متعددة معقدة → كرون أو HS؛ مزمن وحيد البؤرة مقاوم للعلاج → استبعد خباثة.</td>
+      </tr>
+      <tr>
+        <td class="q">التاريخ الجنسي والتناسلي</td>
+        <td>جماع شرجي؟ شركاء متعددون؟ عدوى منقولة جنسياً سابقة؟ حالة HIV؟</td>
+        <td class="y">يوجّه نحو الثآليل، الهربس، LGV، وخطورة سرطان الشرج — أسئلة ضرورية رغم حساسيتها.</td>
+      </tr>
+      <tr>
+        <td class="q">التاريخ التوليدي (للنساء)</td>
+        <td>ولادات مهبلية؟ تمزق عجاني من الدرجة الثالثة/الرابعة سابق؟ استئصال رحم سابق؟</td>
+        <td class="y">يوجّه نحو الناسور المستقيمي المهبلي الولادي المنشأ وخطورة سلس لاحق.</td>
+      </tr>
+      <tr>
+        <td class="q">الأمراض المزمنة الأساسية</td>
+        <td>داء كرون معروف؟ HIV؟ سكري؟ كبت مناعي؟ خراجات متكررة بمناطق جسدية أخرى (إبطين، فخذ)؟</td>
+        <td class="y">كرون → نواسير معقدة؛ خراجات متعددة المناطق → التهاب الغدد العرقية القيحي؛ سكري/كبت مناعي → خطورة فورنييرية أعلى.</td>
+      </tr>
+      <tr>
+        <td class="q">أعراض إنذار إضافية</td>
+        <td>خروج براز/غازات من المهبل؟ تاريخ إدخال جسم غريب؟ نزف مستمر غير مستجيب للعلاج المعتاد؟</td>
+        <td class="y">يوجّه نحو الناسور المستقيمي المهبلي، الجسم الغريب، أو ضرورة خزعة لنفي خباثة.</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: EXAM ============ -->
+<section class="block" id="exam">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">02</div>
+      <h2 class="block-title">الفحص السريري الموجّه والعلامات النوعية<span class="en">Targeted Physical Examination</span></h2>
+    </div>
+    <p class="block-intro">فحص منهجي بالتسلسل: تفتيش بصري → جس → فحص مستقيمي رقمي (إن أمكن بلا ألم مفرط) → تنظير شرجي/سيني عند الحاجة.</p>
+
+    <div class="exam-grid">
+      <div class="exam-card">
+        <h3>وضعية الفحص</h3>
+        <p>الاستلقاء الجانبي الأيسر مع ثني الركبتين (Left lateral/Sims position) هي الأشيع عملياً وأريحية للمريض؛ وضعية انحناء الركبة-الصدر (Jackknife) تُفضَّل لفحوصات أكثر تفصيلاً في العيادات المتخصصة.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">فصل الأليتين برفق للتفتيش البصري الكافي</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>قاعدة Goodsall لتوقع مسار الناسور</h3>
+        <p>خط عرضي وهمي عبر الشرج: فتحة خارجية أمامية لهذا الخط → مسار مستقيم شعاعي غالباً؛ فتحة خلفية → مسار منحنٍ نحو خط منتصف الخلف غالباً — قاعدة تقريبية مفيدة سريرياً، ليست مطلقة الدقة خصوصاً بالفتحات البعيدة جداً عن الشرج.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">توجيهية لا قاطعة — المسار الفعلي قد يختلف</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>الفحص تحت التخدير (EUA)</h3>
+        <p>عند ألم شديد يمنع فحصاً يقظاً كافياً (خراج عميق مشتبه، ناسور معقد) — يسمح بفحص كامل وتحديد مسار الناسور بمسبار لطيف، وتصريف فوري في نفس الجلسة.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">معيار ذهبي عند الشك العميق</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>تمييز الطيات المخاطية (هبوط باسوري مقابل مستقيمي كامل)</h3>
+        <p>طيات شعاعية طولية (كأشعة الدولاب) = هبوط باسوري؛ طيات حلقية دائرية مستمرة حول الكتلة بأكملها = هبوط مستقيمي كامل السماكة — علامة فحص بسيطة حاسمة للتفريق.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">يحدد نوع الهبوط بدقة عالية</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>اختبار كارنيت المعدَّل (لاستبعاد سبب جداري)</h3>
+        <p>عند ألم عجاني غامض، فحص شد العضلات المحيطة لنفي مصدر عضلي-جداري قبل افتراض مصدر شرجي-مستقيمي عميق بحت.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">تفريقي مساعد</span>
+        </div>
+      </div>
+      <div class="exam-card">
+        <h3>فحص المناطق الجسدية الأخرى</h3>
+        <p>فحص الإبطين والفخذين عند أي خراج عجاني متكرر أو غير نمطي — يكشف التهاب الغدد العرقية القيحي متعدد المناطق الذي يُخطَأ تشخيصه بسهولة كخراج شرجي معزول.</p>
+        <div class="exam-stats">
+          <span class="stat-pill">يُغفَل بسهولة إن لم يُفحَص عمداً</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pathophys">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">—</div>
+      <h2 class="block-title">الآلية الفيزيولوجية المرضية الأساسية لأمراض العجان والشرج<span class="en">Core Pathophysiology of Perianal &amp; Anal Disease</span></h2>
+    </div>
+    <p class="block-intro">التشريح الدقيق للحيزات المحيطة بالقناة الشرجية هو مفتاح فهم كل أنماط الخراج والناسور المختلفة — موقع نشوء الخراج وطريق امتداده يحددان تقريباً كل شيء آخر.</p>
+
+    <div class="exam-grid" style="grid-template-columns:1fr;">
+      <div class="exam-card">
+        <h3>1) النظرية الغدية الخبيثة وخريطة الحيزات المحيطة بالقناة الشرجية</h3>
+        <p>الخبايا الشرجية (Anal crypts) عند خط الأسنان تحتوي فتحات 6-10 غدد شرجية صغيرة تمتد داخل الحيز بين العضلتين العاصرتين الداخلية والخارجية؛ انسداد إحدى هذه الغدد هو نقطة البداية لأكثر من 90% من كل الخراجات والنواسير الشرجية. من هذا الحيز المركزي، يمكن للخراج أن يمتد في أي من أربعة اتجاهات رئيسية، وكل اتجاه يُنتج نوعاً مختلفاً تماماً سريرياً: للأسفل مباشرة (خراج حول الشرج السطحي، الأشيع)، للجانب عبر العضلة العاصرة الخارجية (خراج حُقّي مستقيمي)، للأعلى ضمن الحيز نفسه أو عبر العضلة الرافعة (خراج بين العضلتين العاصرتين أو فوق الرافعة، الأخطر لغياب العلامات الخارجية)، أو للخلف عبر الحيز العميق خلف الشرج ثم للجانب المقابل (خراج حدوة الحصان). فهم هذه الخريطة التشريحية الأربعة الاتجاهات هو ما يُفسّر كل التنوع السريري الهائل لحالة واحدة أساسية بسيطة: انسداد غدة شرجية صغيرة.</p>
+      </div>
+      <div class="exam-card">
+        <h3>2) آلية ألم الشق الشرجي — حلقة التشنج-نقص التروية الذاتية التعزيز</h3>
+        <p>القناة الشرجية الناصفة الخلفية تتلقى تروية دموية أقل نسبياً من بقية محيط القناة (نقطة ضعف تروية تشريحية طبيعية، تُفسّر غلبة الموقع الخلفي للشقوق)؛ أي تمزق سطحي هنا (من براز متصلب) يُحرِّض تشنجاً انعكاسياً لا إرادياً في العضلة العاصرة الداخلية (استجابة ألمية وقائية طبيعية)؛ لكن هذا التشنج نفسه يرفع الضغط داخل القناة الشرجية، ضاغطاً على الأوعية الدموية الدقيقة المغذية للمنطقة المتضررة أصلاً، فيُقلِّل تروية موضع الشق أكثر، مما يُبطئ الشفاء الطبيعي ويُطيل الألم، الذي يُحرِّض تشنجاً أكثر... حلقة مفرغة ميكانيكية-وعائية ذاتية التعزيز تُفسّر لماذا يستمر الشق الشرجي دون شفاء رغم كونه "مجرد" تمزق سطحي صغير، ولماذا يكون كسر هذه الحلقة (بإرخاء العضلة العاصرة دوائياً أو جراحياً) هو أساس العلاج الناجح.</p>
+      </div>
+      <div class="exam-card">
+        <h3>3) آلية انتشار الغرغرينا الفورنييرية عبر مستويات اللفافة العجانية</h3>
+        <p>لفافة كوليس العجانية (التي تُغلِّف الأعضاء التناسلية الخارجية والعجان) تتصل تشريحياً بشكل مباشر ومستمر مع لفافة سكاربا الغشائية بجدار البطن الأمامي السفلي، ومع لفافة دارتوس بالصفن — هذا الاستمرار التشريحي المباشر للمستويات اللفافية (دون حواجز تشريحية حقيقية تفصلها) هو السبب الدقيق وراء قدرة عدوى اللفافة الناخرة على الانتشار من نقطة بداية صغيرة في العجان لتشمل الصفن وجدار البطن بالكامل خلال ساعات قليلة فقط — فهم هذا الاستمرار التشريحي يُفسّر ضرورة الفحص الشامل لكل هذه المناطق المتصلة عند أي اشتباه بغرغرينا فورنييرية، لا الاكتفاء بفحص موضع الشكوى الأولي فقط.</p>
+      </div>
+      <div class="exam-card">
+        <h3>4) آلية الاختناق في الأنسجة الهابطة (بواسير، مستقيم) — مبدأ فيزيائي مشترك</h3>
+        <p>أي نسيج طبيعي الحساسية الوعائية (غير حشوي) يُدفَع خارج القناة الشرجية ثم ينحصر هناك بفعل تشنج العضلة العاصرة المحيطة (سواء كان نسيجاً باسورياً أو جداراً مستقيمياً كاملاً) يخضع لنفس التسلسل الفيزيائي البسيط: انضغاط الأوردة الرقيقة الجدار أولاً (انسداد العود الوريدي مع استمرار التروية الشريانية الداخلة) يُنتج وذمة وتضخم تدريجي؛ هذا التضخم يزيد الضغط على الأوعية أكثر؛ عند تجاوز الضغط المحيطي لضغط التروية الشريانية الداخلة نفسها، ينقطع الدم الداخل أيضاً، محدثاً احتشاءً ونخراً حقيقياً — نفس المبدأ الفيزيائي البسيط (انضغاط وريدي يسبق الشرياني دوماً بسبب جدار الوريد الأرق) يُفسّر تطور كل من البواسير المختنقة والهبوط المستقيمي المختنق، ويُفسّر لماذا تبدأ هذه الحالات بوذمة زرقاء مؤلمة قبل أن تتطور تدريجياً نحو السواد والنخر الكامل إذا لم تُرَدّ أو تُعالَج بسرعة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ SECTION 3: ALGORITHM ============ -->
+<section class="block" id="algorithm">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">04</div>
+      <h2 class="block-title">الخوارزميات التشخيصية الأربع<span class="en">Four-Part Master Diagnostic Algorithm</span></h2>
+    </div>
+    <p class="block-intro">أربع خوارزميات متكاملة: بوابة فرز أولى (0) تفصل الجسم الغريب/الرضّ ثم الحمى، تتفرع منها خوارزمية الحمى (A) وخوارزمية الألم الحاد بلا حمى (B) وخوارزمية الحالات المزمنة/المتكررة (C) — تصل مجتمعة لكل تشخيص من البطاقات الاثنتين والعشرين.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:28px 0 4px;">الخوارزمية (0) — بوابة الفرز الأولى الشاملة</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  S0["ألم/شكوى عجانية-شرجية<br/>أي مريض، أي عرض"] --> S1{"تاريخ إدخال جسم غريب<br/>أو رضّ مباشر حديث؟"}
+  S1 -->|نعم| S1b{"علامات انثقاب<br/>(هواء حر، تيبّس بطني)؟"}
+  S1b -->|نعم| T0["<b>انثقاب مستقيمي/قولوني</b><br/>⚠ جراحة إسعافية فورية"]
+  S1b -->|لا| T0b["<b>جسم غريب غير منثقب</b><br/>⚑ إخراج تحت تخدير مناسب"]
+
+  S1 -->|لا| S2{"حمى أو قشعريرة<br/>حالياً أو خلال 24 ساعة؟"}
+  S2 -->|نعم| ALGOA["⟶ تابع في الخوارزمية (A)"]
+  S2 -->|لا، لكن<br/>نمط متكرر عبر أشهر/سنوات<br/>أو إفراز مزمن| ALGOC["⟶ تابع في الخوارزمية (C)<br/>المزمن/المتكرر"]
+  S2 -->|لا، ألم حاد<br/>حديث <4 أسابيع| ALGOB["⟶ تابع في الخوارزمية (B)"]
+
+  style T0 fill:#a13333,color:#fff,stroke:#7a2424
+</pre>
+    </div>
+    <p class="algo-caption">الجسم الغريب والرضّ المباشر يُفحصان أولاً لاحتمال الانثقاب قبل أي مسار تشخيصي آخر.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الخوارزمية (A) — ألم عجاني-شرجي مع حمى أو قشعريرة</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  A0["قادم من الخوارزمية (0)<br/>حمى/قشعريرة = نعم"] --> A1{"ألم شديد جداً غير متناسب<br/>+ وذمة تتجاوز الاحمرار<br/>+ تدهور سريع (ساعات)؟"}
+  A1 -->|نعم| D1["<b>الغرغرينا الفورنييرية</b><br/>⚠⚠ تنضير جراحي فوري<br/>لا تنتظر فرقعة أو فقاعات"]
+
+  A1 -->|لا| A2{"كتلة ملاصقة لفتحة<br/>الشرج مباشرة + احمرار؟"}
+  A2 -->|نعم| D2["<b>خراج حول الشرج السطحي</b><br/>⚑ شق وتصريف فوري"]
+
+  A2 -->|لا| A3{"كتلة جانبية أعمق<br/>+ حمى أبرز؟"}
+  A3 -->|نعم، جانب واحد| D3["<b>الخراج الحُقّي المستقيمي</b><br/>⚑ تصريف تحت تخدير"]
+  A3 -->|نعم، كلا الجانبين<br/>أو خلفي محيطي| D4["<b>خراج حدوة الحصان</b><br/>⚑ تقنية هانلي المعدَّلة"]
+
+  A3 -->|لا| A4{"ألم عميق + حمى بارزة<br/>+ فحص خارجي طبيعي تماماً؟"}
+  A4 -->|نعم| D5["<b>خراج بين العضلتين العاصرتين<br/>أو فوق الرافعة</b><br/>⚠ MRI/CT حوضي ضروري<br/>لا يُكتشَف خارجياً"]
+
+  A4 -->|لا| A5{"كتلة في الخط الناصف<br/>فوق الشرج بسنتيمترات<br/>+ جيوب جلدية؟"}
+  A5 -->|نعم| D6["<b>الخراج العصعصي الجيبي الحاد</b><br/>⚑ تصريف (ليس غدي المنشأ)"]
+
+  A5 -->|لا| A6{"داء كرون معروف<br/>+ نواسير متعددة معقدة<br/>+ تدهور حاد؟"}
+  A6 -->|نعم| D7["<b>نوبة حادة لكرون حول الشرج</b><br/>⚑ Seton تصريفي + بيولوجيات<br/>لا استئصال جذري مبكر"]
+
+  A6 -->|لا| A7{"حويصلات/تقرحات مؤلمة<br/>جداً + زحير شديد؟"}
+  A7 -->|نعم| D8["<b>التهاب المستقيم الهربسي</b><br/>⚑ أسيكلوفير مبكر"]
+
+  A7 -->|لا| D9["إعادة تقييم شاملة<br/>+ CT/MRI حوضي"]
+
+  style D1 fill:#a13333,color:#fff,stroke:#7a2424
+  style D5 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style D2 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style D3 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style D4 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+  style D6 fill:#2b6cb0,color:#fff,stroke:#1e4f85
+</pre>
+    </div>
+    <p class="algo-caption">العقدة الحمراء = إسعاف فوري لا يحتمل التأخير؛ العقد الزرقاء = تصريف عاجل خلال ساعات بعد تحضير مناسب.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الخوارزمية (B) — ألم عجاني-شرجي حاد بدون حمى</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  B0["قادم من الخوارزمية (0)<br/>حمى = لا، ألم حاد <4 أسابيع"] --> B1{"كتلة زرقاء-أرجوانية<br/>مؤلمة عند حافة الشرج<br/>+ ألم مستمر؟"}
+  B1 -->|نعم| D10["<b>الباسور الخارجي المخثر</b><br/>⚑ استئصال إن <48-72س<br/>وإلا علاج محافظ"]
+
+  B1 -->|لا| B2{"كتلة كبيرة هابطة<br/>غير قابلة للرد + طيات<br/>مخاطية حلقية دائرية؟"}
+  B2 -->|نعم| D11["<b>الهبوط المستقيمي المختنق</b><br/>⚠ قيّم الحيوية النسيجية<br/>رد أو استئصال إسعافي"]
+
+  B2 -->|لا، طيات<br/>شعاعية طولية| D12["<b>بواسير داخلية هابطة مختنقة</b><br/>⚠ استئصال إسعافي عند النخر"]
+
+  B2 -->|لا| B3{"ألم أثناء/بعد التبرز<br/>+ تمزق خطي مرئي<br/>+ نزف خفيف؟"}
+  B3 -->|نعم، حاد<br/><6-8 أسابيع| D13["<b>شق شرجي حاد</b><br/>⚑ ملينات + مرهم موضعي"]
+  B3 -->|نعم، مزمن<br/>+ ثؤلول حارس + حليمة| D14["<b>شق شرجي مزمن</b><br/>⚑ LIS أو بوتوكس"]
+
+  B3 -->|لا| B4{"آفات متعددة<br/>شكل 'القرنبيط'؟"}
+  B4 -->|نعم| D15["<b>الثآليل الشرجية (Condyloma)</b><br/>⚑ تنظير شرجي لنفي امتداد داخلي"]
+
+  B4 -->|لا| B5{"خروج براز/غازات<br/>من المهبل؟"}
+  B5 -->|نعم| D16["<b>الناسور المستقيمي المهبلي</b><br/>⚑ حدِّد السبب قبل التخطيط الجراحي"]
+
+  B5 -->|لا| B6{"آفة/قرحة لا تلتئم<br/>كالمتوقع لبواسير أو شق؟"}
+  B6 -->|نعم| D17["<b>اشتباه سرطان الشرج</b><br/>⚠ خزعة إلزامية — عتبة منخفضة"]
+
+  B6 -->|لا| B7{"نوبات ألم شرجي<br/>ثوانٍ قصيرة جداً؟"}
+  B7 -->|نعم| D18["<b>الألم الشرجي الخاطف</b><br/>(تشخيص استبعادي)"]
+
+  B7 -->|لا، ألم مبهم<br/>>20-30 دقيقة<br/>يزداد بالجلوس| D19["<b>متلازمة العضلة الرافعة</b><br/>⚑ Biofeedback"]
+
+  B7 -->|لا| D20["إعادة تقييم شاملة<br/>+ تنظير شرجي/سيني"]
+
+  style D11 fill:#a13333,color:#fff,stroke:#7a2424
+  style D12 fill:#a13333,color:#fff,stroke:#7a2424
+  style D17 fill:#a13333,color:#fff,stroke:#7a2424
+  style D18 fill:#2c6b3f,color:#fff,stroke:#1e4a2b
+  style D19 fill:#2c6b3f,color:#fff,stroke:#1e4a2b
+</pre>
+    </div>
+    <p class="algo-caption">لاحظ أن أي "آفة لا تلتئم كالمتوقع" (العقدة B6) هي بوابة فرز إلزامية نحو الخزعة — تُطبَّق قبل الاستقرار على أي تشخيص حميد نهائي.</p>
+
+    <h3 style="font-family:'Almarai',sans-serif;color:var(--teal-2);font-size:17px;margin:34px 0 4px;">الخوارزمية (C) — الحالات المزمنة والمتكررة</h3>
+    <div class="algo-wrap">
+<pre class="mermaid">
+graph TD
+  G0["قادم من الخوارزمية (0)<br/>نمط متكرر عبر أشهر/سنوات<br/>أو إفراز مزمن"] --> G1{"فتحة جلدية مع إفراز<br/>متقطع + تاريخ خراج<br/>سابق موثق؟"}
+  G1 -->|نعم| G2{"فتحات متعددة<br/>غير نمطية التوزع<br/>+ أعراض معوية؟"}
+  G2 -->|نعم| G3["<b>اشتباه كرون حول الشرج</b><br/>⚑ تنظير قولون + تصوير معوي<br/>قبل أي جراحة موسّعة"]
+  G2 -->|لا، مسار واحد<br/>يتبع Goodsall تقريباً| G4["<b>الناسور الشرجي البسيط</b><br/>⚑ Parks classification<br/>⚑ Fistulotomy إن بسيط"]
+
+  G1 -->|لا| G5{"خراجات متكررة<br/>+ إصابة مناطق أخرى<br/>(إبطين، فخذ)؟"}
+  G5 -->|نعم| G6["<b>التهاب الغدد العرقية القيحي</b><br/>⚑ تصنيف Hurley<br/>⚑ بيولوجيات أو استئصال واسع"]
+
+  G5 -->|لا| G7{"خراجات متكررة<br/>بالخط الناصف فوق الشرج<br/>+ جيوب جلدية؟"}
+  G7 -->|نعم| G8["<b>الداء العصعصي الجيبي المزمن</b><br/>⚑ استئصال اختياري + إزالة شعر وقائية"]
+
+  G7 -->|لا| G9{"نزف مستقيمي مزمن<br/>+ زحير + إجهاد تغوطي<br/>+ مريض شاب نسبياً؟"}
+  G9 -->|نعم| G10["<b>متلازمة القرحة المستقيمية المنفردة</b><br/>⚠ خزعة إلزامية لنفي خباثة<br/>⚑ علاج وظيفي (Biofeedback)"]
+
+  G9 -->|لا| G11{"إفرازات مخاطية-دموية<br/>مستمرة + نشاط جنسي<br/>شرجي عالي الخطورة؟"}
+  G11 -->|نعم| G12["<b>اشتباه LGV Proctitis</b><br/>⚠ PCR نوعي قبل افتراض كرون<br/>⚑ دوكسيسيكلين 3 أسابيع"]
+
+  G11 -->|لا| G13["إعادة تقييم شاملة<br/>+ تنظير + خزعة"]
+
+  style G3 fill:#fbeadb,stroke:#a15a12
+  style G10 fill:#fbeadb,stroke:#a15a12
+  style G12 fill:#fbeadb,stroke:#a15a12
+  style G4 fill:#e6efe6,stroke:#2c6b3f
+</pre>
+    </div>
+    <p class="algo-caption">هذه الخوارزمية للحالات المزمنة أو المتكررة — العقد البرتقالية تعني "استبعد سبباً كامناً أخطر قبل أي علاج موجّه للعرض وحده".</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: CARDS ============ -->
+<section class="block" id="cards">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-badge">05</div>
+      <h2 class="block-title">البطاقات التشخيصية التفصيلية<span class="en">22 Detailed Diagnostic Cards — Surgical &amp; Medical</span></h2>
+    </div>
+    <p class="block-intro">كل بطاقة تغطي الآلية المرضية، نمط العرض السريري، العلامات الحاسمة، المضاعفات، نقطة تفريقية مفتاحية، وملاحظة عملية مرتبطة بأحدث الأدلة العلمية. <b>البطاقات 1-12 أسباب أساسية شائعة؛ 13-17 جراحية إضافية؛ 18-22 باطنية إضافية.</b></p>
+
+    <div class="grid">
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">01 — جراحي</div>
+          <div class="card-title">الخراج حول الشرج (السطحي)<span class="en">Perianal Abscess</span></div>
+        </div>
+        <div class="tier-badge tier-cold">إسعافي مبرد (تصريف عاجل)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>النظرية الغدية الخبيثة (Cryptoglandular theory) هي الأساس المقبول عالمياً لمنشأ أكثر من 90% من الخراجات والنواسير الشرجية: انسداد قناة غدة شرجية صغيرة (تقع طبيعياً في الحيز بين العضلتين العاصرتين الداخلية والخارجية، وتُفرِغ في قاع الخبايا الشرجية بخط الأسنان) بفضلات أو مخاط متصلب يؤدي لركود وتكاثر جرثومي وتكوّن خراج صغير داخل الحيز بين العضلتين العاصرتين — إذا امتد هذا الخراج مباشرة للأسفل نحو الجلد المحيط بفتحة الشرج (المسار الأقصر والأشيع)، يتشكّل الخراج حول الشرج السطحي، وهو أشيع أنواع الخراجات الشرجية على الإطلاق (40-50% من الحالات).</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم موضعي متصاعد شديد قرب فتحة الشرج مباشرة (لا داخل الحوض العميق)، يزداد بالجلوس والتغوط، على مدى ساعات إلى أيام قليلة، مع انتفاخ واحمرار موضعي واضح للعين المجردة — من أسهل الخراجات الشرجية تشخيصاً بالفحص البصري المباشر.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتلة مؤلمة متوهجة، محمرّة، دافئة، قد تكون متموّجة (Fluctuant) عند النضج الكافي، ملاصقة مباشرة لفتحة الشرج.</li>
+              <li>حمى خفيفة أو غائبة (الخراج السطحي المحدود غالباً لا يسبب استجابة جهازية كبيرة خلافاً للأنواع العميقة).</li>
+              <li>صعوبة أو امتناع عن الجلوس المباشر بسبب الألم.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>تطور لناسور شرجي مزمن (Fistula-in-ano) في 30-50% من الحالات بعد التصريف — سواء أُهمل العلاج أو حتى بعد تصريف صحيح، لأن المسار الغدي الأصلي قد يبقى مفتوحاً.</li>
+              <li>امتداد وانتشار لأنواع أعمق (حُقّي مستقيمي، حدوة حصان) إذا لم يُصرَّف بسرعة كافية.</li>
+              <li>تندّب وتشوّه موضعي إذا تُرك دون تصريف كافٍ.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يُشخَّص بصرياً مباشرة دون الحاجة لتصوير في الحالات النموذجية السطحية — كتلة مؤلمة محمرّة ملاصقة لفتحة الشرج مباشرة تختلف عن الخراج الحُقّي المستقيمي الأعمق الذي يُعطي كتلة أبعد عن الفتحة وأقل وضوحاً بصرياً.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>التصريف الجراحي الفوري (شق وتصريف بسيط، غالباً تحت تخدير موضعي في العيادة أو الطوارئ) هو العلاج الوحيد الفعّال — المضادات الحيوية وحدها غير كافية أبداً لعلاج خراج ناضج، وتأخير التصريف انتظاراً لـ"نضج" إضافي أو استجابة للمضادات يزيد خطر الامتداد والمضاعفات دون فائدة تُذكر.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for the Management of Anorectal Abscess, Fistula-in-Ano, and Rectovaginal Fistula, Dis Colon Rectum 2022.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">02 — جراحي</div>
+          <div class="card-title">الخراج الحُقّي المستقيمي<span class="en">Ischiorectal Abscess</span></div>
+        </div>
+        <div class="tier-badge tier-cold">إسعافي مبرد (تصريف عاجل)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>امتداد الخراج الغدي الأصلي بشكل جانبي عبر العضلة العاصرة الخارجية نحو الحيز الحُقّي المستقيمي الأوسع والأعمق (مساحة دهنية كبيرة بين العضلة الرافعة الشرجية والحدبة الوركية) بدل الامتداد المباشر للأسفل — هذا الحيز الكبير يسمح للخراج بالتوسّع لحجم أكبر بكثير قبل أن يصبح مؤلماً أو ظاهراً بما يكفي ليُلاحَظ، مما يُفسّر غالباً حجمه الأكبر وشدته الأعلى عند التشخيص مقارنة بالخراج السطحي.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم أعمق وأوسع انتشاراً في الأرداف أو جانب الشرج، مع حمى أكثر وضوحاً من النوع السطحي (بسبب حجم الخراج الأكبر عادة)، وانتفاخ قد يكون أقل وضوحاً بصرياً في البداية لعمق موقعه نسبياً.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>انتفاخ واحمرار جانبي للشرج، أبعد قليلاً عن فتحة الشرج المباشرة من النوع السطحي.</li>
+              <li>حمى وتوعّك عام أكثر بروزاً.</li>
+              <li>إيلام عميق بالفحص المستقيمي الرقمي على الجانب المصاب.</li>
+              <li>التصوير المقطعي أو الرنين المغناطيسي مفيد عند الشك بامتداد أعمق أو عند صعوبة الفحص السريري (ألم شديد يمنع فحصاً كافياً).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>امتداد للجانب المقابل عبر الحيز العميق خلف الشرج مكوّناً خراج حدوة الحصان (انظر البطاقة المستقلة).</li>
+              <li>ناسور معقد لاحق (عابر للعضلة العاصرة بدرجة أعلى من النوع السطحي، يستدعي جراحة أدق لاحقاً).</li>
+              <li>انتشار إنتاني أوسع إذا أُهمل التصريف.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الحجم الأكبر والحمى الأبرز مقارنة بالخراج السطحي يعكسان الحيز التشريحي الأوسع المتاح للتوسّع قبل الظهور السريري — فحص تحت التخدير (EUA) أحياناً ضروري عند الشك بامتداد لا يظهر كاملاً بالفحص اليقظ بسبب الألم.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>التصريف الجراحي يتطلب غالباً تخديراً عاماً أو ناحياً (لا موضعياً فقط كما في الخراج السطحي البسيط) نظراً لعمق واتساع الخراج؛ يجب فحص الجانب المقابل بعناية فائقة أثناء التخدير لنفي امتداد حدوة حصان خفي غير ظاهر بالفحص اليقظ وحده.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Anorectal Abscess and Fistula-in-Ano, Dis Colon Rectum 2022.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">03 — جراحي</div>
+          <div class="card-title">الخراج بين العضلتين العاصرتين وفوق الرافعة<span class="en">Intersphincteric &amp; Supralevator Abscess</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار نسبياً — يُفوَّت بسهولة شديدة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>بدل الامتداد الخارجي (للأسفل أو للجانب)، قد يمتد الخراج الغدي <b>للأعلى</b> ضمن الحيز بين العضلتين العاصرتين نفسه دون اختراق خارجي أبداً (الخراج بين العضلتين العاصرتين)، أو يتجاوز ذلك ليخترق العضلة الرافعة الشرجية صاعداً نحو الحوض فوق مستواها (الخراج فوق الرافعة — الأخطر والأندر، وقد ينشأ أيضاً كامتداد علوي لالتهاب حوضي أو زائدي أو رتجي بآلية مختلفة تماماً لا غدية). كلا النوعين لا يُنتج أي علامة خارجية ظاهرة على الجلد المحيط بالشرج إطلاقاً — <u>الخراج بأكمله داخلي عميق</u>، مما يجعله من أكثر الخراجات الشرجية صعوبة في التشخيص وتأخراً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم مستقيمي أو حوضي عميق مبهم (لا موضع شرجي سطحي واضح)، مع حمى بارزة وتوعّك جهازي، <u>دون أي كتلة أو احمرار خارجي مرئي</u> — فحص الشرج الخارجي يبدو طبيعياً تماماً، مما يُضلِّل الفاحص غير المنتبه لهذا الاحتمال.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>ألم عميق عند الفحص المستقيمي الرقمي (كتلة مؤلمة محسوسة داخلياً عبر جدار المستقيم، لا خارجياً على الجلد).</li>
+              <li>احتباس بولي أحياناً من الضغط على المثانة/الإحليل في الخراج فوق الرافعة الكبير.</li>
+              <li>حمى عالية وتوعّك جهازي واضح نسبياً للحجم الظاهري الصغير أو المعدوم خارجياً.</li>
+              <li>التصوير المقطعي أو الرنين المغناطيسي الحوضي <u>ضروري</u> للتشخيص — لا يُكتشَف بالفحص الخارجي وحده أبداً.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>تأخر تشخيصي شديد (الأشيع بين كل أنواع الخراج الشرجي) بسبب غياب العلامات الخارجية — يرفع خطر الانتشار الإنتاني الحوضي الواسع.</li>
+              <li>الخراج فوق الرافعة قد يمتد للحوض بأكمله مسبباً صورة إنتانية حوضية شديدة تحاكي مصادر أخرى (نسائية، بولية) تماماً.</li>
+              <li>تدبير جراحي خاطئ (شق جلدي خارجي دون تحديد المصدر الحقيقي) قد يفشل تماماً أو يُنشئ ناسوراً معقداً جديداً.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> ألم شرجي/مستقيمي عميق مع حمى وتوعّك جهازي بارزين <u>مع فحص خارجي طبيعي تماماً</u> يجب أن يثير الشك الفوري بهذا النوع العميق من الخراج — الفحص المستقيمي الرقمي بحثاً عن كتلة مؤلمة داخلية، والتصوير المقطعي/الرنين عند استمرار الشك، ضروريان لتجنّب تأخير خطير.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>التصريف الصحيح يعتمد كلياً على الموقع الدقيق: الخراج بين العضلتين العاصرتين يُصرَّف عبر شق داخلي من تجويف المستقيم نفسه (لا شق جلدي خارجي)؛ الخراج فوق الرافعة يستدعي تحديد مصدره أولاً (غدي صاعد مقابل حوضي نازل) إذ يختلف التدبير جذرياً — هذا يستلزم غالباً فحصاً تحت التخدير مع تصوير مسبق لتوجيه الشق الصحيح.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines, Dis Colon Rectum 2022; Whiteford, Perianal Abscess/Fistula Disease, Clin Colon Rectal Surg.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">04 — جراحي</div>
+          <div class="card-title">خراج حدوة الحصان<span class="en">Horseshoe Abscess</span></div>
+        </div>
+        <div class="tier-badge tier-cold">إسعافي مبرد — يستلزم تقنية جراحية خاصة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>امتداد خراج غدي أصلي (غالباً ناشئ من الخبايا الشرجية الخلفية) عبر الحيز العميق خلف الشرج (Deep postanal space) ليصل الجانب المقابل، مُشكِّلاً خراجاً واحداً متصلاً يحيط بقناة الشرج من الخلف على شكل حدوة حصان (يمتد عادة للحيزين الحُقّيين المستقيميين كليهما) — هذا الاتصال العميق الخلفي الموحّد هو ما يجعل هذا النوع معقداً جراحياً بشكل خاص، إذ لا يكفي تصريف جانب واحد وحده.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم ثنائي الجانب أو منتشر حول كامل محيط الشرج الخلفي، مع حمى وتوعّك جهازي ملحوظين — الصورة السريرية أشد عادة من الخراج أحادي الجانب البسيط بسبب حجمه الإجمالي الأكبر.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>انتفاخ واحمرار قد يظهر على كلا الجانبين أو مركزياً خلف الشرج.</li>
+              <li>إيلام عميق خلفي بالفحص المستقيمي الرقمي يمتد لكلا الجانبين.</li>
+              <li>حمى أعلى وتوعّك أشد نسبياً من الأنواع الأبسط.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>ناسور حدوة حصان معقد لاحق — من أصعب أنواع النواسير علاجاً، يستدعي خبرة جراحية متخصصة ومتابعة مطوّلة أحياناً عبر عدة عمليات.</li>
+              <li>تصريف غير كافٍ (جانب واحد فقط) يؤدي لفشل علاجي واستمرار الإنتان.</li>
+              <li>خطورة أذية العضلة العاصرة ومن ثم السلس اللاحق إذا لم تُتبَع تقنية جراحية دقيقة محافظة على الوظيفة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الامتداد الثنائي الجانب أو المحيطي الخلفي يميّزه عن الخراجات أحادية الجانب البسيطة — يجب دوماً فحص الجانب المقابل بعناية (غالباً تحت تخدير) عند أي خراج حُقّي مستقيمي لنفي امتداد حدوة حصان خفي.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>التقنية الجراحية المعيارية (شق هانلي المعدَّل - Modified Hanley procedure) تتضمن فتح الحيز العميق خلف الشرج مركزياً مع تصريف مضاد الفتحة (Counter-incisions) على كلا الجانبين، مع إبقاء جسور جلدية كافية بين الفتحات لتسريع الالتئام — محاولة تصريف جانب واحد فقط دون معالجة الاتصال المركزي الخلفي تفشل بشكل شبه مؤكد.</p>
+          <p class="citation">المصدر: Hanley, Horseshoe Abscess Fistula — Technique, Dis Colon Rectum (مرجع كلاسيكي)؛ ASCRS Guidelines 2022.</p>
+        </div>
+      </div>
+    </div>
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">05 — جراحي</div>
+          <div class="card-title">الناسور الشرجي<span class="en">Anal Fistula (Fistula-in-Ano)</span></div>
+        </div>
+        <div class="tier-badge tier-cold">غير إسعافي — جراحة اختيارية</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>استمرار مسار وبائي مزمن بعد تصريف خراج غدي (أو أحياناً نشوؤه مباشرة دون خراج سابق ظاهر) — قناة مُبطَّنة بنسيج حبيبي مزمن تصل بين الخبية الشرجية الأصلية داخلياً وفتحة جلدية خارجية؛ يُصنَّف حسب تصنيف Parks الكلاسيكي إلى أربعة أنواع رئيسية حسب علاقته بالعضلتين العاصرتين: بين العضلتين العاصرتين (الأشيع، 45%)، عابر للعضلة العاصرة (30%)، فوق العضلة العاصرة (20%، الأندر لكن الأعقد)، وخارج العضلة العاصرة (5%، غالباً من سبب غير غدي كداء كرون أو رضّ أو خباثة).</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>إفرازات قيحية أو مصلية متقطعة أو مستمرة من فتحة جلدية قرب الشرج، مع تاريخ خراج شرجي سابق موثق (تصريف تلقائي أو جراحي)، وأحياناً ألم خفيف متقطع يتزامن مع انسداد مؤقت للمسار وتراكم الإفراز قبل تصريفه الذاتي.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>فتحة خارجية صغيرة واضحة مع إفراز متقطع — قد تُغلق مؤقتاً مسببة ألماً متصاعداً قبل انفتاحها الذاتي مجدداً (دورة خراج-تصريف متكررة).</li>
+              <li>قاعدة Goodsall الكلاسيكية: فتحة خارجية أمامية (لخط عرضي وهمي عبر الشرج) غالباً تتصل بمسار مستقيم شعاعي؛ فتحة خلفية غالباً تتصل بمسار منحنٍ يتجه نحو خط منتصف الخلف (قاعدة تقريبية مفيدة سريرياً لكنها ليست مطلقة الدقة).</li>
+              <li>الرنين المغناطيسي الحوضي هو التصوير الأدق لتحديد المسار الكامل والعلاقة بالعضلات قبل التخطيط الجراحي، خصوصاً بالنواسير المعقدة أو المتكررة.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نوبات خراج متكررة إذا لم يُعالَج المسار نفسه.</li>
+              <li>سلس برازي ثانوي إذا تضررت العضلة العاصرة أثناء الجراحة (خطورة متناسبة مع كمية العضلة المقطوعة) — توازن دقيق بين استئصال كامل المسار ومنع الانتكاس من جهة، وحفظ الوظيفة من جهة أخرى.</li>
+              <li>تحوّل خبيث نادر جداً في نواسير مزمنة مهملة جداً طويلة الأمد (ناسور Marjolin المستقيمي).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب دوماً البحث عن سبب كامن غير غدي (داء كرون، سل، خباثة، رضّ) عند ناسور بفتحة خارجية غير نمطية (بعيدة، متعددة، أو بمسار لا يتبع قاعدة Goodsall) أو عند فشل متكرر للعلاج الجراحي القياسي.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>النواسير البسيطة (تحت الجلد أو بين العضلتين العاصرتين السفلية، <30% من العضلة العاصرة) تُعالَج بشق الناسور المباشر (Fistulotomy) بأمان نسبي؛ النواسير المعقدة (عابرة عالية، فوق/خارج العاصرة، أو عند خطر سلس مسبق) تستلزم تقنيات حافظة للعضلة (رباط الخيط التصريفي Seton، سدادة الناسور، تقدم السديلة المستقيمية LIFT procedure) — اختيار التقنية الخاطئة لنوع الناسور الخاطئ هو السبب الرئيسي لفشل العلاج أو السلس اللاحق.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Fistula-in-Ano, Dis Colon Rectum 2022.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">06 — جراحي</div>
+          <div class="card-title">الشق الشرجي الحاد<span class="en">Acute Anal Fissure</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — علاج طبي أولاً</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>تمزق خطي سطحي في المخاطية الشرجية (غالباً الخط الناصف الخلفي — موقع أقل تروية دموية تشريحياً نظراً لنمط توزع الأوعية المستقيمية) ناتج عادة عن تبرز صلب متصلب (إمساك) أو إسهال متكرر شديد — الألم الحاد عند التبرز يُحرِّض تشنجاً انعكاسياً وقائياً للعضلة العاصرة الداخلية (لا إرادية، لا يستطيع المريض التحكم بها)، وهذا التشنج نفسه يزيد الضغط داخل القناة الشرجية فيُقلِّل التروية الدموية للمخاطية أكثر (نقص تروية ثانوي)، مانعاً الشفاء الطبيعي ومُطيلاً الألم في حلقة مفرغة ميكانيكية-نقص ترووية ذاتية التعزيز.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم حارق شديد جداً أثناء التبرز وبعده (يستمر دقائق إلى ساعات بعد انتهاء التبرز نفسه — خلافاً للألم اللحظي العابر)، مع نزف أحمر فاتح خفيف أحياناً على سطح البراز أو ورق التواليت.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تمزق خطي سطحي مرئي مباشرة عند فصل الأليتين برفق (غالباً خلفي الموقع) — التشخيص بصري بحت في الحالات النموذجية.</li>
+              <li>تشنج عضلي عاصر واضح يمنع أحياناً إجراء فحص مستقيمي رقمي كامل دون تخدير موضعي مسبق.</li>
+              <li>خوف شديد من التبرز (تجنّب إرادي) يُفاقم الإمساك الأساسي أكثر — حلقة سلوكية مفرغة إضافية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>تحوّل لشق مزمن (استمرار >6-8 أسابيع رغم العلاج المحافظ) — انظر البطاقة المستقلة.</li>
+              <li>إمساك مزمن مُفاقَم من التجنّب السلوكي للتبرز بسبب الألم.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> ألم "بعد" التبرز (يستمر دقائق لساعات) يميّزه عن ألم البواسير الخثارية (ثابت مستمر غير مرتبط بالضرورة بالتبرز) — موقع الشق النموذجي خلفي الخط الناصف؛ شق بموقع غير نمطي (جانبي، أمامي عند الرجال) يستوجب البحث عن سبب كامن (كرون، سل، خباثة، HIV).</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>العلاج الأولي محافظ تماماً (أساس الحلقة المفرغة هو التشنج العضلي): ملينات برازية + حمامات دافئة مقعدية + مرهم موضعي مرخٍ للعضلة العاصرة الداخلية (نيتروغليسرين أو نيفيديبين موضعي) يكسر حلقة التشنج-نقص التروية في الغالبية العظمى من الحالات الحادة دون جراحة إطلاقاً.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Management of Anal Fissures, Dis Colon Rectum 2017 (مع تحديثات حديثة متسقة).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">07 — جراحي</div>
+          <div class="card-title">الشق الشرجي المزمن<span class="en">Chronic Anal Fissure</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — تقييم جراحي اختياري</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>استمرار حلقة التشنج-نقص التروية الموصوفة أعلاه دون كسر لأكثر من 6-8 أسابيع يؤدي لتغيّرات نسيجية مزمنة مميزة: حافتا الشق تتليّفان وترتفعان (بدل الحواف الحادة الطازجة بالشق الحاد)، مع ظهور علامة جلدية خارجية زائدة (Sentinel tag — "ثؤلول حارس") عند الطرف السفلي، وأحياناً حليمة شرجية ضخامية (Hypertrophied anal papilla) عند الطرف العلوي الداخلي — هذا التليّف المزمن يجعل الشفاء التلقائي أو حتى بالعلاج الطبي المكثف أقل احتمالاً بكثير من الشق الحاد الطازج.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>نفس نمط الألم المرتبط بالتبرز، لكن مستمر ومتكرر عبر أسابيع إلى أشهر رغم محاولات علاجية محافظة سابقة، مع تطور العلامات الجلدية المميزة (الثؤلول الحارس) الملحوظة بصرياً.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حواف شق متليّفة مرتفعة، ثؤلول حارس خارجي، حليمة شرجية ضخامية داخلية — ثالوث التغيرات المزمنة الكلاسيكي.</li>
+              <li>تشنج عضلي عاصر شديد ومستمر، أحياناً يُقاس موضوعياً بقياس الضغط الشرجي (Anal manometry) في الحالات المعقدة.</li>
+              <li>فشل موثق لعلاج محافظ كافٍ ومناسب سابق (6-8 أسابيع على الأقل من ملينات + مرهم موضعي).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>ألم مزمن مستمر يؤثر بشدة على جودة الحياة إذا تُرك دون علاج نهائي.</li>
+              <li>سلس غازي أو برازي خفيف بعد الجراحة (استئصال العضلة العاصرة الداخلية الجزئي الجانبي) — خطورة حقيقية يجب مناقشتها مسبقاً مع المريض، أعلى عند النساء متعددات الولادات.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> وجود الثالوث المزمن (ثؤلول حارس + حليمة ضخامية + حواف متليّفة) يميّزه بصرياً بوضوح عن الشق الحاد الطازج، ويحدد فشل العلاج المحافظ المتوقَّع، موجّهاً نحو التدخل الجراحي الاختياري.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>استئصال العضلة العاصرة الداخلية الجانبي الجزئي (Lateral Internal Sphincterotomy — LIS) هو المعيار الذهبي الجراحي بمعدل شفاء يتجاوز 90%، لكن يجب موازنته دوماً مع خطر السلس الطفيف المحتمل (أعلى عند النساء، خصوصاً متعددات الولادات أو بتاريخ إصابة عاصرة سابقة) — حقن توكسين البوتولينوم الموضعي بديل أقل توغّلاً بمعدل نجاح أقل نسبياً لكن بلا خطر سلس دائم، خيار جيد للحالات عالية الخطورة لسلس.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Anal Fissures, Dis Colon Rectum 2017.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">08 — جراحي</div>
+          <div class="card-title">البواسير الخارجية المخثرة<span class="en">Thrombosed External Hemorrhoid</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — غالباً علاج محافظ</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>الأوردة الباسورية الخارجية (مغطاة بظهارة حرشفية حساسة للألم، خلافاً للداخلية المغطاة بظهارة عمودية غير حساسة) تتجلّط فجأة (غالباً بعد إجهاد تبرزي، رفع ثقيل، أو حمل) مُشكِّلة خثرة داخل الوريد مع تمدد مفاجئ مؤلم جداً للجلد المغطّي الحساس — الألم الشديد الفوري ينتج مباشرة من هذا التمدد الجلدي الحاد، لا من التهاب حقيقي.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم حاد شديد مستمر (لا مرتبط بالضرورة بالتبرز كالشق الشرجي) مع كتلة زرقاء-أرجوانية مؤلمة جداً عند لمسها تظهر فجأة عند حافة فتحة الشرج الخارجية — الذروة الألمية خلال أول 48-72 ساعة ثم تبدأ بالتراجع التلقائي.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتلة مجسوسة مرئية مزرقّة-أرجوانية مميزة مباشرة تحت الجلد المحيط بالشرج.</li>
+              <li>ألم يتناسب تماماً مع شد الجلد فوق الخثرة — يخف تدريجياً مع بدء امتصاص الخثرة بعد الذروة.</li>
+              <li>نزف محتمل إذا تآكل الجلد المتمدد فوق الخثرة وانفتح تلقائياً.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نخر جلدي موضعي وانفتاح تلقائي للخثرة مع نزف إذا تُرك التوتر الجلدي الشديد دون تخفيف.</li>
+              <li>علامة جلدية متبقية دائمة (Skin tag) بعد الشفاء في نسبة من الحالات — حميدة تماماً لكن قد تُزعج المريض تجميلياً أو نظافياً.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الكتلة الزرقاء-الأرجوانية المميزة بصرياً عند حافة الشرج مع ألم مستمر غير مرتبط بالضرورة بالتبرز يميّزها بوضوح عن الشق الشرجي (ألم مرتبط بالتبرز بلا كتلة مرئية) والخراج (احمرار/دفء مع حمى محتملة بلا لون مزرقّ مميز).</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>الاستئصال الجراحي البسيط للخثرة تحت تخدير موضعي (لا مجرد شق وتفريغ الخثرة فقط، الذي يحمل خطورة انتكاس أعلى) يُقدِّم تخفيفاً فورياً دراماتيكياً للألم <u>إذا أُجري خلال أول 48-72 ساعة</u> من بدء الأعراض (ذروة الألم)؛ بعد هذه النافذة الزمنية، الألم يبدأ بالتراجع التلقائي مع امتصاص الخثرة، فالعلاج المحافظ (حمامات دافئة، مسكنات، كريمات موضعية) يصبح الخيار الأنسب غالباً بدل التدخل الجراحي المتأخر.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Management of Hemorrhoids, Dis Colon Rectum 2018.</p>
+        </div>
+      </div>
+    </div>
+    <!-- 9 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">09 — جراحي</div>
+          <div class="card-title">البواسير الداخلية الهابطة المختنقة<span class="en">Prolapsed &amp; Strangulated Internal Hemorrhoids</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار (الدرجة الرابعة المختنقة)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>البواسير الداخلية (تحت مخاطية، أعلى خط الأسنان، غير حساسة للألم طبيعياً) تهبط تدريجياً مع تقدم الدرجات (I: بلا هبوط ظاهر، II: هبوط يرتد تلقائياً، III: هبوط يحتاج رداً يدوياً، IV: هبوط دائم غير قابل للرد) — عند الدرجة الرابعة، إذا انحصرت الأنسجة الهابطة خارج العضلة العاصرة المتشنجة دون القدرة على العودة، ينقطع العود الوريدي أولاً (وذمة وتضخم متزايد) ثم التروية الشريانية نفسها عند استمرار الانحصار، مؤدياً لاحتشاء ونخر نسيجي حقيقي للأنسجة الهابطة المختنقة.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم حاد شديد مفاجئ (خلافاً للطبيعة غير المؤلمة المعتادة للبواسير الداخلية غير المختنقة) مع كتلة هابطة كبيرة غير قابلة للرد خارج فتحة الشرج، عند مريض بتاريخ بواسير معروف أو إجهاد تبرزي/ولادة حديثة شديدة.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتلة هابطة كبيرة، متوذمة، قد تتحول للون الأرجواني الداكن أو الأسود مع تقدم النخر.</li>
+              <li>نزف محتمل من الأنسجة المتموّتة السطحية.</li>
+              <li>ألم شديد متصاعد (الأنسجة المختنقة تصبح حساسة للألم بمجرد تعرضها الخارجي لجلد حساس محيط، رغم عدم حساسية مخاطيتها الأصلية).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نخر وغرغرينا كاملة للأنسجة الهابطة إذا لم يُرَدَّ أو يُستأصَل بسرعة.</li>
+              <li>إنتان موضعي ثم جهازي من الأنسجة المتموّتة إذا أُهملت.</li>
+              <li>نزف غزير من سطح نخري متآكل.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الألم الشديد المفاجئ عند مريض بواسير معروف يختلف عن النمط المعتاد غير المؤلم للبواسير الداخلية البسيطة — ظهور الألم الحاد مع الهبوط هو بالضبط علامة الاختناق التي تحوّل الحالة من مزعجة مزمنة إلى إسعافية حقيقية.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>الاستئصال الباسوري الإسعافي (Emergency hemorrhoidectomy) أصبح يُفضَّل حديثاً على محاولة الرد اليدوي المتكرر (غير المحتمل النجاح مع نخر متقدم، ومؤلم جداً للمريض) عند الدرجة الرابعة المختنقة الحقيقية مع علامات نخر — يُجرى خلال ساعات من التشخيص، بمعدلات مضاعفات مقبولة في مراكز ذات خبرة، خلافاً للعقيدة القديمة بتجنّب الجراحة الإسعافية على الباسور الحاد.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Management of Hemorrhoids, Dis Colon Rectum 2018.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">10 — جراحي</div>
+          <div class="card-title">الداء العصعصي الجيبي (الخراج الحاد)<span class="en">Acute Pilonidal Abscess/Disease</span></div>
+        </div>
+        <div class="tier-badge tier-cold">إسعافي مبرد (تصريف عاجل)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>خلافاً للخراج الشرجي الغدي المنشأ، الداء العصعصي الجيبي ينشأ من آلية مختلفة تماماً: شعر مقطوع ينغرس داخل الجلد في الأخدود بين الأليتين (منطقة العصعص) بفعل الحركة والاحتكاك المتكرر، محرِّضاً استجابة جسم غريب التهابية مزمنة مع تشكّل جيب أو عدة جيوب جلدية صغيرة (Pits) تحتوي شعراً وأنسجة حبيبية — انسداد هذه الجيوب يسبب تراكماً وتكاثراً جرثومياً وخراجاً حاداً، أشيع عند الرجال الشباب (15-30 سنة) ذوي الشعر الكثيف الداكن والوزن الزائد والجلوس المطوّل (سائقون، عمال مكتبيون).</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم وانتفاخ متصاعد في الأخدود بين الأليتين (أعلى منطقة الشرج بعدة سنتيمترات، لا عند فتحة الشرج نفسها — نقطة تمييز موقعي مهمة)، مع احمرار وتوهج موضعي واضح.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتلة مؤلمة متوهجة في الخط الناصف فوق الشرج بعدة سنتيمترات (لا ملاصقة لفتحة الشرج).</li>
+              <li>جيوب جلدية صغيرة مميزة (Pits) تُرى عادة في الخط الناصف عند الفحص الدقيق، حتى بعد زوال النوبة الحادة.</li>
+              <li>خروج شعر من فتحة الجيب أحياناً عند الضغط اللطيف — علامة شبه تشخيصية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انتكاس متكرر (شائع جداً، يصل حتى 40-50% بعد التصريف البسيط وحده دون علاج نهائي للجيوب).</li>
+              <li>ناسور عصعصي مزمن مع إفراز متقطع مستمر بين النوبات الحادة.</li>
+              <li>نادراً جداً تحوّل خبيث (سرطان حرشفي) في الحالات المزمنة المهملة جداً طويلة الأمد.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الموقع المميز (الخط الناصف فوق الشرج بعدة سنتيمترات، لا ملاصقاً لفتحة الشرج) مع وجود جيوب جلدية مرئية يفرّقه فوراً عن أي خراج شرجي غدي المنشأ — خطأ تشخيصي شائع هو الخلط بينهما رغم القرب التشريحي النسبي.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>التصريف البسيط فقط (دون استئصال الجيوب الأصلية) كافٍ للمرحلة الحادة، لكن معدل الانتكاس المرتفع يستوجب مناقشة خيارات علاجية نهائية لاحقة بعد هدوء الالتهاب الحاد (استئصال كامل مع إغلاق أولي أو بترك الجرح مفتوحاً، أو تقنيات أحدث أقل توغّلاً كإزالة الشعر بالليزر أو حقن الفينول) — إزالة الشعر الدورية من المنطقة (حلاقة أو ليزر) إجراء وقائي بسيط فعّال لتقليل الانتكاس بعد أي علاج.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Pilonidal Disease, Dis Colon Rectum 2019.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">11 — باطني/جراحي</div>
+          <div class="card-title">الثآليل الشرجية التناسلية<span class="en">Anal Condyloma Acuminata</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>عدوى بفيروس الورم الحليمي البشري (HPV، نموذجياً الأنماط منخفضة الخطورة 6 و11 المسؤولة عن أغلب الثآليل الظاهرة، بينما الأنماط عالية الخطورة 16 و18 أقل شيوعاً ظاهرياً لكنها الأخطر لارتباطها بسرطان الشرج) تنتقل جنسياً (جماع شرجي، أو انتقال موضعي من مناطق تناسلية مجاورة مصابة) مسببة تكاثراً ظهارياً حليمياً ثؤلولياً متعدد البؤر حول فتحة الشرج وداخل القناة الشرجية.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>كتل جلدية صغيرة متعددة، ناعمة أو خشنة السطح (شكل "القرنبيط" المميز)، حول فتحة الشرج، قد تكون عديمة الأعراض تماماً أو تسبب حكة وإزعاجاً خفيفاً وأحياناً نزفاً سطحياً بسيطاً عند التبرز أو الاحتكاك.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>آفات متعددة شكل "القرنبيط" المميز، لونها جلدي إلى وردي فاتح.</li>
+              <li>حكة شرجية مزمنة مرافقة شائعة.</li>
+              <li>فحص القناة الشرجية الداخلية (تنظير شرجي) ضروري لنفي امتداد داخلي خفي غير مرئي خارجياً.</li>
+              <li>عوامل خطر: نشاط جنسي شرجي متعدد الشركاء، عدوى HIV مرافقة (ترفع الخطورة والانتشار والمقاومة العلاجية بشكل كبير).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انتشار وتضخم تدريجي إذا أُهملت، خصوصاً عند ضعف المناعة (HIV، كبت مناعي دوائي).</li>
+              <li>تحوّل خبيث نادر لكن موثق نحو سرطان الشرج الحرشفي (خصوصاً مع الأنماط عالية الخطورة 16/18 المرافقة أو المختلطة).</li>
+              <li>انتكاس متكرر بعد العلاج الموضعي أو الجراحي شائع جداً (يتطلب متابعة دورية).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الشكل "القرنبيطي" المميز متعدد البؤر يفرّقها عن العلامات الجلدية الباسورية البسيطة (Skin tags، أملس وحيد البؤرة عادة) أو الزهري الثانوي (Condylomata lata، أملس مسطح رطب لا حليمي خشن) — يجب دوماً فحص كامل المناطق التناسلية والفحص المصلي للزهري وHIV عند التشخيص.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>العلاج يتدرج من موضعي (بودوفيلوتوكسين، إيميكيمود للآفات الصغيرة المحدودة) إلى تخريبي موضعي (تجميد بالنيتروجين السائل، حمض ثلاثي كلورو الخليك) إلى جراحي (استئصال أو تبخير بالليزر للآفات الكبيرة أو الممتدة داخلياً) — لقاح HPV الوقائي (قبل التعرض مثالياً، لكنه مفيد جزئياً حتى بعد العدوى الأولى لحماية من أنماط أخرى) يُوصى به للمرضى المؤهلين عمرياً كوقاية مستقبلية من الانتكاس والعدوى بأنماط إضافية.</p>
+          <p class="citation">المصدر: CDC Sexually Transmitted Infections Treatment Guidelines — HPV/Genital Warts, MMWR 2021; ASCRS Guidelines on Anal Dysplasia.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">12 — باطني</div>
+          <div class="card-title">داء كرون حول الشرج<span class="en">Perianal Crohn's Disease</span></div>
+        </div>
+        <div class="tier-badge tier-cold">يستلزم مقاربة طبية-جراحية مشتركة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>التهاب معوي ورمّي حبيبي عابر لكامل سماكة الجدار (Transmural) يمتد عند بعض مرضى كرون (حتى 20-40% خلال مسار المرض) ليُصيب المنطقة الشرجية مباشرة، مُنتجاً نواسير وخراجات وشقوقاً شرجية ذات طابع مختلف جوهرياً عن النظير الغدي البسيط: مسارات ناسورية متعددة معقدة ومتفرعة (لا مسار واحد بسيط)، شقوق شرجية غير نمطية الموقع وعميقة وغير مؤلمة نسبياً أحياناً (بخلاف الشق الغدي المؤلم جداً)، وميل شديد للتكرار والمقاومة العلاجية الجراحية وحدها دون السيطرة على الالتهاب المعوي الأساسي أولاً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>إفرازات شرجية متعددة متكررة، ألم متغيّر الشدة، مع أعراض كرون المعوية المرافقة (إسهال مزمن، ألم بطني، فقدان وزن) الحالية أو السابقة — أحياناً تكون التظاهرة الشرجية هي العرض الأول والوحيد الظاهر قبل تشخيص كرون المعوي نفسه.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>فتحات ناسورية متعددة غير نمطية التوزع (لا تتبع قاعدة Goodsall البسيطة).</li>
+              <li>شقوق شرجية بموقع غير نمطي (جانبي بدل خلفي) أو عميقة غير مؤلمة نسبياً.</li>
+              <li>وذمة وتضخم جلدي محيط بالشرج مميز ("Elephant ear" skin tags — علامات جلدية ضخمة متورمة مميزة لكرون حول الشرج).</li>
+              <li>تضيّق شرجي من التليّف المزمن المتكرر في الحالات طويلة الأمد.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نواسير معقدة متعددة متكررة مقاومة للعلاج الجراحي وحده.</li>
+              <li>خراجات متكررة من المسارات المعقدة المتفرعة.</li>
+              <li>تضيّق وتليّف شرجي شديد قد يستدعي تحويلاً برازياً (فغر معوي) في الحالات المتقدمة جداً المقاومة للعلاج.</li>
+              <li>تحوّل خبيث نادر لكن موصوف في النواسير المزمنة جداً المهملة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> النواسير المتعددة المعقدة غير النمطية، أو الشق الشرجي بموقع جانبي غير نمطي، أو الوذمة الجلدية الضخمة المميزة، عند مريض بأعراض معوية مرافقة (حتى لو لم يُشخَّص كرون رسمياً بعد) يجب أن يستوجب تقييماً كاملاً لداء كرون (تنظير قولون، تصوير معوي) قبل أي علاج جراحي شرجي موسّع.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>المبدأ العلاجي الأساسي: السيطرة على الالتهاب المعوي الأساسي أولاً (بيولوجيات مضادة لـTNF-α كالإنفليكسيماب، فعّالة بشكل خاص في النواسير حول الشرج المرتبطة بكرون) بالتوازي مع تصريف جراحي محافظ (رباط خيط تصريفي طويل الأمد Seton بدل الاستئصال الجذري المبكر) — الجراحة الجذرية المبكرة قبل ضبط المرض الالتهابي الأساسي تحمل خطورة عالية جداً لفشل الالتئام وتفاقم التدمير النسيجي.</p>
+          <p class="citation">المصدر: ECCO-ESCP Guidelines on Perianal Fistulizing Crohn's Disease, J Crohns Colitis; ACG Clinical Guideline — Management of Crohn's Disease.</p>
+        </div>
+      </div>
+    </div>
+    <!-- 13 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">13 — جراحي إسعافي</div>
+          <div class="card-title">الغرغرينا الفورنييرية<span class="en">Fournier's Gangrene</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار — معدل وفيات 20-40%</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>التهاب لفافة ناخر متعدد الجراثيم (هوائية-لاهوائية مختلطة غالباً) يصيب منطقة العجان والأعضاء التناسلية الخارجية، ينشأ من بوابة دخول شرجية-مستقيمية (الأشيع، خراج شرجي مهمل أو انثقاب معوي)، بولية-تناسلية (التهاب مجرى بولي، خراج بروستاتا)، أو جلدية مباشرة (رضّ، جرح جراحي) — عوامل الخطر الرئيسية: سكري غير مضبوط، كبت مناعي، إدمان كحول، بدانة. العدوى تنتشر بسرعة مذهلة أفقياً على طول مستويات اللفافة السطحية (لفافة كوليس العجانية، التي تتصل تشريحياً بلفافة سكاربا بجدار البطن ولفافة دارتوس بالصفن، مما يُفسّر إمكانية الانتشار السريع من العجان نحو جدار البطن أو الصفن) مع تخثر الأوعية الصغيرة المغذية للجلد فوقها.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم عجاني/تناسلي شديد جداً <u>غير متناسب</u> مع المظهر الجلدي الهادئ نسبياً في المراحل المبكرة (نفس مبدأ "عدم التناسب" الموصوف في التهاب اللفافة الناخر عموماً)، مع تطور سريع جداً (ساعات) نحو صورة إنتانية شديدة.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>وذمة وتورّم عجاني/صفني يتجاوز حدود أي احمرار ظاهر.</li>
+              <li>فرقعة جلدية (Crepitus) عند وجود جراثيم منتجة للغاز — علامة متأخرة نسبياً لا يُنتظَر ظهورها للتشخيص.</li>
+              <li>فقاعات جلدية نزفية ونخر أسود جلدي في المراحل المتقدمة.</li>
+              <li>فقدان حسي موضعي (تخدّر) فوق المنطقة المصابة من تدمير الأعصاب الجلدية السطحية.</li>
+              <li>درجة شدة Fournier (FGSI/UFGSI، تجمع علامات حيوية ومخبرية) تُستخدَم للتنبؤ بالوفيات وتوجيه شدة العناية.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>صدمة إنتانية وفشل أعضاء متعدد سريع التطور.</li>
+              <li>فقدان نسيجي واسع يستدعي تنضيراً جراحياً متكرراً ومشوّهاً، قد يصل لاستئصال الصفن أو جزء من القضيب في الحالات الشديدة.</li>
+              <li>معدل وفيات مرتفع (20-40% في أغلب السلاسل الحديثة) يرتفع أكثر مع كل ساعة تأخير بالتنضير الجراحي.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الألم الشديد جداً غير المتناسب مع المظهر الجلدي الهادئ نسبياً في المراحل المبكرة هو أهم علامة إنذار — لا يُنتظَر ظهور الفرقعة أو الفقاعات النزفية (علامات متأخرة) للشك التشخيصي والتدخل.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>التنضير الجراحي الإسعافي الفوري الواسع (إزالة كل النسيج المتموّت وصولاً لحدود نسيج حيوي نازف) هو حجر الأساس العلاجي الوحيد الحاسم — لا تأخير بانتظار تصوير أو استقرار كامل؛ يُجرى عادة تحويل برازي مؤقت (فغر قولوني) في الحالات ذات المصدر الشرجي-المستقيمي لتحويل التلوث البرازي بعيداً عن منطقة الجرح أثناء الشفاء، مع عودة متوقعة لإغلاق الفغر لاحقاً بعد الشفاء الكامل.</p>
+          <p class="citation">المصدر: Hagedorn &amp; Wexner, Fournier's Gangrene, Clin Colon Rectal Surg; Chennamsetty et al., Contemporary Diagnosis and Management of Fournier's Gangrene, Ther Adv Urol.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">14 — جراحي</div>
+          <div class="card-title">الجسم الغريب الشرجي المستقيمي مع الانثقاب<span class="en">Anorectal Foreign Body with Perforation</span></div>
+        </div>
+        <div class="tier-badge tier-cold">إسعافي مبرد (ما لم ينثقب)</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>إدخال جسم غريب (لأغراض جنسية، طبية، أو عرضي) قد ينحشر فوق العضلة العاصرة الشرجية بسبب تقلّص عضلي انعكاسي أو شكل الجسم نفسه (حواف أو انتفاخ يمنع إخراجه بسهولة) — الأخطر هو احتمال إحداث الجسم الغريب نفسه (أو محاولات الإخراج الخشنة المتكررة) انثقاباً في جدار المستقيم أو القولون السيني الرقيق، مع احتمال هجرة الجسم الغريب للأعلى داخل الحوض أو حتى البطن في حالات نادرة.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم مستقيمي/حوضي مع تاريخ (قد يُفصَح عنه بتردد كبير من المريض) لإدخال جسم غريب؛ الألم الحاد الشديد المفاجئ مع علامات صفاقية يرجّح انثقاباً فعلياً قد حدث.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>تاريخ مباشر (يُستجوَب بحساسية ودون حكم قيمي لتشجيع الإفصاح الصادق الضروري للسلامة).</li>
+              <li>صورة بطن بسيطة واقفة أو تصوير مقطعي يُحدِّد موقع الجسم الغريب وشكله ووجود هواء حر (علامة انثقاب).</li>
+              <li>فحص مستقيمي رقمي وتنظير سيني حذر يُقيِّمان إمكانية الإخراج الآمن عبر الشرج ودرجة أي أذية جدارية مرافقة.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انثقاب مستقيمي أو قولوني مع التهاب صفاق أو خراج حوضي — يتطلب جراحة فورية.</li>
+              <li>أذية العضلة العاصرة من محاولات إخراج خشنة متكررة ذاتية قبل الوصول للمستشفى.</li>
+              <li>إنتان حوضي من تلوث بالمحتوى البرازي عند الانثقاب.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> غياب الانثقاب (فحص وتصوير سلبيان لهواء حر) يسمح بمحاولة إخراج آمنة بالمنظار أو يدوياً تحت تخدير مناسب في غرفة الطوارئ أو العمليات؛ وجود أي دليل انثقاب يحوّل الحالة فوراً لجراحة إسعافية.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يجب تجنّب محاولات السحب بالقوة المفرطة أو المتكررة في غرفة الطوارئ (خطر تحويل جسم غريب غير مُنثقِب إلى انثقاب فعلي) — إخراج تحت تخدير كافٍ (ناحي أو عام) مع استرخاء عضلي كامل للعضلة العاصرة يُسهِّل الإخراج الآمن بشكل كبير مقارنة بمحاولات متكررة على مريض يقظ متوتر عضلياً.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Management of Anorectal Foreign Bodies, Dis Colon Rectum.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">15 — جراحي</div>
+          <div class="card-title">الهبوط المستقيمي المختنق<span class="en">Strangulated Rectal Prolapse</span></div>
+        </div>
+        <div class="tier-badge tier-hot">إسعافي حار — نادر لكن خطير</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>هبوط كامل سماكة جدار المستقيم (خلافاً لهبوط المخاطية السطحي فقط) خارج فتحة الشرج — شائع عند النساء كبيرات السن (ضعف أرضية الحوض، ولادات متعددة) أو الأطفال الصغار (نادراً، عادة مؤقت)؛ إذا انحصر الهبوط الكامل خارج العضلة العاصرة المتشنجة لفترة مطوّلة دون رد، يحدث نفس تسلسل الاختناق الوعائي الموصوف في البواسير المختنقة لكن على نطاق أوسع بكثير (جدار معوي كامل السماكة لا مجرد أنسجة باسورية).</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>كتلة كبيرة أسطوانية بارزة من فتحة الشرج (تُظهر طيات مخاطية حلقية دائرية مميزة — تُفرِّقها عن الهبوط الباسوري ذي الطيات الشعاعية الطولية)، غير قابلة للرد، مع ألم متصاعد وتورّم.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتلة أسطوانية كبيرة بطيات مخاطية حلقية دائرية مميزة (التمييز الكلاسيكي عن الهبوط الباسوري ذي الطيات الشعاعية).</li>
+              <li>تورّم وتوذّم متصاعد مع تغيّر لون الأنسجة (احمرار داكن ثم أرجواني ثم أسود مع تقدم النخر).</li>
+              <li>تاريخ هبوط متكرر سابق قابل للرد يدوياً قبل هذه النوبة غير القابلة للرد.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نخر وغرغرينا كامل السماكة لجدار المستقيم الهابط — قد يستدعي استئصالاً معوياً إسعافياً (لا مجرد رد أو تثبيت) عند تأكد النخر.</li>
+              <li>انثقاب تلقائي للنسيج النخري مع تلوث برازي وانتشار إنتاني.</li>
+              <li>نزف غزير من سطح نخري متآكل.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الطيات المخاطية الحلقية الدائرية المميزة (لا الشعاعية الطولية كالبواسير) تؤكد التشخيص كهبوط مستقيمي كامل لا باسوري؛ تقييم حيوية الأنسجة (لون، نزف عند الجرح السطحي البسيط) يحدد إمكانية محاولة الرد مقابل الحاجة لاستئصال إسعافي مباشر.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>يمكن محاولة تقليل الوذمة بسكر محبب (Granulated sugar) موضعياً قبل محاولة الرد اليدوي اللطيف (السكر يسحب السوائل بالتناضح فيُقلِّل حجم النسيج المتورم ميكانيكياً، تقنية بسيطة وفعّالة) عند أنسجة تبدو حيوية بلا علامات نخر واضحة؛ عند فشل الرد أو تأكد النخر، الجراحة الإسعافية (استئصال معوي بشكل الطريق العجاني - Perineal approach كإجراء Altemeier، أنسب للمريض عالي الخطورة المسنّ من الجراحة البطنية الكبرى) هي الخيار النهائي.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Rectal Prolapse, Dis Colon Rectum.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">16 — جراحي</div>
+          <div class="card-title">الناسور المستقيمي المهبلي<span class="en">Rectovaginal Fistula</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — تخطيط جراحي دقيق</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>اتصال غير طبيعي بين المستقيم والمهبل، ينشأ من عدة آليات حسب السبب: رضّي-ولادي (الأشيع، تمزق عجاني من الدرجة الثالثة/الرابعة أثناء الولادة المهبلية يمتد للحاجز المستقيمي المهبلي)، التهابي (داء كرون — انظر البطاقة المستقلة، أو خراج غدي شرجي امتد خطأً نحو المهبل بدل الجلد الخارجي)، ورمي (غزو مباشر لسرطان مستقيمي أو مهبلي متقدم)، أو علاجي المنشأ (مضاعفة جراحية أو إشعاعية بعد علاج سرطان حوضي).</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>خروج غازات أو براز من المهبل (العرض المحوري المميز جداً — نادراً ما يُفسَّر بشيء آخر من قِبل المريضة نفسها)، مع التهابات مهبلية متكررة وإفرازات كريهة الرائحة.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>خروج براز/غازات من المهبل — العرض الأكثر تحديداً وإزعاجاً للمريضة.</li>
+              <li>التهابات مهبلية وبولية متكررة من التلوث البرازي المستمر.</li>
+              <li>تاريخ ولادة صعبة سابقة، جراحة حوضية، أو إشعاع حوضي، أو داء كرون معروف.</li>
+              <li>الفحص السريري المباشر (منظار مهبلي + فحص مستقيمي) غالباً يكفي للتشخيص في النواسير المنخفضة الواضحة؛ الناسور المرتفع أو الصغير جداً قد يستلزم اختبار صبغة (Dye test) أو تصويراً بالرنين المغناطيسي.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>تأثير نفسي-اجتماعي كبير جداً من الأعراض المزمنة المحرجة.</li>
+              <li>التهابات حوضية وبولية متكررة.</li>
+              <li>فشل إصلاح جراحي متكرر شائع نسبياً (خصوصاً في النواسير الإشعاعية أو الكرونية) — قد يستلزم محاولات متعددة أو تقنيات متقدمة (سديلة عضلية).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> تحديد السبب الكامن (ولادي، التهابي-كرون، ورمي، إشعاعي) أساسي جداً قبل أي تخطيط جراحي — الناسور الورمي يستلزم علاجاً للورم أولاً، والإشعاعي يحتاج تقنيات إصلاح خاصة (سديلة بعيدة عن منطقة الإشعاع) لأن الأنسجة المحيطة ضعيفة التروية ولا تلتئم جيداً بالإصلاح البسيط.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>النواسير الرضّية-الولادية البسيطة المنخفضة قد تُشفى تلقائياً جزئياً أو تُصلَح بنجاح جيد بتقنيات محلية بسيطة (تقدّم سديلة مستقيمية)؛ النواسير الكرونية تتطلب ضبط الالتهاب المعوي الأساسي أولاً (كما في البطاقة المستقلة)؛ النواسير الإشعاعية هي الأصعب علاجاً وغالباً تستلزم سديلة عضلية مزوَّدة بتروية دموية جديدة (كالسديلة الرقيقة الرفيعة Gracilis) لضمان التئام في أرض نسيجية ضعيفة التروية أصلاً.</p>
+          <p class="citation">المصدر: ASCRS Clinical Practice Guidelines for Rectovaginal Fistula, Dis Colon Rectum 2022.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">17 — جراحي غير إسعافي</div>
+          <div class="card-title">سرطان الشرج<span class="en">Anal Squamous Cell Carcinoma</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — إحالة أورام</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>ينشأ في الغالبية العظمى من الحالات (>90%) من عدوى مزمنة بأنماط HPV عالية الخطورة (16 خصوصاً، و18) عبر تسلسل خلل تنسج ظهاري داخل ظهاري شرجي (AIN) متدرج الشدة يتطور تدريجياً نحو سرطان غازٍ غزوي — عوامل الخطر الرئيسية: عدوى HPV، عدوى HIV (ترفع الخطورة بشكل كبير جداً وتُسرِّع التطور)، كبت مناعي (زرع أعضاء)، نشاط جنسي شرجي متعدد الشركاء، تدخين.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>كتلة أو تقرح شرجي مستمر لا يلتئم، مع نزف ومخاط وأحياناً ألم أو إحساس بكتلة — يُخطَأ تشخيصه بسهولة شديدة كبواسير أو شق شرجي "لا يُشفى" بسبب التشابه السريري الأولي، مما يسبب تأخراً تشخيصياً شائعاً جداً إذا لم يُفحَص بعناية ويُؤخَذ خزعة عند عدم الاستجابة المتوقعة للعلاج المحافظ.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتلة أو قرحة شرجية مستمرة، صلبة الحواف عادة، لا تلتئم بالعلاج المحافظ المعتاد للبواسير أو الشق.</li>
+              <li>نزف، حكة، إفراز مخاطي أو قيحي.</li>
+              <li>تضخم عقد لمفاوية إربية مجسوسة في المراحل المتقدمة (الصرف اللمفاوي الشرجي يتجه نحو العقد الإربية لا الحوضية العميقة كباقي المستقيم).</li>
+              <li>الخزعة النسيجية هي التأكيد الوحيد — يجب أخذها بسخاء عند أي آفة شرجية مشتبهة لا تستجيب كما متوقع، لا الاكتفاء بالتشخيص السريري البصري وحده.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>انتشار موضعي للعضلة العاصرة والأنسجة المجاورة إذا تأخر التشخيص.</li>
+              <li>انتشار لمفاوي إربي ثم جهازي في المراحل المتقدمة.</li>
+              <li>فقدان وظيفة العضلة العاصرة (سلس) من المرض نفسه أو من العلاج الجذري المتقدم في الحالات المهملة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> أي آفة شرجية "لا تلتئم كالمتوقع" بعد علاج محافظ مناسب (لبواسير أو شق ظاهري) خلال فترة معقولة يجب أن تُخزَّع — عتبة منخفضة جداً للخزعة عند الشك هي المفتاح لتجنّب التأخير التشخيصي الشائع لهذا السرطان الذي يُحاكي أمراضاً حميدة شائعة جداً.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>خلافاً لمعظم السرطانات الهضمية الأخرى، العلاج الأساسي لسرطان الشرج هو العلاج الكيميائي-الإشعاعي المشترك (بروتوكول نيغ الكلاسيكي - Nigro protocol، فلورويوراسيل + ميتومايسين + إشعاع) <u>لا الجراحة الجذرية أولاً</u> — يحقق شفاءً تاماً مع حفظ العضلة العاصرة في الغالبية العظمى من الحالات؛ الجراحة الجذرية (استئصال العجان البطني الشامل) تُحجز للفشل أو الانتكاس بعد العلاج الكيميائي-الإشعاعي، لا كخط أول.</p>
+          <p class="citation">المصدر: NCCN Clinical Practice Guidelines — Anal Carcinoma, 2024 Update; Nigro et al., Combined Therapy for Cancer of the Anal Canal (مرجع كلاسيكي مؤسس).</p>
+        </div>
+      </div>
+    </div>
+    <!-- 18 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">18 — باطني</div>
+          <div class="card-title">التهاب المستقيم الهربسي<span class="en">Herpes Simplex Proctitis</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — عدوى منقولة جنسياً</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>عدوى فيروس الهربس البسيط (غالباً النمط 2، أحياناً النمط 1) تنتقل عبر الجماع الشرجي المباشر، مُصيبة المخاطية الشرجية-المستقيمية السفلية بحويصلات مؤلمة متقرحة متعددة — شائعة بشكل خاص عند الرجال الذين يمارسون الجنس مع الرجال (MSM) ومرضى HIV الإيجابيين، حيث قد تكون الصورة أشد وأطول أمداً بسبب نقص المناعة الخلوية.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم شرجي-مستقيمي شديد جداً (غالباً أشد بكثير من المتوقع لأي آفة مستقيمية سطحية أخرى)، مع زحير (Tenesmus) شديد وصعوبة أو امتناع عن التبرز، وأحياناً احتباس بولي من التهيّج العصبي المجاور (اعتلال عصبي عجزي عابر - Sacral radiculopathy موصوف في الحالات الشديدة).</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>حويصلات صغيرة متعددة متقرحة مؤلمة جداً حول فتحة الشرج وداخل القناة الشرجية السفلية عند الفحص (قد يكون الفحص نفسه صعباً جداً بسبب الألم الشديد).</li>
+              <li>تضخم عقد لمفاوية إربية مؤلمة مرافق.</li>
+              <li>حمى وتوعّك جهازي خفيف في النوبة الأولية خصوصاً.</li>
+              <li>احتباس بولي أو ضعف حركي بالطرفين السفليين عابر في الحالات الشديدة النادرة (اعتلال عصبي عجزي).</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نوبات متكررة (انتكاسات) أقل شدة من النوبة الأولية عادة — طبيعة الفيروس الكامنة في العقد العصبية العجزية.</li>
+              <li>انتشار جهازي شديد عند نقص المناعة الشديد (HIV متقدم، كبت مناعي دوائي).</li>
+              <li>زيادة خطورة انتقال/اكتساب HIV عند وجود تقرحات هربسية نشطة (بوابة دخول/خروج فيروسية إضافية).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> الألم الشديد جداً غير المتناسب مع حجم الآفات الظاهرة الصغيرة نسبياً (حويصلات/تقرحات سطحية صغيرة) يميّزه عن أسباب أخرى؛ يجب فحص تناسلي كامل ومصلية HIV والزهري عند التشخيص (عدوى منقولة جنسياً واحدة ترفع احتمال وجود أخرى مرافقة).</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>الأدوية المضادة للفيروسات (أسيكلوفير، فالاسيكلوفير، أو فامسيكلوفير) تُقصِّر مدة النوبة وشدتها بشكل ملحوظ إذا بدأت مبكراً — يجب بدؤها بناءً على الشك السريري القوي دون انتظار تأكيد مخبري (PCR أو زرع فيروسي) الذي قد يستغرق أياماً؛ النوبات المتكررة الشديدة تستوجب علاجاً وقائياً قمعياً يومياً مستمراً.</p>
+          <p class="citation">المصدر: CDC Sexually Transmitted Infections Treatment Guidelines — Genital HSV Infections, MMWR 2021.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">19 — باطني</div>
+          <div class="card-title">التهاب المستقيم بالورم الحبيبي اللمفي الزهري<span class="en">Lymphogranuloma Venereum (LGV) Proctitis</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — يُحاكي داء كرون بشدة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>عدوى بأنماط مصلية غازية خاصة من المتدثرة الحثرية (Chlamydia trachomatis serovars L1-L3، تختلف عن الأنماط السببية لالتهاب الإحليل/عنق الرحم البسيط A-K) تنتقل بالجماع الشرجي، مسببة التهاباً عميقاً نافذاً عبر طبقات المستقيم مع تفاعل لمفاوي حبيبي شديد — ينتشر بشكل خاص عند الرجال الذين يمارسون الجنس مع الرجال، وشهد تزايداً ملحوظاً في العقد الأخير في عدة مناطق عالمياً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>ألم مستقيمي مع إفرازات مخاطية-قيحية أو دموية، زحير، وإمساك أو إسهال متناوب، عند مريض بتاريخ جنسي عالي الخطورة — الصورة السريرية والتنظيرية (التهاب نافذ عميق، تقرحات، أحياناً تضيّق) تُحاكي داء كرون المستقيمي بشكل شديد جداً لدرجة يصعب معها التفريق دون اختبار نوعي.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>إفرازات مخاطية-قيحية أو دموية مستمرة من المستقيم.</li>
+              <li>تضخم عقد لمفاوية إربية مؤلمة قد تتقيّح وتتصرَّف (Buboes) في بعض الحالات.</li>
+              <li>تنظير مستقيمي يُظهر التهاباً شديداً، تقرحات عميقة، نزيفاً تلامسياً — يُشبه كرون أو التهاب القولون التقرحي نسيجياً أحياناً.</li>
+              <li>اختبار PCR نوعي لأنماط L المصلية ضروري للتأكيد التفريقي عن كرون — فحص الكلاميديا الروتيني البسيط قد لا يميّز الأنماط.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>تضيّق وناسور مستقيمي مزمن إذا أُهملت أو عولجت خطأً كشيء آخر (كرون مثلاً) لفترة طويلة.</li>
+              <li>تدمير نسيجي دائم للمستقيم السفلي في الحالات المزمنة المتقدمة المهملة.</li>
+              <li>خطأ تشخيصي شائع وخطير: علاج بأدوية كبت مناعي لـ"كرون" مفترض بينما السبب الحقيقي عدوى بكتيرية قابلة للشفاء بالمضادات — يُفاقم الحالة بدل تحسينها.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> يجب فحص LGV بالـPCR النوعي عند أي "اشتباه كرون مستقيمي جديد" عند مريض بنشاط جنسي شرجي عالي الخطورة <u>قبل</u> البدء بعلاج مثبط مناعي لكرون — الخلط بين الحالتين خطأ توثيقي معروف وخطير العواقب.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>العلاج بالدوكسيسيكلين الفموي لمدة 3 أسابيع (أطول من علاج الكلاميديا البسيط المعتاد 7 أيام) هو العلاج القياسي الفعّال والشافي تماماً إذا شُخِّص بشكل صحيح — فرق جوهري عن علاج كرون المزمن مدى الحياة، مما يُبرز الأهمية القصوى للتفريق الدقيق بينهما.</p>
+          <p class="citation">المصدر: CDC Sexually Transmitted Infections Treatment Guidelines — LGV, MMWR 2021.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">20 — باطني/جراحي</div>
+          <div class="card-title">التهاب الغدد العرقية القيحي حول الشرج<span class="en">Perianal Hidradenitis Suppurativa</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — مرض جلدي مزمن متكرر</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>مرض جلدي التهابي مزمن مناعي المنشأ يُصيب وحدة الجريب الشعري والغدة العرقية الدرقية (Apocrine) في المناطق الغنية بهذا النوع من الغدد (الإبطين، الفخذ، تحت الثدي، وحول الشرج والعجان) — انسداد الجريب يسبب التهاباً وتمزقاً تحت جلدي متكرراً مع تشكّل خراجات متعددة متصلة بأنفاق جيبية تحت جلدية (Sinus tracts) مزمنة، آلية مختلفة جوهرياً عن الخراج الغدي الشرجي رغم التشابه السطحي الموقعي أحياناً.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>كتل التهابية متعددة متكررة مؤلمة حول الشرج والعجان والأرداف، مع تاريخ مرضي مماثل في مناطق جسدية أخرى (إبطين، فخذ) عند نفس المريض — هذا التوزع متعدد المناطق هو المفتاح التشخيصي الأهم الذي يفرّقه عن أي خراج شرجي معزول.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>كتل التهابية متعددة متكررة، بعضها نشط حاد وبعضها مزمن مع ندبات وأنفاق جيبية سابقة.</li>
+              <li>إصابة متزامنة أو سابقة في مناطق أخرى غنية بالغدد العرقية (إبطين، فخذ، تحت الثدي) — علامة تشخيصية حاسمة.</li>
+              <li>ندبات جلدية "حبل المرساة" المميزة (Rope-like scarring) من نوبات سابقة متعددة متكررة.</li>
+              <li>عوامل خطر: تدخين، بدانة، تاريخ عائلي مماثل.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نواسير معقدة شبيهة بنواسير كرون (قد تتعايش الحالتان أحياناً أو تتشابهان لدرجة صعوبة التفريق).</li>
+              <li>تندّب وتشوّه واسع مع تقدم المرض عبر سنوات دون علاج كافٍ.</li>
+              <li>نادراً تحوّل خبيث (سرطان حرشفي) في الآفات المزمنة جداً المهملة لعقود.</li>
+              <li>تأثير نفسي-اجتماعي كبير جداً من الألم المزمن والإفرازات والرائحة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> التوزع متعدد المناطق (إبطين + فخذ + عجان معاً عند نفس المريض) مع تاريخ مزمن متكرر عبر سنوات يميّزه بقوة عن الخراج الشرجي الغدي المعزول أحادي البؤرة — يجب دوماً فحص المناطق الجسدية الأخرى عند أي خراج عجاني متكرر غير نمطي.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>العلاج يتدرج حسب الشدة (تصنيف Hurley من I إلى III): مضادات حيوية موضعية أو فموية مطوّلة للدرجات الخفيفة، بيولوجيات مضادة لـTNF-α (أداليموماب معتمد خصيصاً لهذا المرض) للدرجات المتوسطة-الشديدة، واستئصال جراحي واسع للمناطق المصابة مزمنياً (Wide local excision) مع ترك الجرح مفتوحاً أو ترقيع جلدي للدرجات الشديدة جداً المستعصية — فقدان الوزن ووقف التدخين تدخلان سلوكيان مهمان يُحسِّنان الاستجابة العلاجية بشكل ملحوظ.</p>
+          <p class="citation">المصدر: Alikhan et al., North American Clinical Management Guidelines for Hidradenitis Suppurativa, J Am Acad Dermatol 2019 (مع تحديثات 2023).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 21 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">21 — باطني (وظيفي)</div>
+          <div class="card-title">متلازمة العضلة الرافعة الشرجية والألم الشرجي الخاطف<span class="en">Levator Ani Syndrome &amp; Proctalgia Fugax</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — تشخيص استبعادي وظيفي</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>اضطرابان وظيفيان عصبي-عضليان متمايزان مصدرهما تشنج غير طبيعي في عضلات أرضية الحوض (خصوصاً العضلة الرافعة الشرجية) دون أي آفة تشريحية عضوية كامنة — <b class="sub">متلازمة العضلة الرافعة الشرجية:</b> تشنج مزمن مستمر أو شبه مستمر، يُعتقَد مرتبطاً بتوتر عضلي مزمن (إجهاد نفسي، وضعية جلوس سيئة مطوّلة، تاريخ رضّي حوضي). <b class="sub">الألم الشرجي الخاطف:</b> نوبات تشنجية حادة قصيرة جداً وشديدة جداً، آلية أقل وضوحاً لكن تُعزى لتشنج عضلي عاصر أو عضلي حوضي عابر لا إرادي مفاجئ.</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p><b class="sub">متلازمة العضلة الرافعة:</b> ألم مستقيمي مبهم مزمن ثابت أو متقطع، يستمر >20-30 دقيقة، يزداد بالجلوس المطوّل ويخف بالوقوف أو المشي أو التبرز أحياناً. <b class="sub">الألم الخاطف:</b> نوبات ألم شرجي حاد شديد جداً مفاجئة، تستمر ثوانٍ إلى دقائق قليلة فقط ثم تزول تماماً تلقائياً، قد توقظ من النوم، بلا محرِّض واضح دوماً.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>فحص مستقيمي رقمي يُظهر إيلاماً عند جس وشد عضلة الرافعة (في متلازمة العضلة الرافعة تحديداً) دون أي كتلة أو آفة عضوية.</li>
+              <li>فحص فوق صوتي عبر المستقيم أو رنين مغناطيسي حوضي طبيعيان تماماً — جزء أساسي من التشخيص الاستبعادي.</li>
+              <li>ارتباط أحياناً بالتوتر النفسي أو القلق.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>حميدتان تماماً بلا مضاعفات عضوية خطيرة — لكن تأثير كبير على جودة الحياة والنوم عند التكرار المتواتر.</li>
+              <li>الخطورة الحقيقية الوحيدة هي تفويت سبب عضوي حقيقي كامن إذا لم يُستبعَد بعناية كافية أولاً (خراج عميق مبكر، كتلة ورمية مبكرة، تشققات خفية).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> تشخيص استبعادي صارم — لا يُعطى إلا بعد فحص وتصوير كاملين طبيعيين تماماً لنفي أي سبب عضوي (خراج، ورم، شق خفي)؛ المدة المميزة (دقائق طويلة في متلازمة الرافعة مقابل ثوانٍ قصيرة جداً في الخاطف) تُفرِّق بينهما سريرياً.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>تمارين الإرخاء العضلي الحوضي (Biofeedback therapy متخصص لأرضية الحوض) وتدليك العضلة الرافعة الموجّه (Thiele massage) فعّالان بشكل خاص لمتلازمة العضلة الرافعة المزمنة؛ الألم الخاطف عادة لا يحتاج علاجاً نوعياً لقصر مدته الشديد، لكن طمأنة المريض بعد الاستبعاد الكافي للأسباب العضوية هي التدخل العلاجي الأهم لكلتا الحالتين.</p>
+          <p class="citation">المصدر: Rome IV Diagnostic Criteria for Functional Anorectal Disorders.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 22 -->
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-num">22 — باطني</div>
+          <div class="card-title">متلازمة القرحة المستقيمية المنفردة<span class="en">Solitary Rectal Ulcer Syndrome (SRUS)</span></div>
+        </div>
+        <div class="tier-badge tier-acute">غير إسعافي — يُخلَط غالباً مع خباثة</div>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <h4>الآلية المرضية</h4>
+          <p>حالة نادرة نسبياً ناتجة عن صدمة مخاطية مزمنة متكررة في الجدار الأمامي للمستقيم السفلي — الآلية الأشيع هي دفع تغوطي مفرط متكرر مع هبوط مخاطي داخلي خفي (Internal intussusception) أو تناقض وظيفي في استرخاء العضلة العاصرة أثناء محاولة التغوط (Paradoxical puborectalis contraction)، مما يُعرِّض المخاطية المحلية لصدمة ميكانيكية متكررة مزمنة وصدمة إقفارية ثانوية موضعية، مؤدياً لتقرح مزمن (رغم اسمها، القرحة قد تكون متعددة أو تتخذ شكل كتلة بدل قرحة حقيقية في بعض الحالات — تسمية تاريخية غير دقيقة تماماً).</p>
+        </div>
+        <div class="section">
+          <h4>نمط العرض السريري</h4>
+          <p>نزف مستقيمي مزمن متقطع، زحير، شعور بإفراغ غير كامل، ومخاط مع البراز، عند مريض (غالباً شاب نسبياً، خلافاً لمعظم أمراض المستقيم العضوية الأخرى الأشيع عند كبار السن) بتاريخ إمساك مزمن وإجهاد تغوطي مفرط طويل الأمد.</p>
+        </div>
+        <div class="two-col">
+          <div class="section">
+            <h4>الأعراض والعلامات المرافقة</h4>
+            <ul>
+              <li>نزف مستقيمي مزمن متكرر، مخاط، زحير، إحساس بإفراغ غير كامل.</li>
+              <li>تنظير يُظهر قرحة أو قرحات سطحية (أو أحياناً كتلة بوليبية تشبه الورم) بالجدار الأمامي للمستقيم السفلي، على بعد عدة سنتيمترات من حافة الشرج.</li>
+              <li>الخزعة النسيجية ضرورية دوماً (تُظهر نموذجاً نسيجياً مميزاً - Fibromuscular obliteration) لتأكيد التشخيص واستبعاد الخباثة بثقة.</li>
+              <li>تقييم وظيفي لأرضية الحوض (تصوير التغوط الظليل Defecography) يكشف الهبوط الداخلي أو التناقض العضلي الكامن المسبب.</li>
+            </ul>
+          </div>
+          <div class="section">
+            <h4>المضاعفات</h4>
+            <ul>
+              <li>نزف مزمن مع فقر دم تدريجي إذا أُهمل.</li>
+              <li>تشخيص خاطئ شائع وخطير كخباثة مستقيمية (المظهر التنظيري قد يُحاكي الورم بشدة) — يؤدي أحياناً لتدخل جراحي غير ضروري قبل التأكد النسيجي.</li>
+              <li>استمرار الأعراض وتفاقمها إذا لم تُعالَج آلية الهبوط/التناقض العضلي الكامنة.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="key-diff">
+          <p><b>نقطة تفريقية مفتاحية:</b> المظهر التنظيري قد يُحاكي السرطان بشدة (قرحة أو كتلة)، لكن الخزعة النسيجية المميزة (Fibromuscular obliteration لا خلايا خبيثة) تحسم التشخيص بثقة — يجب دوماً أخذ خزعة قبل أي تدخل جراحي راديكالي.</p>
+        </div>
+        <div class="pearl-box">
+          <h4 class="pearl-h">⚡ ملاحظة عملية ودقة تشخيصية</h4>
+          <p>العلاج الأساسي سلوكي-وظيفي لا جراحي: تعديل عادات التغوط (تجنّب الإجهاد المفرط، ألياف كافية)، وبرنامج تغذية راجعة حيوية (Biofeedback) لتصحيح التناقض العضلي الحوضي الوظيفي الكامن — يُحسِّن الأعراض بشكل كبير في الغالبية العظمى دون حاجة لجراحة؛ الجراحة (تثبيت مستقيمي لهبوط داخلي مؤكد) تُحجز للحالات المقاومة للعلاج الوظيفي المطوّل.</p>
+          <p class="citation">المصدر: Rao et al., ACG Clinical Guideline — Functional Anorectal Disorders, Am J Gastroenterol; Felt-Bersma, Solitary Rectal Ulcer Syndrome, Best Pract Res Clin Gastroenterol.</p>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="final" id="refs">
+  <div class="wrap">
+    <p><b>قائمة المراجع العلمية</b></p>
+    <ol class="refs">
+      <li>ASCRS Clinical Practice Guidelines for Anorectal Abscess, Fistula-in-Ano, and Rectovaginal Fistula, Dis Colon Rectum 2022.</li>
+      <li>ASCRS Clinical Practice Guidelines for Anal Fissures, Dis Colon Rectum 2017.</li>
+      <li>ASCRS Clinical Practice Guidelines for Hemorrhoids, Dis Colon Rectum 2018.</li>
+      <li>ASCRS Clinical Practice Guidelines for Pilonidal Disease, Dis Colon Rectum 2019.</li>
+      <li>ASCRS Clinical Practice Guidelines for Rectal Prolapse, Dis Colon Rectum.</li>
+      <li>Hagedorn JC, Wexner SD. Fournier's Gangrene, Clin Colon Rectal Surg.</li>
+      <li>ECCO-ESCP Guidelines on Perianal Fistulizing Crohn's Disease, J Crohns Colitis.</li>
+      <li>CDC Sexually Transmitted Infections Treatment Guidelines — HSV, HPV, LGV, MMWR 2021.</li>
+      <li>NCCN Clinical Practice Guidelines — Anal Carcinoma, 2024 Update.</li>
+      <li>Alikhan A, et al. North American Clinical Management Guidelines for Hidradenitis Suppurativa, J Am Acad Dermatol 2019.</li>
+      <li>Rome IV Diagnostic Criteria for Functional Anorectal Disorders.</li>
+      <li>ACG Clinical Guideline — Functional Anorectal Disorders, Am J Gastroenterol.</li>
+    </ol>
+    <p style="margin-top:18px;">هذا الدليل مرجع تعليمي مساعد ولا يغني عن الفحص السريري الكامل والحكم الإكلينيكي عند تقييم أي مريض فعلي.</p>
+    <a class="back-top" href="#top">↑ العودة إلى بداية المحاضرة</a>
+  </div>
+</footer>
+
+
+
+<script src="./anorectal.js"></script><script src="./bridge.js"></script></body>
+</html>

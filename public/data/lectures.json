@@ -1,0 +1,162 @@
+[
+  {
+    "id": "surgical-algorithms",
+    "titleEn": "Surgical Algorithms by Specialty",
+    "titleAr": "خوارزميات الجراحة الإسعافية والشائعة حسب التخصص",
+    "category": "c1",
+    "lesson": "lessons/surgical-algorithms.html",
+    "sourceName": "surgery_algorithms_by_specialty.html",
+    "featured": true,
+    "order": 1,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 291045
+  },
+  {
+    "id": "triage",
+    "titleEn": "Surgical Abdomen Triage",
+    "titleAr": "تصنيف البطن الجراحي حسب درجة الإلحاح",
+    "category": "c12",
+    "lesson": "lessons/triage.html",
+    "sourceName": "surgical_abdomen_triage_lecture.html",
+    "featured": true,
+    "order": 2,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 94296
+  },
+  {
+    "id": "trauma",
+    "titleEn": "Polytrauma & Gunshot Injuries",
+    "titleAr": "مقاربة الرضوض المتعددة وإصابات الطلق الناري",
+    "category": "c10",
+    "lesson": "lessons/trauma.html",
+    "sourceName": "trauma_gsw_lecture.html",
+    "featured": true,
+    "order": 3,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 94190
+  },
+  {
+    "id": "breast",
+    "titleEn": "Approach to a Breast Mass",
+    "titleAr": "مقاربة كتلة الثدي",
+    "category": "c25",
+    "lesson": "lessons/breast.html",
+    "sourceName": "breast_mass_algorithm_lecture.html",
+    "featured": true,
+    "order": 4,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 126766
+  },
+  {
+    "id": "anorectal",
+    "titleEn": "Perianal & Anal Disorders",
+    "titleAr": "التشخيص التفريقي لأمراض العجان والشرج",
+    "category": "c18",
+    "lesson": "lessons/anorectal.html",
+    "sourceName": "perianal_anal_lecture.html",
+    "featured": true,
+    "order": 5,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 142555
+  },
+  {
+    "id": "medicine",
+    "titleEn": "Internal Medicine by System",
+    "titleAr": "خوارزميات الباطنية الإسعافية والشائعة حسب الجهاز",
+    "category": "medicine",
+    "lesson": "lessons/medicine.html",
+    "sourceName": "internal_medicine_algorithms_by_system.html",
+    "featured": true,
+    "order": 6,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 221898
+  },
+  {
+    "id": "generalized",
+    "titleEn": "Generalized Abdominal Pain",
+    "titleAr": "الألم البطني المعمم والمبهم",
+    "category": "c12",
+    "lesson": "lessons/generalized.html",
+    "sourceName": "generalized_pain_algorithm_lecture.html",
+    "featured": false,
+    "order": 7,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 121196
+  },
+  {
+    "id": "luq",
+    "titleEn": "Left Upper Quadrant Pain",
+    "titleAr": "ألم الربع العلوي الأيسر",
+    "category": "c12",
+    "lesson": "lessons/luq.html",
+    "sourceName": "DOC-20261025-WA0035..html",
+    "featured": false,
+    "order": 8,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 131522
+  },
+  {
+    "id": "rlq",
+    "titleEn": "Right Lower Quadrant Pain",
+    "titleAr": "ألم الربع السفلي الأيمن",
+    "category": "c12",
+    "lesson": "lessons/rlq.html",
+    "sourceName": "rlq_algorithm_lecture.html",
+    "featured": false,
+    "order": 9,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 138641
+  },
+  {
+    "id": "llq",
+    "titleEn": "Left Lower Quadrant Pain",
+    "titleAr": "ألم الربع السفلي الأيسر",
+    "category": "c12",
+    "lesson": "lessons/llq.html",
+    "sourceName": "llq_algorithm_lecture.html",
+    "featured": false,
+    "order": 10,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 118927
+  }
+]

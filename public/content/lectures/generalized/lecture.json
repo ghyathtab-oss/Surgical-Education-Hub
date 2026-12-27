@@ -1,0 +1,16 @@
+{
+  "id": "generalized",
+  "titleEn": "Generalized Abdominal Pain",
+  "titleAr": "الألم البطني المعمم والمبهم",
+  "category": "c12",
+  "lesson": "lessons/generalized.html",
+  "sourceName": "generalized_pain_algorithm_lecture.html",
+  "featured": false,
+  "order": 7,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 121196
+}

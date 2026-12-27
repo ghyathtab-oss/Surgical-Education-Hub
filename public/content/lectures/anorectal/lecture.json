@@ -1,0 +1,16 @@
+{
+  "id": "anorectal",
+  "titleEn": "Perianal & Anal Disorders",
+  "titleAr": "التشخيص التفريقي لأمراض العجان والشرج",
+  "category": "c18",
+  "lesson": "lessons/anorectal.html",
+  "sourceName": "perianal_anal_lecture.html",
+  "featured": true,
+  "order": 5,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 142555
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#84ede2">
+<defs><pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 8v6m-3-3h6" opacity=".24"/></pattern><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#d6fffe"/><stop offset=".48" stop-color="#74c6c2"/><stop offset=".52" stop-color="#246b73"/><stop offset="1" stop-color="#ace3e3"/></linearGradient></defs>
+<rect width="400" height="320" fill="url(#mesh)" stroke="none"/>
+<g opacity=".36"><circle cx="200" cy="160" r="123"/><circle cx="200" cy="160" r="135" stroke-dasharray="2 8" stroke-width="6"/><circle cx="200" cy="160" r="98"/><path d="M20 160H380M200 7V314" stroke-dasharray="5 6"/></g>
+<path d="M30 257C225 360 349 49 240 82S191 218 369 207" stroke-width="2"/>
+<path d="M369 207Q310 289 255 261Q307 296 369 207" fill="white" stroke="white"/>
+<g transform="translate(197 160) rotate(-43)" stroke="#e2fffa"><path d="M-176 0Q-176-15-160-15H-28L10-10 35-6H85V6H35L10 10-28 15H-160Q-176 15-176 0Z" fill="url(#steel)"/>
+<path d="M32 -7H167Q151 19 106 19H57Z" fill="url(#steel)"/><path d="M60 15H111Q142 15 167-7M-130-9V9M-125-9V9M-120-9V9M-115-9V9M-110-9V9M-105-9V9M-100-9V9M-95-9V9M-90-9V9M-85-9V9M-80-9V9M-75-9V9M-70-9V9M-65-9V9M-60-9V9M-55-9V9M-50-9V9M-45-9V9" stroke="#114557" stroke-width="2"/><rect x="48" y="-3" width="46" height="6" rx="3" fill="#134b54"/></g></svg>

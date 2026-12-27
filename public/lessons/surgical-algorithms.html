@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./lesson.css"><script src="./mermaid.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خوارزميات الجراحة الإسعافية والشائعة لكل تخصص</title>
+
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--tx:#14262e;--mu:#52656e;--ln:#d3dde2;--pr:#0b6e7f;--em:#b3261e;--emb:#fde8e6;--cm:#1d6b3a;--cmb:#e3f4ea}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a1f;--card:#16262d;--tx:#e6eef1;--mu:#9db1b9;--ln:#2a3f48;--pr:#4cc3d6;--em:#ff8a80;--emb:#3a1d1b;--cm:#7fd89c;--cmb:#17331f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
+header{max-width:1200px;margin:auto;padding:14px 16px 0}
+h1{font-size:1.5rem;margin:.2em 0}
+.sub{color:var(--mu);font-size:.92rem}
+#tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;max-width:1200px;margin:8px auto 0}
+#tabs button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer}
+#tabs button.on{background:var(--pr);color:#fff;border-color:var(--pr);font-weight:700}
+main{max-width:1200px;margin:auto;padding:12px 16px 40px}
+.panel{display:none}.panel.on{display:block}
+h2{font-size:1.2rem;border-right:5px solid var(--pr);padding-right:10px;margin:1.4em 0 .5em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--mu);margin:6px 0 10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-left:5px;border:2px solid}
+.cwrap{background:var(--card);border:1px solid var(--ln);border-radius:10px;margin:10px 0;overflow:hidden}
+.ctool{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--ln)}
+.ctool b{font-size:1.02rem}
+.btns button{font:inherit;font-size:.85rem;margin-right:5px;padding:3px 11px;border:1px solid var(--ln);border-radius:7px;background:var(--bg);color:var(--tx);cursor:pointer}
+.chart{background:#fff;color:#14262e;overflow:auto;max-height:82vh;padding:14px;direction:ltr;text-align:center;min-height:120px}
+.chart svg{max-width:none;height:auto}
+.chart .node{cursor:pointer}
+.chart .node.nolink{cursor:default}
+.cwrap.fs{position:fixed;inset:0;z-index:50;margin:0;border-radius:0;display:flex;flex-direction:column}
+.cwrap.fs .chart{flex:1;max-height:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:.82rem;padding:2px 10px;border-radius:14px;cursor:pointer;border:1px solid}
+.chip.e{background:var(--emb);color:var(--em);border-color:var(--em)}
+.chip.c{background:var(--cmb);color:var(--cm);border-color:var(--cm)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.dz{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}
+.dz.hl{outline:3px solid var(--pr)}
+.dz h3{margin:0 0 6px;font-size:1.05rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tg{font-size:.75rem;padding:1px 9px;border-radius:10px}
+.e{background:var(--emb);color:var(--em)}.c{background:var(--cmb);color:var(--cm)}
+.dz dl{margin:0}.dz dt{font-weight:700;color:var(--pr);font-size:.9rem;margin-top:6px}.dz dd{margin:0;font-size:.92rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:10px 0}
+.tile{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;cursor:pointer}
+.tile b{display:block;color:var(--pr)}.tile span{font-size:.85rem;color:var(--mu)}
+.soon{opacity:.5;cursor:not-allowed}
+.xf{margin:6px 0 8px}.xrbox{background:#080808;border-radius:8px;overflow:hidden;direction:ltr;max-width:460px;margin:auto}.xf figcaption{font-size:.82rem;color:var(--mu);margin-top:5px}.xf figcaption small{opacity:.8}
+.xr{margin-top:10px;border:1px dashed var(--ln);border-radius:8px;padding:8px}
+.xrimg{background:#0b0b0b;border-radius:6px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.xrimg img{max-width:100%;max-height:420px;display:block}
+.xrimg span{color:#9aa8af;font-size:.82rem;padding:14px;text-align:center}
+.xrbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.xrbar a,.xrbar button,.xrbar label{font:inherit;font-size:.8rem;padding:2px 10px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--tx);cursor:pointer;text-decoration:none}
+.hint{font-size:.85rem;color:var(--mu)}
+footer{max-width:1200px;margin:auto;padding:0 16px 24px;color:var(--mu);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>خوارزميات الجراحة الإسعافية والشائعة: خوارزمية مستقلة لكل تخصص</h1>
+<div class="sub">اختر التخصص من الشريط. في بطاقات الكسور يمكنك إضافة صورة الأشعة بنفسك أو فتح صور مرجعية. لكل تخصص خوارزمية «مع حمى» وخوارزمية «بدون حمى» كبيرتان وواضحتان، ثم بطاقات الأمراض. اضغط أي تشخيص في المخطط للانتقال لبطاقته.</div>
+</header>
+<div id="tabs"></div>
+<main id="panels"></main>
+<footer>مادة تعليمية لأطباء الجراحة المقيمين. الجرعات إرشادية وتُعدَّل حسب وزن المريض ووظيفة الأعضاء والبروتوكول المحلي، وتُراجع من متخصص قبل الاستخدام السريري.</footer>
+
+
+
+<script src="./surgical-algorithms.js"></script><script src="./bridge.js"></script></body>
+</html>
