@@ -1,0 +1,16 @@
+{
+  "id": "bashar-central-line",
+  "titleEn": "Central Venous Line",
+  "titleAr": "القثطرة الوريدية المركزية",
+  "category": "c1",
+  "lesson": "lessons/bashar-central-line.html",
+  "sourceName": "central line.pdf",
+  "featured": false,
+  "order": 14,
+  "version": 1,
+  "residents": [
+    "د. بشار ديار بكرلي"
+  ],
+  "presented": "",
+  "bytes": 4485119
+}

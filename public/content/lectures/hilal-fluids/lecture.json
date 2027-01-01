@@ -1,0 +1,16 @@
+{
+  "id": "hilal-fluids",
+  "titleEn": "Fluids, Electrolytes, Nutrition and Blood Products",
+  "titleAr": "السوائل والشوارد والتغذية ومشتقات الدم في الجراحة",
+  "category": "c5",
+  "lesson": "lessons/hilal-fluids.html",
+  "sourceName": "السوائل_والشوارد_والتغذية_ومشتقات_الدم.html",
+  "featured": false,
+  "order": 21,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 2591
+}

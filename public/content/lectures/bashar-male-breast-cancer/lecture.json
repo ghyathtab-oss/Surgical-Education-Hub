@@ -1,0 +1,16 @@
+{
+  "id": "bashar-male-breast-cancer",
+  "titleEn": "Male Breast Cancer",
+  "titleAr": "سرطان الثدي عند الذكور",
+  "category": "c25",
+  "lesson": "lessons/bashar-male-breast-cancer.html",
+  "sourceName": "بشار_دياربكرلي_سرطان_الثدي_عند_الذكور.pptx",
+  "featured": false,
+  "order": 18,
+  "version": 1,
+  "residents": [
+    "د. بشار ديار بكرلي"
+  ],
+  "presented": "",
+  "bytes": 2092840
+}

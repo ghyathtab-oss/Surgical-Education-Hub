@@ -1,0 +1,16 @@
+{
+  "id": "bashar-surgical-analgesia",
+  "titleEn": "Surgical Pain Management and Antibiotics",
+  "titleAr": "تسكين الألم الجراحي والصادات الحيوية",
+  "category": "c4",
+  "lesson": "lessons/bashar-surgical-analgesia.html",
+  "sourceName": "الصادات وتسكين الم.pdf",
+  "featured": false,
+  "order": 16,
+  "version": 1,
+  "residents": [
+    "د. بشار ديار بكرلي"
+  ],
+  "presented": "",
+  "bytes": 2914379
+}

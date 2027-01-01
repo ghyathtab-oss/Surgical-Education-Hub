@@ -1,0 +1,16 @@
+{
+  "id": "hilal-eras",
+  "titleEn": "Day Surgery and ERAS",
+  "titleAr": "جراحة اليوم الواحد ومسار ERAS",
+  "category": "c4",
+  "lesson": "lessons/hilal-eras.html",
+  "sourceName": "جراحة اليوم الواحد ومسار ERAS.html",
+  "featured": false,
+  "order": 25,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 2519
+}

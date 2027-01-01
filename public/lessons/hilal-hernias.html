@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فتوق جدار البطن (عدا الإربية) — محاضرة بطاقات لمقيمي الجراحة العامة</title>
+
+
+<style>
+:root{
+ --bg:#F3F7FB; --card:#FFFFFF; --ink:#0B2340; --ink2:#51657C; --line:#D7E2EE;
+ --navy:#0F3C63; --navy2:#17578C; --teal:#0E7C7B; --teal-bg:#E1F2F1;
+ --amber:#B4650C; --amber-bg:#FBEBDA; --rose:#A23A3A; --rose-bg:#F7E6E4;
+ --ok:#1C6B4C; --ok-bg:#E1F3EA; --mesh:#C2410C;
+ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){
+  --bg:#0A1726; --card:#122236; --ink:#E7F0F9; --ink2:#9FB3C8; --line:#223349;
+  --navy:#7FB5E0; --navy2:#9CCCF0; --teal:#59C8C4; --teal-bg:#103433;
+  --amber:#F0A860; --amber-bg:#3A2A16; --rose:#E68A8A; --rose-bg:#3A1F1F;
+  --ok:#6BD6A8; --ok-bg:#12302A; --mesh:#FF9D6B;
+ }
+}
+:root[data-theme="dark"]{
+ --bg:#0A1726; --card:#122236; --ink:#E7F0F9; --ink2:#9FB3C8; --line:#223349;
+ --navy:#7FB5E0; --navy2:#9CCCF0; --teal:#59C8C4; --teal-bg:#103433;
+ --amber:#F0A860; --amber-bg:#3A2A16; --rose:#E68A8A; --rose-bg:#3A1F1F;
+ --ok:#6BD6A8; --ok-bg:#12302A; --mesh:#FF9D6B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',system-ui,sans-serif;
+  font-size:16px;line-height:1.85}
+header.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 16px;
+  padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:10px;align-items:center}
+header.top h1{font-size:15px;margin:0;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font:inherit;font-size:13px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.pill:hover{background:rgba(255,255,255,.24)}
+nav.jump{position:sticky;top:42px;z-index:4;background:var(--card);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 12px;white-space:nowrap}
+nav.jump a{font-size:12.5px;color:var(--ink2);text-decoration:none;background:var(--bg);border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px}
+nav.jump a:hover{color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:18px 14px 60px}
+section.sec{margin:34px 0}
+section.sec h2{font-size:clamp(20px,3vw,27px);font-weight:700;color:var(--navy);margin:0 0 4px;scroll-margin-top:96px}
+section.sec .sub{color:var(--ink2);font-size:.92em;margin:0 0 16px}
+.cover{background:var(--navy);color:#EAF3FB;border-radius:16px;padding:clamp(22px,5vw,54px);margin:14px 0 30px}
+.cover h1{font-size:clamp(26px,5vw,46px);margin:0 0 10px;line-height:1.3}
+.cover p{color:#BBD6EE;font-size:1.05em;margin:0 0 14px;max-width:72ch}
+.cover .badges{display:flex;flex-wrap:wrap;gap:8px}
+.cover .badges span{font-size:.82em;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(10,30,60,.04)}
+.card h3{margin:0 0 8px;font-size:1.04em;color:var(--navy2);font-weight:700;display:flex;align-items:center;gap:8px}
+.card h3 .ic{width:30px;height:30px;border-radius:50%;background:var(--teal-bg);color:var(--teal);display:inline-flex;
+  align-items:center;justify-content:center;font-size:.95em;flex:0 0 auto}
+.card ul,.card ol{margin:0;padding-inline-start:1.2em} .card li{margin:4px 0}
+.card p{margin:0 0 8px}
+.card.amber h3 .ic{background:var(--amber-bg);color:var(--amber)}
+.card.rose h3 .ic{background:var(--rose-bg);color:var(--rose)}
+.card.ok h3 .ic{background:var(--ok-bg);color:var(--ok)}
+.qn{counter-reset:q}
+.qn .card{counter-increment:q;position:relative;padding-inline-start:52px}
+.qn .card::before{content:counter(q);position:absolute;inset-inline-start:14px;top:14px;font-size:1.5em;font-weight:700;color:var(--teal)}
+.qn .card b{display:block;margin-bottom:3px}
+.qn .card span{font-size:.9em;color:var(--ink2)}
+.roadmap{counter-reset:r}
+.roadmap .card{counter-increment:r;position:relative;padding-inline-start:54px}
+.roadmap .card::before{content:counter(r);position:absolute;inset-inline-start:14px;top:14px;width:28px;height:28px;border-radius:50%;
+  background:var(--navy);color:#fff;text-align:center;line-height:28px;font-weight:700;font-size:13px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:9px 14px 9px 14px;padding-inline-start:46px;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:7px 0;font-size:.95em}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:11px;top:9px;width:24px;height:24px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:700;font-size:12.5px;line-height:24px;text-align:center}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92em}
+th,td{padding:9px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--teal-bg);color:var(--navy);font-weight:700} tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat div{flex:1;min-width:140px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px}
+.stat b{display:block;font-size:1.8em;color:var(--navy2)} .stat span{font-size:.86em;color:var(--ink2)}
+.chip{display:inline-block;border-radius:999px;background:var(--teal-bg);color:var(--teal);font-size:.78em;font-weight:600;
+  padding:2px 10px;margin:2px 4px 2px 0}
+.case{background:linear-gradient(180deg,var(--navy) 0%, #0C2E4D 100%);color:#EAF3FB;border-radius:16px;padding:20px 22px}
+.case h3{color:#fff;margin:0 0 10px;font-size:1.2em}
+.case .grid{margin-top:10px}
+.case .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#EAF3FB}
+.case .card h3{color:#CFE6FA}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+details.q summary{cursor:pointer;padding:11px 16px;font-weight:700;color:var(--navy2)}
+details.q>div{padding:0 16px 14px}
+footer{text-align:center;color:var(--ink2);font-size:.82em;padding:20px}
+.small{font-size:.85em;color:var(--ink2)}
+@media (max-width:640px){ nav.jump{top:40px} }
+</style>
+<style>::highlight(seh){background:var(--mark,#ffda32);color:#122}body{overflow-wrap:anywhere}</style></head>
+<body>
+
+<header class="top">
+  <h1>فتوق جدار البطن (عدا الإربية) — مقيمو الجراحة العامة</h1><div>د. هلال أشرفي</div>
+  <button class="pill" id="themeBtn" type="button">مظهر</button>
+</header>
+<nav class="jump" id="jump"></nav>
+
+<main>
+
+<section class="sec" id="cover">
+  <div class="cover">
+    <h1>فتوق جدار البطن (عدا المنطقة الإربية)</h1>
+    <p>محاضرة بطاقات شاملة ومفصّلة لمقيمي الجراحة العامة: من التشريح إلى التصنيف، اختيار الشبكة، والتقنية الجراحية خطوة بخطوة — مفتوحة وتنظيرية وروبوتية — مع التوصيات والتدبير والمضاعفات.</p>
+    <div class="badges">
+      <span>PGY 1–5</span><span>EHS Classification</span><span>Sublay · Onlay · IPOM-Plus · eTEP · TAR</span><span>حالة مميزة + حالات نقاش</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="questions">
+  <h2>ثمانية أسئلة سريرية جوهرية قبل كل عملية فتق</h2>
+  <p class="sub">إجابتها بالترتيب هي خطة العملية؛ سنعود إليها عند حل الحالة المميزة.</p>
+  <div class="grid qn">
+    <div class="card"><b>ما نوع الفتق وموقعه وقطر العيب؟</b><span>تصنيف EHS يحدد الخيارات ونسبة النكس المتوقعة.</span></div>
+    <div class="card"><b>هل الحالة اختيارية أم إسعافية؟</b><span>ألم مع انحشار، احمرار، حمّى أو لاكتات مرتفع تعني أن الوقت عامل حاسم.</span></div>
+    <div class="card"><b>هل أحتاج شبكة؟</b><span>العيب ≥ 1 سم يستدعي شبكة غالباً، وعوامل الخطر تغيّر القرار عند العيوب الصغيرة.</span></div>
+    <div class="card"><b>في أي طبقة توضع الشبكة؟</b><span>Onlay أم Sublay أم IPOM: الطبقة تحدد المضاعفات والنكس.</span></div>
+    <div class="card"><b>هل أستطيع إغلاق الخط الأبيض دون شدّ؟</b><span>إن لم أستطع فالحل تحرير مكونات (TAR)، لا جسر شبكي.</span></div>
+    <div class="card"><b>هل المريض جاهز للجراحة؟</b><span>الوزن، التدخين، السكري، وفقدان المجال البطني.</span></div>
+    <div class="card"><b>مفتوح أم تنظيري أم روبوتي؟</b><span>حسب حجم العيب وعددها والخبرة والتكلفة المتاحة.</span></div>
+    <div class="card"><b>كيف أتجنب الألم المزمن والنكس؟</b><span>احترام الأعصاب، تداخل كافٍ، إغلاق العيب، ومتابعة منظمة.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="roadmap">
+  <h2>مخطط المحاضرة: من التشريح إلى الحالة، بترتيب القرار الجراحي</h2>
+  <div class="grid roadmap">
+    <div class="card">التشريح التطبيقي: الطبقات، غمد المستقيمة، خط القوس، التعصيب والتروية.</div>
+    <div class="card">التصنيف والتقييم: EHS، التصوير، الاستطبابات، التحسين قبل الجراحة.</div>
+    <div class="card">الشبكة: الأنواع، مستويات الوضع، قواعد التداخل والتثبيت.</div>
+    <div class="card">التقنيات المفتوحة: الخياطة، Onlay، Sublay (ريفز–ستوبا)، فصل المكونات وTAR.</div>
+    <div class="card">التنظير والروبوت: IPOM-Plus، eTEP، TAR الروبوتي، مقارنة الأساليب.</div>
+    <div class="card">الأنواع الخاصة: السري وفوق السري، الندبي، شبيغل، القطني، المنافذ، ريختر، حول الفغرة.</div>
+    <div class="card">الإسعاف والمضاعفات: الفتق المنحشر والمختنق، المضاعفات، الرعاية بعد الجراحة، المتابعة.</div>
+    <div class="card">الحالات: الحالة المميزة وحلّها، وثلاث حالات نقاش إضافية.</div>
+  </div>
+  <p class="small">خارج النطاق: الفتوق الإربية والفخذية (منطقة فروتشو) لها محاضرة مستقلة.</p>
+</section>
+
+<section class="sec" id="case1">
+  <h2>الحالة المميزة</h2>
+  <div class="case">
+    <h3>رجل 54 سنة بانتباج وسطي كبير بعد فتح بطن إسعافي سابق</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h3><span class="ic">📋</span>المعطيات</h3>
+        <ul>
+          <li>انتباج متزايد في وسط البطن منذ سنتين، مع ثقل وألم متقطع عند الجهد.</li>
+          <li>فتح بطن وسطي قبل 3 سنوات (استئصال سيني لرتج مثقوب) مع التهاب في الجرح.</li>
+          <li>BMI = 36، مدخّن (20 سيجارة/يوم)، سكري نمط 2 مع HbA1c = 8.4%.</li>
+          <li>كتلة وسطية من الرهابة حتى تحت السرة، قابلة للرد، تزداد بالسعال، تباعد واضح في المستقيمتين.</li>
+          <li>CT: عيب 12×16 سم، نسبة حجم الكيس إلى جوف البطن ≈ 22%، دون علامات انسداد.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">❓</span>أسئلة الحالة</h3>
+        <ol>
+          <li>كيف تصنّف الفتق حسب EHS؟</li>
+          <li>هل تجري العملية الآن؟ وماذا تفعل قبلها؟</li>
+          <li>ما التقنية المثلى ومستوى الشبكة، والبديل التنظيري/الروبوتي؟</li>
+          <li>ما المضاعفات التي تخشاها أثناء العملية وبعدها؟</li>
+        </ol>
+        <p class="small" style="margin-top:8px">الحل التفصيلي في بطاقة «حل الحالة المميزة» بعد قسم التقنيات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="anatomy">
+  <h2>التشريح التطبيقي لجدار البطن الأمامي</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="ic">🧱</span>الطبقات (من السطح إلى العمق)</h3>
+      <ul>
+        <li>الجلد والنسيج تحت الجلد (كامبر السطحية، سكاربا العميقة).</li>
+        <li>العضلات الجانبية الثلاث: المائلة الظاهرة، المائلة الباطنة، المعترضة البطنية، وصفاقاتها.</li>
+        <li>العضلة المستقيمة البطنية داخل غمدها (طبقتان: أمامية وخلفية).</li>
+        <li>اللفافة المستعرضة (الحاجز الخلفي الأساسي ضد الفتق).</li>
+        <li>الشحم قبل البريتواني، ثم البريتوان الجداري.</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3><span class="ic">⚠️</span>نقاط الضعف الطبيعية</h3>
+      <ul>
+        <li>الخط الأبيض: اندماج صفاقات العضلات الثلاث، يمتد من الناتئ الخنجري إلى العانة، وأضعف ما يكون فوق السرة (1–2 مم).</li>
+        <li>السرة: ندبة الحبل السري، حيث تلتحم الطبقات وتضعف مقاومتها.</li>
+        <li>خط شبيغل: الحافة الوحشية للمستقيمة، مخرج فتق شبيغل.</li>
+        <li>خلل نسبة الكولاجين النوع I إلى III يضعف مقاومة الجدار (التدخين، السمنة، سوء التغذية يفاقمونه).</li>
+      </ul>
+    </div>
+    <div class="card ok">
+      <h3><span class="ic">🧭</span>غمد المستقيمة وخط القوس</h3>
+      <ul>
+        <li><b>فوق خط القوس:</b> غمد أمامي وخلفي كاملان؛ الغمد الخلفي = صفيحة المائلة الباطنة الخلفية + صفاق المستعرضة.</li>
+        <li><b>تحت خط القوس:</b> يغيب الغمد الخلفي؛ العضلة بتماس مباشر مع اللفافة المستعرضة والبريتوان (موقع تسليخ Sublay/eTEP).</li>
+        <li>خط القوس يتفاوت موضعه بين المرضى، فتحقق منه أثناء التسليخ.</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <h3><span class="ic">⚡</span>التعصيب والتروية</h3>
+      <ul>
+        <li>الأعصاب الوربية T7–T12 وفرع L1 تسير بين المائلة الباطنة والمستعرضة (مستوى TAP) ثم تدخل الغمد قرب حافته الوحشية.</li>
+        <li>التثبيت العميق الوحشي (دبابيس أو غرز عابرة للجدار) هو السبب الرئيسي للألم المزمن.</li>
+        <li>الشريانان الشرسوفيان العلوي والسفلي يسيران خلف المستقيمة ويتفاغران؛ تُحفظان أثناء التسليخ الخلفي.</li>
+        <li>الثقوب الوعائية المغذية للجلد تُحفظ قدر الإمكان لتجنب نخر الجلد في Onlay وفصل المكونات الأمامي.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="classification">
+  <h2>التصنيف والتقييم</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="ic">📊</span>EHS — الفتوق الأولية</h3>
+      <div class="tbl"><table>
+        <tr><th>البعد</th><th>الفئات</th></tr>
+        <tr><td>الموقع</td><td>وسطي: فوق سري، سري. جانبي: شبيغل، قطني</td></tr>
+        <tr><td>القطر</td><td>صغير &lt; 2 سم، متوسط 2–4 سم، كبير &gt; 4 سم</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">📐</span>EHS — الفتوق الندبية</h3>
+      <div class="tbl"><table>
+        <tr><th>البعد</th><th>الفئات</th></tr>
+        <tr><td>وسطي</td><td>M1 تحت الرهابة، M2 فوق سري، M3 سري، M4 تحت سري، M5 فوق العانة</td></tr>
+        <tr><td>جانبي</td><td>L1 تحت الضلعي، L2 خاصرة، L3 حرقفي، L4 قطني</td></tr>
+        <tr><td>العرض</td><td>W1 &lt; 4 سم، W2 4–10 سم، W3 ≥ 10 سم</td></tr>
+        <tr><td>النكس</td><td>يُسجَّل كفتق ناكس مع عدد النكسات</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">🩻</span>التصوير</h3>
+      <ul>
+        <li><b>إيكو ديناميكي:</b> ممتاز للعيوب الصغيرة، شبيغل، والتباعد.</li>
+        <li><b>CT بطن:</b> العرض والطول، الكيس ومحتواه، العيوب المتعددة، ضمور العضلات، الشبكة السابقة.</li>
+        <li><b>فقدان المجال:</b> نسبة حجم الكيس/جوف البطن (Tanaka) &gt; 20–25%.</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3><span class="ic">🔺</span>الفتق المعقد (Slater)</h3>
+      <p>عرض &gt; 10 سم، فقدان مجال، نكسات متعددة، حقل ملوث، مشاكل جلد أو فغرة. يُحال إلى فريق إعادة بناء الجدار.</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3><span class="ic">🚦</span>الاستطباب</h3>
+      <div class="tbl"><table>
+        <tr><th>الفئة</th><th>الحالات</th></tr>
+        <tr><td>إسعافي</td><td>ألم مع فتق غير قابل للرد، انسداد معوي، التهاب صفاق، تقرح جلدي، لاكتات مرتفع</td></tr>
+        <tr><td>اختياري</td><td>أعراض، نمو مطرد، نوبات انحشار سابقة، عنق ضيق نسبة للكيس</td></tr>
+        <tr><td>مراقبة واعية</td><td>فتق قليل الأعراض لدى مريض عالي الخطر بعد نقاش صريح</td></tr>
+        <tr><td>تأجيل</td><td>عدوى نشطة، أمراض غير مضبوطة، حمل (يُؤجل إلا بالطارئ)</td></tr>
+      </table></div>
+    </div>
+    <div class="card ok">
+      <h3><span class="ic">🛠️</span>التحسين قبل الجراحة</h3>
+      <ul>
+        <li>تدخين: إيقاف كامل ≥ 4 أسابيع.</li>
+        <li>وزن: BMI &lt; 30–35 قبل الإصلاح الكبير الاختياري.</li>
+        <li>سكري: HbA1c &lt; 7.5–8%.</li>
+        <li>بوتولينوم جداري قبل 2–4 أسابيع للعيوب الكبيرة/فقدان المجال.</li>
+        <li>علاج الإمساك والسعال المزمن، وتحسين التغذية.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="mesh">
+  <h2>الشبكة: الأنواع، المستوى، والقواعد الأربع</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="ic">🕸️</span>أنواع الشبكات</h3>
+      <div class="tbl"><table>
+        <tr><th>النوع</th><th>الاستعمال</th></tr>
+        <tr><td>بولي بروبيلين macroporous</td><td>Sublay، Onlay، خارج الصفاق، eTEP وTAR</td></tr>
+        <tr><td>بولي بروبيلين ثقيل</td><td>إعادة بناء كبيرة؛ ألم مزمن أعلى</td></tr>
+        <tr><td>مركّبة (Composite)</td><td>IPOM حصراً (وجه حاجز نحو الأحشاء)</td></tr>
+        <tr><td>حيوية / حيوية اصطناعية</td><td>حقول ملوثة، دور محدود وغالية الثمن</td></tr>
+      </table></div>
+      <div class="chip">لا شبكة عادية بتماس الأحشاء أبداً</div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">📶</span>مستوى الوضع</h3>
+      <div class="tbl"><table>
+        <tr><th>المستوى</th><th>الميزة/العيب</th></tr>
+        <tr><td>Onlay</td><td>سهل وسريع — سيروما وعدوى أعلى</td></tr>
+        <tr><td>Sublay (خلف المستقيمة)</td><td>المعيار الذهبي — تروية جيدة وعزل عن الأحشاء والجلد</td></tr>
+        <tr><td>قبل الصفاق</td><td>مشابه لـ Sublay تحت خط القوس</td></tr>
+        <tr><td>IPOM</td><td>تنظيري دون تسليخ الجدار — شبكة غالية وألم تثبيت</td></tr>
+        <tr><td>جسر (Bridging)</td><td>غير موصى به — نكس مرتفع جداً</td></tr>
+      </table></div>
+    </div>
+    <div class="card rose">
+      <h3><span class="ic">✅</span>القواعد الأربع</h3>
+      <ol>
+        <li>عيب ≥ 1 سم → شبكة موصى بها.</li>
+        <li>أغلق العيب أولاً ثم عزّز بالشبكة.</li>
+        <li>تداخل ≥ 5 سم للعيوب الندبية/الكبيرة (≥ 3 سم للصغيرة).</li>
+        <li>تثبيت أدنى ما يلزم، بعيداً عن الحافة الوحشية للمستقيمة وتحت الأضلاع.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="open-tech">
+  <h2>التقنيات المفتوحة خطوة بخطوة</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="ic">1️⃣</span>الفتق السري وفوق السري الصغير</h3>
+      <ol class="steps">
+        <li>شق منحنٍ تحت السرة، عزل الكيس عن الجلد والسرة.</li>
+        <li>فتح الكيس، رد المحتوى، فصل الكيس عن الصفاق.</li>
+        <li>عيب &lt; 1 سم: خياطة بخيط غير ممتص؛ ≥ 1 سم: شبكة قبل صفاقية أو خلف المستقيمة بتداخل ≥ 3 سم.</li>
+        <li>إغلاق اللفافة فوق الشبكة دون شد، تثبيت السرة بالأدمة، إغلاق الجلد.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3><span class="ic">2️⃣</span>Onlay</h3>
+      <ol class="steps">
+        <li>شق فوق العيب، تسليخ النسيج تحت الجلد عن الغمد الأمامي ≥ 5 سم حول العيب مع حفظ الأوعية المثقبة.</li>
+        <li>فتح الكيس، رد المحتوى، استئصال الزائد.</li>
+        <li>إغلاق اللفافة بخيط مستمر دون شد.</li>
+        <li>فرد شبكة macroporous بتداخل ≥ 5 سم، تثبيت بغرز سطحية أو لاصق فيبريني.</li>
+        <li>مصرف، إغلاق النسيج تحت الجلد طبقياً لإلغاء الفراغ الميت، ثم الجلد وحزام بطن.</li>
+      </ol>
+      <p class="small">سهل وسريع، لكن سيروما وعدوى سطحية أعلى (10–25%).</p>
+    </div>
+    <div class="card">
+      <h3><span class="ic">3️⃣</span>Sublay (ريفز–ستوبا) — المعيار الذهبي</h3>
+      <ol class="steps">
+        <li>شق وسطي، تحرير الكيس وتحديد حواف اللفافة.</li>
+        <li>شق الغمد الخلفي 0.5–1 سم إنسياً من العيب، الدخول للفراغ خلف المستقيمة.</li>
+        <li>تسليخ وحشياً حتى الخط الهلالي (حفظ الحزم العصبية الوعائية) وعلوياً وسفلياً حسب الحاجة.</li>
+        <li>خياطة الغمد الخلفي والصفاق لتشكيل حجرة مغلقة تعزل الشبكة عن الأحشاء.</li>
+        <li>فرد شبكة macroporous بتداخل ≥ 5 سم، تثبيت الزوايا بغرز عابرة للجدار عند الحاجة.</li>
+        <li>إغلاق الغمد الأمامي/الخط الأبيض فوق الشبكة دون شد، مصرف عند الحاجة.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3><span class="ic">4️⃣</span>TAR (تحرير المستعرضة)</h3>
+      <ol class="steps">
+        <li>شق وسطي كبير، إزالة الكيس وتحرير الالتصاقات.</li>
+        <li>الدخول للفراغ خلف المستقيمة، شق الغمد الخلفي 0.5–1 سم إنسياً من الحزم العصبية لكشف المستعرضة.</li>
+        <li>قطع ألياف المستعرضة، الدخول بين المستعرضة واللفافة المستعرضة.</li>
+        <li>توسيع التسليخ وحشياً حتى القطنية، علوياً خلف الناتئ الخنجري، سفلياً حتى ريتزيوس وكوبر.</li>
+        <li>تكرار على الجانب المقابل، إغلاق الطبقة الخلفية.</li>
+        <li>فرد شبكة كبيرة بتداخل ≥ 5 سم، إغلاق الخط الأبيض فوقها دون شد.</li>
+      </ol>
+      <p class="small">مكسب إنسي ≈ 8–12 سم لكل جانب؛ الاستطباب الكلاسيكي لعيوب &gt; 10 سم.</p>
+    </div>
+  </div>
+  <div class="card amber" style="margin-top:14px">
+    <h3><span class="ic">⚖️</span>فصل المكونات الأمامي (Ramirez) مقابل TAR</h3>
+    <div class="tbl"><table>
+      <tr><th></th><th>الأمامي</th><th>TAR (خلفي)</th></tr>
+      <tr><td>المبدأ</td><td>قطع صفاق المائلة الظاهرة</td><td>قطع المستعرضة وفتح مستوى خلف العضلات</td></tr>
+      <tr><td>الجلد</td><td>تسليخ واسع: سيروما ونخر</td><td>يحفظ النسيج تحت الجلد</td></tr>
+      <tr><td>الاستخدام اليوم</td><td>ثانوي عند فشل الخلفي</td><td>الخيار الأول للعيوب الكبيرة المعقدة</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="lap-tech">
+  <h2>التنظير والروبوت خطوة بخطوة</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="ic">🎥</span>IPOM-Plus</h3>
+      <ol class="steps">
+        <li>دخول بعيد عن الندبة، نفخ 12–15 مم زئبق، 3 منافذ جانبية.</li>
+        <li>تحرير الالتصاقات، رد المحتوى، تحديد كل العيوب (Swiss cheese).</li>
+        <li>إغلاق العيب بخيط ذاتي التثبيت (Barbed) أو خيوط عابرة للجدار.</li>
+        <li>شبكة مركّبة بتداخل ≥ 5 سم، تثبيت بتاج مزدوج من الدبابيس أو لاصق.</li>
+        <li>التأكد من خلو ما تحت الشبكة من أحشاء، إغلاق لفافة المنافذ ≥ 10 مم.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3><span class="ic">🎥</span>eTEP-RS</h3>
+      <ol class="steps">
+        <li>دخول للفراغ خلف المستقيمة بمنفذ أول وتوسيعه بالبالون/المنظار.</li>
+        <li>توسيع الفراغ حتى الخط الهلالي، وشق الغمد الخلفي للعبور للجانب المقابل.</li>
+        <li>تحرير الكيس، إغلاق العيب الأمامي بخيط ذاتي التثبيت.</li>
+        <li>إعادة إغلاق أي فتحة في الغمد الخلفي/الصفاق.</li>
+        <li>فرد شبكة بولي بروبيلين عادية دون دبابيس في الفراغ الكبير.</li>
+      </ol>
+      <p class="small">يحاكي مزايا Sublay المفتوح دون دبابيس داخل الصفاق أو شبكة مركبة غالية.</p>
+    </div>
+    <div class="card ok">
+      <h3><span class="ic">🤖</span>TAR الروبوتي</h3>
+      <p>نفس خطوات TAR المفتوح، عبر منافذ جانبية بمنصة روبوتية. ترتبط المراجعات الحديثة (2021، 2024) بمضاعفات جرح وعدوى موقع جراحي أقل وإقامة أقصر، مقابل زمن جراحة أطول وتكلفة أعلى؛ لم يُعتمد بعد كمعيار إلزامي.</p>
+    </div>
+    <div class="card">
+      <h3><span class="ic">📑</span>مقارنة سريعة</h3>
+      <div class="tbl"><table>
+        <tr><th>المعيار</th><th>مفتوح</th><th>تنظيري/روبوتي</th></tr>
+        <tr><td>عدوى الجرح</td><td>أعلى نسبياً</td><td>أقل</td></tr>
+        <tr><td>الإقامة</td><td>1–3 أيام</td><td>يوم أو نفس اليوم</td></tr>
+        <tr><td>منحنى التعلم</td><td>متوسط–عالٍ (TAR)</td><td>عالٍ جداً (eTEP)</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="special">
+  <h2>الأنواع الخاصة</h2>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="ic">🔵</span>الفتق الندبي</h3>
+      <p>الوقاية بإغلاق وسطي بقضمات صغيرة (STITCH) ونسبة خيط 4:1، وشبكة وقائية عند الخطر العالي (PRIMA). الخيار حسب العرض: W1 → Sublay/eTEP، W2 → Sublay/eTEP/IPOM-Plus، W3 أو فقدان مجال → TAR مع تحسين مسبق.</p>
+    </div>
+    <div class="card">
+      <h3><span class="ic">🟣</span>فتق شبيغل</h3>
+      <p>عبر خط شبيغل، غالباً بين الطبقات (Interparietal) فلا ينتبج بوضوح؛ يحتاج إيكو/CT للتشخيص. خطر انحشار مرتفع نسبياً. تنظيري (TAPP/IPOM) مفضل للتشخيص والإصلاح معاً، أو مفتوح قبل صفاقي.</p>
+    </div>
+    <div class="card">
+      <h3><span class="ic">🟤</span>الفتق القطني</h3>
+      <p>مثلث غرينفلت-ليسهافت (علوي) ومثلث بيتي (سفلي)؛ أغلبه اليوم ندبي بعد جراحة الخاصرة. CT لتحديد العلاقة بالكلية والقولون؛ إصلاح بشبكة قبل صفاقية/خلف الصفاق مع تداخل واسع.</p>
+    </div>
+    <div class="card">
+      <h3><span class="ic">⚪</span>فتق المنافذ وريختر</h3>
+      <p>فتق ندبي بموضع تروكار ≥ 10 مم: الوقاية بإغلاق اللفافة الروتيني. فتق ريختر: احتباس جدار المعي المقابل للمساريقا دون انسداد صريح، يتنخر ويتثقب دون علامات انسداد واضحة فيتأخر التشخيص.</p>
+    </div>
+    <div class="card">
+      <h3><span class="ic">🟢</span>الفتق حول الفغرة</h3>
+      <p>شائع جداً خصوصاً مع الفغرة القولونية النهائية؛ الوقاية بشبكة وقائية عند التشكيل (EHS 2018). الإصلاح: Sugarbaker غالباً أقل نكساً من Keyhole، تنظيرياً أو مفتوحاً.</p>
+    </div>
+    <div class="card rose">
+      <h3><span class="ic">🚨</span>الفتق المنحشر/المختنق</h3>
+      <ol class="steps">
+        <li>إنعاش، مضاد حيوي، لاكتات، CT عند الاستقرار.</li>
+        <li>رد يدوي لطيف فقط عند غياب علامات الاختناق.</li>
+        <li>جراحة عاجلة عند الاشتباه بالاختناق أو فشل الرد.</li>
+        <li>فحص حيوية الأمعاء واستئصال غير القابل للحياة.</li>
+        <li>حقل ملوث: خياطة أو شبكة بطيئة الامتصاص؛ تجنب الشبكة الدقيقة المسام أو Onlay.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="complications">
+  <h2>المضاعفات، ERAS، والمتابعة</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="ic">🧯</span>المضاعفات والتدبير</h3>
+      <div class="tbl"><table>
+        <tr><th>المضاعفة</th><th>التدبير</th></tr>
+        <tr><td>سيروما</td><td>مراقبة؛ لا نزح إلا للعدوى/الأعراض الشديدة</td></tr>
+        <tr><td>عدوى الشبكة</td><td>تحفظي مع تصريف لـ macroporous؛ إزالة عند المسام الدقيقة أو فشل العلاج</td></tr>
+        <tr><td>ألم مزمن</td><td>مسكنات/حصار عصبي، ثم استئصال عصبي أو إزالة الغرزة المسببة نادراً</td></tr>
+        <tr><td>نكس/انتباج</td><td>CT وإعادة تخطيط بتقنية أعلى</td></tr>
+        <tr><td>ناسور معوي</td><td>استئصال الشبكة وإصلاح الأمعاء بخبرة</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3><span class="ic">🛌</span>ما بعد الجراحة والمتابعة</h3>
+      <ul>
+        <li>مضاد حيوي وقائي بجرعة واحدة في الحالات النظيفة.</li>
+        <li>تسكين متعدد الأنماط (باراسيتامول + NSAID)، مشي مبكر.</li>
+        <li>حزام بطن 4–6 أسابيع للفتوق الكبيرة.</li>
+        <li>فحص سريري دوري؛ تصوير فقط عند الأعراض.</li>
+        <li>PROMs: HerQLes وEuraHS-QoL قبل الجراحة وبعد 30 يوماً وسنة.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stat">
+    <div><b>&lt; 5%</b><span>نكس خلال 5 سنوات مع Sublay الصحيح</span></div>
+    <div><b>15–30%</b><span>نكس مع خياطة أولية لعيوب &gt; 2 سم</span></div>
+    <div><b>10–25%</b><span>سيروما بعد Onlay</span></div>
+  </div>
+</section>
+
+<section class="sec" id="case1-answer">
+  <h2>حل الحالة المميزة</h2>
+  <div class="case">
+    <h3>TAR مع تحسين مسبق — لا جسر شبكي</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h3><span class="ic">🧩</span>التصنيف والقرار</h3>
+        <ul>
+          <li>فتق ندبي M2–M4، W3 (12 سم)، مع فقدان مجال حدّي (≈22%): فتق معقد.</li>
+          <li>جراحة اختيارية بعد تحسين: إيقاف التدخين ≥ 4 أسابيع، خفض BMI نحو &lt; 35، HbA1c &lt; 8%.</li>
+          <li>بوتولينوم جداري قبل 2–4 أسابيع لتسهيل الإغلاق.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🔪</span>التقنية</h3>
+        <ul>
+          <li>TAR مفتوح (أو روبوتي في مركز خبرة): تحرير المستعرضة، إغلاق الطبقة الخلفية، شبكة macroporous كبيرة بتداخل ≥ 5 سم.</li>
+          <li>إغلاق الخط الأبيض دون شد (4:1)، مصارف وحزام بطن.</li>
+          <li>البديل: Sublay مع فصل أمامي عند غياب الخبرة، لكنه يزيد مضاعفات الجلد.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:10px"><b>المخاطر:</b> عدوى الجرح، نخر جلد، ارتفاع الضغط داخل البطن عند رد الكيس، ونكس عند عدم ضبط عوامل الخطر.</p>
+  </div>
+</section>
+
+<section class="sec" id="discussion">
+  <h2>حالات نقاش إضافية</h2>
+  <details class="q"><summary>حالة 2 — امرأة 67 سنة، ألم يمين سفلي مع إيلام جانب المستقيمة، CT: أمعاء بين الطبقات عبر خط شبيغل</summary>
+    <div>
+      <p><b>التشخيص:</b> فتق شبيغل بين الطبقات مع احتمال انحشار.</p>
+      <ul><li>الإصلاح عند التشخيص لخطر الانحشار.</li><li>تنظيري (TAPP/IPOM) للتشخيص والإصلاح معاً، أو مفتوح قبل صفاقي.</li><li>شبكة تتجاوز الحواف ≥ 3–5 سم مع إغلاق العيب.</li></ul>
+    </div>
+  </details>
+  <details class="q"><summary>حالة 3 — امرأة 62 سنة، سمنة، فتق حول سري مؤلم غير قابل للرد مع قيء وحمّى ولاكتات 3.4</summary>
+    <div>
+      <ul>
+        <li>إنعاش ومضاد حيوي وجراحة عاجلة (لا رد يدوي).</li>
+        <li>تقييم حيوية الأمعاء واستئصال غير القابل للحياة.</li>
+        <li>عيب صغير مع تلوث: خياطة أو شبكة بطيئة الامتصاص؛ تجنب الشبكة الدقيقة المسام.</li>
+      </ul>
+    </div>
+  </details>
+  <details class="q"><summary>حالة 4 — ألم حارق موضعي بعد أسبوعين من Onlay فوق إحدى الغرز الجانبية</summary>
+    <div>
+      <p><b>التفريقي:</b> انحصار فرع عصبي أمامي، ورم عصبي، حبيبوم غرزة، تجمع أو عدوى، نكس.</p>
+      <p><b>التدرج العلاجي:</b> مسكنات/مضادات ألم عصبي → حصار عصبي موضعي → إيكو/CT لنفي تجمع أو عدوى → استئصال عصبي أو إزالة الغرزة المسببة عند الاستمرار.</p>
+    </div>
+  </details>
+  <details class="q"><summary>حالة 5 — فتق ناكس بعد Onlay سابق بعيب 6 سم: أي تقنية تختار؟</summary>
+    <div>
+      <ul>
+        <li>إعادة بناء بمستوى خلف المستقيمة (Sublay/eTEP) مع إغلاق العيب، أفضل من تكرار Onlay.</li>
+        <li>TAR إن تعذر الإغلاق دون شد أو كان المستوى الخلفي متليفاً.</li>
+        <li>تحسين عوامل الخطر قبل العملية.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="sec" id="rules">
+  <h2>خمس قواعد ذهبية</h2>
+  <div class="grid roadmap">
+    <div class="card">صنّف الفتق بوضوح (EHS) وقيّم التعقيد بالـ CT قبل اختيار التقنية.</div>
+    <div class="card">حسّن المريض قبل الجراحة الكبرى الاختيارية: تدخين، وزن، سكري، فقدان المجال.</div>
+    <div class="card">أغلق العيب ثم عزّز بشبكة macroporous في مستوى Sublay، بتداخل ≥ 5 سم.</div>
+    <div class="card">عند تعذر الإغلاق دون شد: TAR لا جسر شبكي.</div>
+    <div class="card">احترم الأعصاب والأوعية، وتابع المريض بالفحص وPROMs.</div>
+  </div>
+</section>
+
+<section class="sec" id="refs">
+  <h2>المراجع الرئيسية</h2>
+  <div class="card">
+    <ol class="small" style="padding-inline-start:1.3em">
+      <li>Henriksen NA, et al. Guidelines for treatment of umbilical and epigastric hernias (EHS/AHS). Br J Surg 2020;107:171–190.</li>
+      <li>Muysoms FE, et al. Classification of primary and incisional abdominal wall hernias. Hernia 2009;13:407–414.</li>
+      <li>Bittner R, et al. Update of guidelines for laparoscopic treatment of ventral and incisional hernias (IEHS). Surg Endosc 2019.</li>
+      <li>Birindelli A, et al. 2017 update of the WSES guidelines for emergency repair of complicated abdominal wall hernias. World J Emerg Surg 2017;12:37.</li>
+      <li>Novitsky YW, et al. Transversus abdominis muscle release. Am J Surg 2012;204:709–716.</li>
+      <li>Ramirez OM, et al. "Components separation" method. Plast Reconstr Surg 1990;86:519–526.</li>
+      <li>Belyansky I, et al. The eTEP technique for laparoscopic retromuscular hernia repair. Surg Endosc 2018;32:1525–1532.</li>
+      <li>Kaufmann R, et al. Mesh versus suture repair of umbilical hernia in adults. Lancet 2018;391:860–869.</li>
+      <li>Deerenberg EB, et al. Small bites versus large bites (STITCH). Lancet 2015;386:1254–1260.</li>
+      <li>Jairam AP, et al. Prophylactic mesh reinforcement (PRIMA). Lancet 2017;390:567–576.</li>
+      <li>Antoniou SA, et al. EHS guidelines on prevention and treatment of parastomal hernias. Hernia 2018;22:13–32.</li>
+      <li>Slater NJ, et al. Criteria for definition of a complex abdominal wall hernia. Hernia 2014;18:7–17.</li>
+    </ol>
+    <p class="small" style="margin-top:6px">يُنصح بمراجعة أحدث الإصدارات قبل الاعتماد السريري.</p>
+  </div>
+</section>
+
+</main>
+<footer>محاضرة تعليمية — راجع الأرقام والمراجع قبل الاستخدام السريري أو الامتحاني.</footer>
+
+<script src="./hilal-hernias.js"></script>
+</body>
+</html>

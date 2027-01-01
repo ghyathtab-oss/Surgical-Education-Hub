@@ -1,0 +1,16 @@
+{
+  "id": "bashar-acute-abdominal-pain",
+  "titleEn": "Acute Abdominal Pain",
+  "titleAr": "مقاربة الألم البطني الحاد",
+  "category": "c12",
+  "lesson": "lessons/bashar-acute-abdominal-pain.html",
+  "sourceName": "Acute_Abdominal_Pain-_A_Structured_Surgical_Approa (1).pptx",
+  "featured": false,
+  "order": 12,
+  "version": 1,
+  "residents": [
+    "د. بشار ديار بكرلي"
+  ],
+  "presented": "",
+  "bytes": 1992641
+}

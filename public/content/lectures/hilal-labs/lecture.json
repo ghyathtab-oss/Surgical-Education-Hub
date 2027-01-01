@@ -1,0 +1,16 @@
+{
+  "id": "hilal-labs",
+  "titleEn": "Interpreting Laboratory Tests in Surgery",
+  "titleAr": "تفسير الفحوص المخبرية في الجراحة",
+  "category": "c1",
+  "lesson": "lessons/hilal-labs.html",
+  "sourceName": "تفسير_الفحوص_المخبرية_في_الجراحة.html",
+  "featured": false,
+  "order": 24,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 2598
+}

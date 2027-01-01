@@ -1,0 +1,16 @@
+{
+  "id": "bashar-chest-drain",
+  "titleEn": "Chest Drain",
+  "titleAr": "أنبوب تصريف الصدر",
+  "category": "c1",
+  "lesson": "lessons/bashar-chest-drain.html",
+  "sourceName": "chest drain -1.ppsx",
+  "featured": false,
+  "order": 15,
+  "version": 1,
+  "residents": [
+    "د. بشار ديار بكرلي"
+  ],
+  "presented": "",
+  "bytes": 4474045
+}

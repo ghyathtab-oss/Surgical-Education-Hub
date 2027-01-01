@@ -1,0 +1,16 @@
+{
+  "id": "hilal-anastomosis",
+  "titleEn": "Intestinal Anastomosis",
+  "titleAr": "المفاغرة المعوية",
+  "category": "c15",
+  "lesson": "lessons/hilal-anastomosis.html",
+  "sourceName": "المفاغرة المعوية.html",
+  "featured": false,
+  "order": 23,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 2559
+}

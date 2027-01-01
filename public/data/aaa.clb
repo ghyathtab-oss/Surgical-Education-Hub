@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContactListBuilderFields xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <SEK />
+  <SEG />
+  <SBL />
+  <SOBGOKW>-1</SOBGOKW>
+  <ML>25000</ML>
+  <SSE>-1</SSE>
+  <SL>0</SL>
+  <SLV>0</SLV>
+  <SP>1</SP>
+  <GC />
+  <SWKL>false</SWKL>
+  <KL />
+  <UEP>false</UEP>
+  <EP>1</EP>
+  <SURL />
+  <URLF />
+  <SURLMax>25000</SURLMax>
+  <SURLO>-1</SURLO>
+  <SURLSP>0</SURLSP>
+  <UFGC>0</UFGC>
+  <ExtractOnlyURL>true</ExtractOnlyURL>
+  <WSWS>0</WSWS>
+  <WSL>0</WSL>
+  <WSP>1</WSP>
+  <WEP>1</WEP>
+  <WEPE>false</WEPE>
+  <WMCTE>500</WMCTE>
+  <WFN />
+  <WLN />
+  <WL />
+  <WS>All</WS>
+  <WSLNLE>false</WSLNLE>
+  <WSLNL />
+  <WSURL />
+  <WURLL />
+  <WMCTES>500</WMCTES>
+  <FacebookSearchEngine>0</FacebookSearchEngine>
+  <FacebookCountry>4</FacebookCountry>
+  <FacebookMaxToExtract>25000</FacebookMaxToExtract>
+  <FacebookGetDetails>true</FacebookGetDetails>
+  <FacebookGetEmailFromWebSite>false</FacebookGetEmailFromWebSite>
+  <FacebookKeywords>ببجي </FacebookKeywords>
+  <FacebookLocation>syria</FacebookLocation>
+  <WSOS>-1</WSOS>
+  <WSOEOP>true</WSOEOP>
+  <WifiFilter>false</WifiFilter>
+  <DBVersion>1.0.0.0</DBVersion>
+</ContactListBuilderFields>

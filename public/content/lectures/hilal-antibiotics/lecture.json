@@ -1,0 +1,16 @@
+{
+  "id": "hilal-antibiotics",
+  "titleEn": "Antibiotics and Pain Management in Surgery",
+  "titleAr": "المضادات الحيوية وتسكين الألم في الجراحة",
+  "category": "c8",
+  "lesson": "lessons/hilal-antibiotics.html",
+  "sourceName": "المضادات_الحيوية_وتسكين_الألم_في_الجراحة.html",
+  "featured": false,
+  "order": 22,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 2622
+}

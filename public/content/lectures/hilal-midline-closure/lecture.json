@@ -1,0 +1,16 @@
+{
+  "id": "hilal-midline-closure",
+  "titleEn": "Midline Incision Closure",
+  "titleAr": "إغلاق الجروح الجراحية: الشق الناصف",
+  "category": "c7",
+  "lesson": "lessons/hilal-midline-closure.html",
+  "sourceName": "إغلاق_الجروح_الجراحية_الشق_الناصف.html",
+  "featured": false,
+  "order": 20,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 2535
+}

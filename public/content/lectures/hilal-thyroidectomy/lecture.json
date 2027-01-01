@@ -1,0 +1,16 @@
+{
+  "id": "hilal-thyroidectomy",
+  "titleEn": "Thyroidectomy",
+  "titleAr": "استئصال الغدة الدرقية",
+  "category": "c26",
+  "lesson": "lessons/hilal-thyroidectomy.html",
+  "sourceName": "thyroidectomy_cards.html",
+  "featured": false,
+  "order": 19,
+  "version": 1,
+  "residents": [
+    "د. هلال أشرفي"
+  ],
+  "presented": "",
+  "bytes": 2481
+}

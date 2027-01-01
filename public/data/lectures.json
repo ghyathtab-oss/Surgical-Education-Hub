@@ -158,5 +158,261 @@
     ],
     "presented": "",
     "bytes": 118927
+  },
+  {
+    "id": "bashar-abdominal-wall-hernias",
+    "titleEn": "Approach to Abdominal Wall Hernias",
+    "titleAr": "مقاربة فتوق جدار البطن",
+    "category": "c24",
+    "lesson": "lessons/bashar-abdominal-wall-hernias.html",
+    "sourceName": "Abdominal_Wall_Hernias_Lecture.pptx",
+    "featured": false,
+    "order": 11,
+    "version": 1,
+    "residents": [
+      "د. بشار ديار بكرلي"
+    ],
+    "presented": "",
+    "bytes": 1141513
+  },
+  {
+    "id": "bashar-acute-abdominal-pain",
+    "titleEn": "Acute Abdominal Pain",
+    "titleAr": "مقاربة الألم البطني الحاد",
+    "category": "c12",
+    "lesson": "lessons/bashar-acute-abdominal-pain.html",
+    "sourceName": "Acute_Abdominal_Pain-_A_Structured_Surgical_Approa (1).pptx",
+    "featured": false,
+    "order": 12,
+    "version": 1,
+    "residents": [
+      "د. بشار ديار بكرلي"
+    ],
+    "presented": "",
+    "bytes": 1992641
+  },
+  {
+    "id": "bashar-neck-masses",
+    "titleEn": "Neck Masses: A Diagnostic Approach",
+    "titleAr": "المقاربة التشخيصية لكتل العنق",
+    "category": "c33",
+    "lesson": "lessons/bashar-neck-masses.html",
+    "sourceName": "Neck_Masses__A_Diagnostic_Approach.pptx",
+    "featured": false,
+    "order": 13,
+    "version": 1,
+    "residents": [
+      "د. بشار ديار بكرلي"
+    ],
+    "presented": "",
+    "bytes": 1241242
+  },
+  {
+    "id": "bashar-central-line",
+    "titleEn": "Central Venous Line",
+    "titleAr": "القثطرة الوريدية المركزية",
+    "category": "c1",
+    "lesson": "lessons/bashar-central-line.html",
+    "sourceName": "central line.pdf",
+    "featured": false,
+    "order": 14,
+    "version": 1,
+    "residents": [
+      "د. بشار ديار بكرلي"
+    ],
+    "presented": "",
+    "bytes": 4485119
+  },
+  {
+    "id": "bashar-chest-drain",
+    "titleEn": "Chest Drain",
+    "titleAr": "أنبوب تصريف الصدر",
+    "category": "c1",
+    "lesson": "lessons/bashar-chest-drain.html",
+    "sourceName": "chest drain -1.ppsx",
+    "featured": false,
+    "order": 15,
+    "version": 1,
+    "residents": [
+      "د. بشار ديار بكرلي"
+    ],
+    "presented": "",
+    "bytes": 4474045
+  },
+  {
+    "id": "bashar-surgical-analgesia",
+    "titleEn": "Surgical Pain Management and Antibiotics",
+    "titleAr": "تسكين الألم الجراحي والصادات الحيوية",
+    "category": "c4",
+    "lesson": "lessons/bashar-surgical-analgesia.html",
+    "sourceName": "الصادات وتسكين الم.pdf",
+    "featured": false,
+    "order": 16,
+    "version": 1,
+    "residents": [
+      "د. بشار ديار بكرلي"
+    ],
+    "presented": "",
+    "bytes": 2914379
+  },
+  {
+    "id": "bashar-mastectomy-before-biopsy",
+    "titleEn": "Mastectomy Before Biopsy",
+    "titleAr": "استئصال الثدي قبل الخزعة",
+    "category": "c25",
+    "lesson": "lessons/bashar-mastectomy-before-biopsy.html",
+    "sourceName": "بشار دياربكرلي(mastectomy before biopsy).pptx",
+    "featured": false,
+    "order": 17,
+    "version": 1,
+    "residents": [
+      "د. بشار ديار بكرلي"
+    ],
+    "presented": "",
+    "bytes": 2247984
+  },
+  {
+    "id": "bashar-male-breast-cancer",
+    "titleEn": "Male Breast Cancer",
+    "titleAr": "سرطان الثدي عند الذكور",
+    "category": "c25",
+    "lesson": "lessons/bashar-male-breast-cancer.html",
+    "sourceName": "بشار_دياربكرلي_سرطان_الثدي_عند_الذكور.pptx",
+    "featured": false,
+    "order": 18,
+    "version": 1,
+    "residents": [
+      "د. بشار ديار بكرلي"
+    ],
+    "presented": "",
+    "bytes": 2092840
+  },
+  {
+    "id": "hilal-thyroidectomy",
+    "titleEn": "Thyroidectomy",
+    "titleAr": "استئصال الغدة الدرقية",
+    "category": "c26",
+    "lesson": "lessons/hilal-thyroidectomy.html",
+    "sourceName": "thyroidectomy_cards.html",
+    "featured": false,
+    "order": 19,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 2481
+  },
+  {
+    "id": "hilal-midline-closure",
+    "titleEn": "Midline Incision Closure",
+    "titleAr": "إغلاق الجروح الجراحية: الشق الناصف",
+    "category": "c7",
+    "lesson": "lessons/hilal-midline-closure.html",
+    "sourceName": "إغلاق_الجروح_الجراحية_الشق_الناصف.html",
+    "featured": false,
+    "order": 20,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 2535
+  },
+  {
+    "id": "hilal-fluids",
+    "titleEn": "Fluids, Electrolytes, Nutrition and Blood Products",
+    "titleAr": "السوائل والشوارد والتغذية ومشتقات الدم في الجراحة",
+    "category": "c5",
+    "lesson": "lessons/hilal-fluids.html",
+    "sourceName": "السوائل_والشوارد_والتغذية_ومشتقات_الدم.html",
+    "featured": false,
+    "order": 21,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 2591
+  },
+  {
+    "id": "hilal-antibiotics",
+    "titleEn": "Antibiotics and Pain Management in Surgery",
+    "titleAr": "المضادات الحيوية وتسكين الألم في الجراحة",
+    "category": "c8",
+    "lesson": "lessons/hilal-antibiotics.html",
+    "sourceName": "المضادات_الحيوية_وتسكين_الألم_في_الجراحة.html",
+    "featured": false,
+    "order": 22,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 2622
+  },
+  {
+    "id": "hilal-anastomosis",
+    "titleEn": "Intestinal Anastomosis",
+    "titleAr": "المفاغرة المعوية",
+    "category": "c15",
+    "lesson": "lessons/hilal-anastomosis.html",
+    "sourceName": "المفاغرة المعوية.html",
+    "featured": false,
+    "order": 23,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 2559
+  },
+  {
+    "id": "hilal-labs",
+    "titleEn": "Interpreting Laboratory Tests in Surgery",
+    "titleAr": "تفسير الفحوص المخبرية في الجراحة",
+    "category": "c1",
+    "lesson": "lessons/hilal-labs.html",
+    "sourceName": "تفسير_الفحوص_المخبرية_في_الجراحة.html",
+    "featured": false,
+    "order": 24,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 2598
+  },
+  {
+    "id": "hilal-eras",
+    "titleEn": "Day Surgery and ERAS",
+    "titleAr": "جراحة اليوم الواحد ومسار ERAS",
+    "category": "c4",
+    "lesson": "lessons/hilal-eras.html",
+    "sourceName": "جراحة اليوم الواحد ومسار ERAS.html",
+    "featured": false,
+    "order": 25,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 2519
+  },
+  {
+    "id": "hilal-hernias",
+    "titleEn": "Abdominal Wall Hernias Excluding Inguinal Hernias",
+    "titleAr": "فتوق جدار البطن (عدا الإربية)",
+    "category": "c24",
+    "lesson": "lessons/hilal-hernias.html",
+    "sourceName": "فتوق_جدار_البطن_عدا_الإربية_—_محاضرة_بطاقات.html",
+    "featured": false,
+    "order": 26,
+    "version": 1,
+    "residents": [
+      "د. هلال أشرفي"
+    ],
+    "presented": "",
+    "bytes": 41572
   }
 ]
